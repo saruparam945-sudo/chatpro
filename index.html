@@ -608,16 +608,16 @@ $("appLanguageOpen").onclick=async function(){var v=await chooseAppLanguage();if
   if(!me){status.textContent="सुझाव भेजने के लिए पहले लॉगिन करें।";return}
   sendBtn.disabled=true;status.textContent="भेजा जा रहा है...";
   try{
-   await db.collection("app_feedback").add({message:idea,name:(myProfile&&myProfile.name)||me.displayName||"यूज़र",email:me.email||"",uid:me.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   await db.collection("rooms").doc("app_feedback").collection("messages").add({message:idea,name:(myProfile&&myProfile.name)||me.displayName||"यूज़र",email:me.email||"",uid:me.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
    input.value="";status.textContent="धन्यवाद! आपका आइडिया मिल गया है";
-  }catch(e){var feedbackErr=String(e&&e.message||e);status.textContent=/permission|insufficient/i.test(feedbackErr)?"मैसेज सेव नहीं हुआ: Firestore Rules में app_feedback के लिए लॉगिन यूज़र को create की अनुमति जाँचें।": "मैसेज सेव नहीं हुआ: "+feedbackErr;console.error("app_feedback create failed:",e)}
+  }catch(e){var feedbackErr=String(e&&e.message||e);status.textContent=/permission|insufficient/i.test(feedbackErr)?"मैसेज सेव नहीं हुआ: Firestore Rules में rooms/app_feedback/messages पर create अनुमति जाँचें।": "मैसेज सेव नहीं हुआ: "+feedbackErr;console.error("app_feedback create failed:",e)}
   finally{sendBtn.disabled=false}
  };
  async function loadAdminFeedback(){
   if(!isFeedbackAdmin()){notify("यह सेक्शन केवल एडमिन के लिए है।");closeOverlay("adminFeedbackPanel");return}
   list.innerHTML='<div class="empty">आइडिया लोड हो रहे हैं...</div>';
   try{
-   var snap=await db.collection("app_feedback").get(),items=[];
+   var snap=await db.collection("rooms").doc("app_feedback").collection("messages").get(),items=[];
    snap.forEach(function(doc){items.push({id:doc.id,data:doc.data()||{}})});
    items.sort(function(a,b){var ta=a.data.createdAt&&a.data.createdAt.toMillis?a.data.createdAt.toMillis():0,tb=b.data.createdAt&&b.data.createdAt.toMillis?b.data.createdAt.toMillis():0;return tb-ta});
    if(!items.length){list.innerHTML='<div class="empty">अभी कोई सुझाव नहीं आया है।</div>';return}
@@ -625,11 +625,11 @@ $("appLanguageOpen").onclick=async function(){var v=await chooseAppLanguage();if
     var d=x.data,dt=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString("en-IN"):"समय उपलब्ध नहीं";
     return '<article class="adminFeedbackItem" data-feedback-id="'+esc(x.id)+'"><div class="adminFeedbackMeta"><b>'+esc(d.name||"यूज़र")+'</b> · '+esc(d.email||"ईमेल नहीं")+'<br>'+esc(dt)+'</div><p>'+esc(d.message||"")+'</p><button type="button" data-feedback-delete="'+esc(x.id)+'">Delete</button></article>';
    }).join("");
-  }catch(e){var feedbackErr=String(e&&e.message||e);list.innerHTML='<div class="empty">' + ( /permission|insufficient/i.test(feedbackErr) ? "सुझाव लोड नहीं हुए: Firestore Rules में app_feedback के लिए Admin read अनुमति जाँचें।" : "सुझाव लोड नहीं हुए: "+esc(feedbackErr) ) + '</div>';console.error("app_feedback read failed:",e)}
+  }catch(e){var feedbackErr=String(e&&e.message||e);list.innerHTML='<div class="empty">' + ( /permission|insufficient/i.test(feedbackErr) ? "सुझाव लोड नहीं हुए: Firestore Rules में rooms/app_feedback/messages पर Admin read अनुमति जाँचें।" : "सुझाव लोड नहीं हुए: "+esc(feedbackErr) ) + '</div>';console.error("app_feedback read failed:",e)}
  }
  if(adminBtn)adminBtn.onclick=function(){closeOverlay("drawer");if(!isFeedbackAdmin()){notify("यह सेक्शन केवल एडमिन के लिए है।");return}openOverlay("adminFeedbackPanel");loadAdminFeedback()};
  var refresh=$("adminFeedbackRefresh");if(refresh)refresh.onclick=loadAdminFeedback;
- if(list)list.onclick=async function(e){var b=e.target.closest("[data-feedback-delete]");if(!b)return;if(!isFeedbackAdmin())return notify("केवल एडमिन ही सुझाव हटा सकता है।");var id=b.getAttribute("data-feedback-delete");if(!confirm("क्या आप यह सुझाव हटाना चाहते हैं?"))return;b.disabled=true;try{await db.collection("app_feedback").doc(id).delete();b.closest(".adminFeedbackItem").remove();if(!list.querySelector(".adminFeedbackItem"))list.innerHTML='<div class="empty">अभी कोई सुझाव नहीं आया है।</div>'}catch(err){b.disabled=false;notify("Delete नहीं हुआ: "+err.message)}};
+ if(list)list.onclick=async function(e){var b=e.target.closest("[data-feedback-delete]");if(!b)return;if(!isFeedbackAdmin())return notify("केवल एडमिन ही सुझाव हटा सकता है।");var id=b.getAttribute("data-feedback-delete");if(!confirm("क्या आप यह सुझाव हटाना चाहते हैं?"))return;b.disabled=true;try{await db.collection("rooms").doc("app_feedback").collection("messages").doc(id).delete();b.closest(".adminFeedbackItem").remove();if(!list.querySelector(".adminFeedbackItem"))list.innerHTML='<div class="empty">अभी कोई सुझाव नहीं आया है।</div>'}catch(err){b.disabled=false;notify("Delete नहीं हुआ: "+err.message)}};
  updateAdminVisibility();window.addEventListener("chatpro-user-ready",updateAdminVisibility);
 })();
 document.querySelectorAll("[data-menu-action]").forEach(function(b){b.onclick=function(){var a=b.dataset.menuAction;closeOverlay("drawer");if(a==="wallet"||a==="transactions"){openWallet();return}if(a==="edit"){ $("profileEditOpen").click();return}if(a==="language"){ $("appLanguageOpen").click();return}var messages={warnings:"अभी कोई कम्युनिटी वॉर्निंग नहीं।",support:"सहायता के लिए support ईमेल/चैनल अभी कॉन्फ़िगर नहीं है।",blocked:"Blocked users की सूची के लिए मौजूदा block collection rules/structure की जरूरत है।",feedback:"फीडबैक: support चैनल अभी कॉन्फ़िगर नहीं है।",privacy:"Privacy: केवल सार्वजनिक discoverable प्रोफ़ाइल खोज में दिखाई जाती हैं।",terms:"ChatPro का उपयोग सम्मानजनक और सुरक्षित व्यवहार के लिए करें।",guidelines:"निजी जानकारी, OTP या पासवर्ड साझा न करें; अनुचित व्यवहार report करें।",settings:"सेटिंग्स: लॉगआउट नीचे उपलब्ध है।"};notify(messages[a]||"यह विकल्प उपलब्ध है।")}});
