@@ -610,7 +610,7 @@ $("appLanguageOpen").onclick=async function(){var v=await chooseAppLanguage();if
   try{
    await db.collection("app_feedback").add({message:idea,name:(myProfile&&myProfile.name)||me.displayName||"यूज़र",email:me.email||"",uid:me.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
    input.value="";status.textContent="धन्यवाद! आपका आइडिया मिल गया है";
-  }catch(e){status.textContent="मैसेज सेव नहीं हुआ: "+e.message}
+  }catch(e){var feedbackErr=String(e&&e.message||e);status.textContent=/permission|insufficient/i.test(feedbackErr)?"मैसेज सेव नहीं हुआ: Firestore Rules में app_feedback के लिए लॉगिन यूज़र को create की अनुमति जाँचें।": "मैसेज सेव नहीं हुआ: "+feedbackErr;console.error("app_feedback create failed:",e)}
   finally{sendBtn.disabled=false}
  };
  async function loadAdminFeedback(){
@@ -625,7 +625,7 @@ $("appLanguageOpen").onclick=async function(){var v=await chooseAppLanguage();if
     var d=x.data,dt=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate().toLocaleString("en-IN"):"समय उपलब्ध नहीं";
     return '<article class="adminFeedbackItem" data-feedback-id="'+esc(x.id)+'"><div class="adminFeedbackMeta"><b>'+esc(d.name||"यूज़र")+'</b> · '+esc(d.email||"ईमेल नहीं")+'<br>'+esc(dt)+'</div><p>'+esc(d.message||"")+'</p><button type="button" data-feedback-delete="'+esc(x.id)+'">Delete</button></article>';
    }).join("");
-  }catch(e){list.innerHTML='<div class="empty">सुझाव लोड नहीं हुए: '+esc(e.message)+'</div>'}
+  }catch(e){var feedbackErr=String(e&&e.message||e);list.innerHTML='<div class="empty">' + ( /permission|insufficient/i.test(feedbackErr) ? "सुझाव लोड नहीं हुए: Firestore Rules में app_feedback के लिए Admin read अनुमति जाँचें।" : "सुझाव लोड नहीं हुए: "+esc(feedbackErr) ) + '</div>';console.error("app_feedback read failed:",e)}
  }
  if(adminBtn)adminBtn.onclick=function(){closeOverlay("drawer");if(!isFeedbackAdmin()){notify("यह सेक्शन केवल एडमिन के लिए है।");return}openOverlay("adminFeedbackPanel");loadAdminFeedback()};
  var refresh=$("adminFeedbackRefresh");if(refresh)refresh.onclick=loadAdminFeedback;
