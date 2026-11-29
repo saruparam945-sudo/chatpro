@@ -167,15 +167,11 @@
       var splash=document.getElementById("splash");
       var auth=document.getElementById("auth");
       var app=document.getElementById("app");
-      if(auth&&app){
-        var authHidden=getComputedStyle(auth).display==="none";
-        var appHidden=getComputedStyle(app).display==="none";
-        if(authHidden&&appHidden)auth.style.display="flex";
-      }
+      /* Keep both screens hidden until Firebase resolves the persisted auth state. */
       if(splash){splash.style.opacity="0";splash.style.pointerEvents="none";setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash)},250);}
     }catch(e){
       var s=document.getElementById("splash");if(s)s.style.display="none";
-      var a=document.getElementById("auth");if(a)a.style.display="flex";
+      console.warn("ChatPro splash release:",e);
     }
   }
   window.setTimeout(releaseSplash,1200);
@@ -350,7 +346,7 @@ if ("serviceWorker" in navigator) {
 (function(){
 "use strict";
 var firebaseConfig={apiKey:"AIzaSyB6ZQGTrXS6Eqp4Za2y993Vnja5FNU_HRA",authDomain:"chatpro-ad693.firebaseapp.com",projectId:"chatpro-ad693",storageBucket:"chatpro-ad693.firebasestorage.app",messagingSenderId:"615128115099",appId:"1:615128115099:web:a32d012cc8018eb77ba33e",measurementId:"G-V31RJGQMYK"};
-var auth=null,db=null,me=null,myProfile=null,currentChat=null,chatUnsub=null,profileUnsub=null,onlineUnsub=null,movies=[],ytPlayer=null,ytReady=false,seekTimer=null,selectedLanguage="सभी",allUsers=[],userMap={},antaRoomRef=null,antaRoomUnsub=null,antaChatUnsub=null,antaParticipantsUnsub=null,antaTimer=null,antaMicStream=null,antaVoicePeers={},antaVoiceUnsubs=[],antaDeadline=0,antaScore=0,ludoRoomRef=null,ludoRoomUnsub=null,ludoRoomCode="",ludoRemoteApplying=false,ludoSoundOn=true,ludoAudioCtx=null,ludoVoiceStream=null,ludoVoicePeers={},ludoVoiceUnsubs=[],ludoVoiceActive=false,ludoVoiceMemberUnsub=null,ludo={players:2,turn:0,pawns:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],lastRoll:0,pendingRoll:null,done:false},pc=null,localStream=null,activeCallRef=null,callUnsub=null,remoteUnsub=null;
+var auth=null,db=null,authPersistenceReady=Promise.resolve(),authStateStarted=false,me=null,myProfile=null,currentChat=null,chatUnsub=null,profileUnsub=null,onlineUnsub=null,movies=[],ytPlayer=null,ytReady=false,seekTimer=null,selectedLanguage="सभी",allUsers=[],userMap={},antaRoomRef=null,antaRoomUnsub=null,antaChatUnsub=null,antaParticipantsUnsub=null,antaTimer=null,antaMicStream=null,antaVoicePeers={},antaVoiceUnsubs=[],antaDeadline=0,antaScore=0,ludoRoomRef=null,ludoRoomUnsub=null,ludoRoomCode="",ludoRemoteApplying=false,ludoSoundOn=true,ludoAudioCtx=null,ludoVoiceStream=null,ludoVoicePeers={},ludoVoiceUnsubs=[],ludoVoiceActive=false,ludoVoiceMemberUnsub=null,ludo={players:2,turn:0,pawns:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],lastRoll:0,pendingRoll:null,done:false},pc=null,localStream=null,activeCallRef=null,callUnsub=null,remoteUnsub=null;
 /* Initialize Firebase immediately after SDK scripts and before any login handlers. */
 try{
  if(!window.firebase||typeof firebase.initializeApp!=="function"||typeof firebase.auth!=="function"||typeof firebase.firestore!=="function")throw new Error("Firebase compat SDK उपलब्ध नहीं है");
@@ -418,7 +414,7 @@ function ensureFirebaseAuthReady(){
   return true;
  }catch(e){msg("authError",e.message||"Firebase सेवा उपलब्ध नहीं है।");console.error("ChatPro auth recovery:",e);return false}
 }
-$("authSubmit").addEventListener("click",async function(){var submit=$("authSubmit");if(submit.disabled)return;var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}submit.disabled=true;submit.textContent=signupMode?"Creating...":"Logging in...";msg("authError","");var loginAuth=null;try{if(!window.firebase||typeof firebase.auth!=="function")throw new Error("Firebase Authentication SDK लोड नहीं हुई। इंटरनेट जाँचकर ऐप फिर खोलें।");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);loginAuth=firebase.auth();if(!loginAuth||typeof loginAuth.signInWithEmailAndPassword!=="function")throw new Error("Firebase Auth सेवा शुरू नहीं हुई। ऐप को रीफ्रेश करके दोबारा प्रयास करें।");auth=loginAuth;if(!db)db=firebase.firestore();if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await loginAuth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{var loginTimer;var signInPromise=loginAuth.signInWithEmailAndPassword(email,password).then(function(credential){if(credential&&credential.user){startApp(credential.user);msg("authError","")}return credential});await Promise.race([signInPromise,new Promise(function(_,reject){loginTimer=setTimeout(function(){reject(new Error("Login में 15 सेकंड से अधिक समय लग रहा है। इंटरनेट और Firebase Authentication की स्थिति जाँचें, फिर दोबारा प्रयास करें।"))},15000)})]).finally(function(){clearTimeout(loginTimer)})}}catch(e){var reason=e&&e.code?e.code+": ":"";msg("authError",reason+(e&&e.message?e.message:"Login असफल हुआ। कृपया दोबारा प्रयास करें।"));console.error("ChatPro login failed:",e)}finally{submit.disabled=false;submit.textContent=signupMode?"Create account":"Login"}});
+$("authSubmit").addEventListener("click",async function(){var submit=$("authSubmit");if(submit.disabled)return;var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}submit.disabled=true;submit.textContent=signupMode?"Creating...":"Logging in...";msg("authError","");var loginAuth=null;try{if(!window.firebase||typeof firebase.auth!=="function")throw new Error("Firebase Authentication SDK लोड नहीं हुई। इंटरनेट जाँचकर ऐप फिर खोलें।");if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);loginAuth=firebase.auth();if(!loginAuth||typeof loginAuth.signInWithEmailAndPassword!=="function")throw new Error("Firebase Auth सेवा शुरू नहीं हुई। ऐप को रीफ्रेश करके दोबारा प्रयास करें।");auth=loginAuth;if(!db)db=firebase.firestore();await authPersistenceReady;await loginAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await loginAuth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{var loginTimer;var signInPromise=loginAuth.signInWithEmailAndPassword(email,password).then(function(credential){if(credential&&credential.user){startApp(credential.user);msg("authError","")}return credential});await Promise.race([signInPromise,new Promise(function(_,reject){loginTimer=setTimeout(function(){reject(new Error("Login में 15 सेकंड से अधिक समय लग रहा है। इंटरनेट और Firebase Authentication की स्थिति जाँचें, फिर दोबारा प्रयास करें।"))},15000)})]).finally(function(){clearTimeout(loginTimer)})}}catch(e){var reason=e&&e.code?e.code+": ":"";msg("authError",reason+(e&&e.message?e.message:"Login असफल हुआ। कृपया दोबारा प्रयास करें।"));console.error("ChatPro login failed:",e)}finally{submit.disabled=false;submit.textContent=signupMode?"Create account":"Login"}});
 var callRecentsUnsubs=[];
 function loadCallRecents(){
   callRecentsUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
@@ -832,7 +828,17 @@ try{if(!window.firebase||!firebase.initializeApp)throw new Error("Firebase SDK �
 // Safe ad placement controls: no third-party scripts, pop-ups, redirects or tracking.
 
 
-auth.onAuthStateChanged(function(user){if(user){$("auth").style.display="none";$("app").style.display="block";startApp(user);db.collection("public_profiles").doc(user.uid).set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}else{me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
+function beginAuthStateListener(){
+ if(authStateStarted)return;authStateStarted=true;
+ auth.onAuthStateChanged(function(user){
+  if(user){$("auth").style.display="none";$("app").style.display="block";startApp(user);db.collection("public_profiles").doc(user.uid).set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}
+  else{me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}
+ },function(error){console.error("ChatPro auth state listener:",error);msg("authError","Login स्थिति जाँचने में समस्या: "+(error.message||"कृपया इंटरनेट जाँचें।"));showAuth()});
+}
+try{
+ authPersistenceReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+ authPersistenceReady.then(beginAuthStateListener).catch(function(error){console.warn("LOCAL persistence unavailable; continuing with current auth state:",error);beginAuthStateListener()});
+}catch(persistenceError){console.warn("Firebase persistence setup:",persistenceError);beginAuthStateListener()}
 
 /* Party & VIP Hub: Firestore-backed room, WebRTC voice, PK and matching. */
 (function(){
