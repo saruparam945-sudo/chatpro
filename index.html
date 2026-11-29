@@ -324,6 +324,22 @@ if ("serviceWorker" in navigator) {
 "use strict";
 var firebaseConfig={apiKey:"AIzaSyB6ZQGTrXS6Eqp4Za2y993Vnja5FNU_HRA",authDomain:"chatpro-ad693.firebaseapp.com",projectId:"chatpro-ad693",storageBucket:"chatpro-ad693.firebasestorage.app",messagingSenderId:"615128115099",appId:"1:615128115099:web:a32d012cc8018eb77ba33e",measurementId:"G-V31RJGQMYK"};
 var auth=null,db=null,me=null,myProfile=null,currentChat=null,chatUnsub=null,profileUnsub=null,onlineUnsub=null,movies=[],ytPlayer=null,ytReady=false,seekTimer=null,selectedLanguage="सभी",allUsers=[],userMap={},antaRoomRef=null,antaRoomUnsub=null,antaChatUnsub=null,antaParticipantsUnsub=null,antaTimer=null,antaMicStream=null,antaDeadline=0,antaScore=0,ludoRoomRef=null,ludoRoomUnsub=null,ludoRoomCode="",ludoRemoteApplying=false,ludoSoundOn=true,ludoAudioCtx=null,ludoVoiceStream=null,ludoVoicePeers={},ludoVoiceUnsubs=[],ludoVoiceActive=false,ludoVoiceMemberUnsub=null,ludo={players:2,turn:0,pawns:[[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]],lastRoll:0,pendingRoll:null,done:false},pc=null,localStream=null,activeCallRef=null,callUnsub=null,remoteUnsub=null;
+// Initialize Firebase immediately after the state declarations so an unrelated
+// UI/room setup error cannot leave the Login handler with a null auth instance.
+function ensureFirebaseReady(){
+  try{
+    if(!window.firebase || typeof firebase.initializeApp!=="function") throw new Error("Firebase SDK लोड नहीं हुआ। नेटवर्क जाँचकर फिर कोशिश करें।");
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    if(!auth) auth=firebase.auth();
+    if(!db) db=firebase.firestore();
+    return !!(auth && db);
+  }catch(firebaseBootError){
+    console.error("ChatPro Firebase initialization:",firebaseBootError);
+    return false;
+  }
+}
+ensureFirebaseReady();
+
 var $=function(id){return document.getElementById(id)};
 function msg(id,text){var el=$(id);if(el)el.textContent=text}
 function esc(v){return String(v||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -343,7 +359,7 @@ function showAuth(){ $("app").style.display="none";$("auth").style.display="flex
 function switchMode(signup){$("signupFields").style.display=signup?"block":"none";$("authSubmit").textContent=signup?"Create account":"Login";$("switchText").textContent=signup?"Already have an account?":"नया अकाउंट बनाना है?";$("switchAuth").textContent=signup?"Login":"Sign Up";$("password").autocomplete=signup?"new-password":"current-password"}
 var signupMode=false;
 $("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
-$("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:500,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
+$("authSubmit").addEventListener("click",async function(){msg("authError","");if(!ensureFirebaseReady()){msg("authError","Firebase से कनेक्शन नहीं बन पाया। पेज Refresh करके फिर Login करें।");return}var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:500,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
 var callRecentsUnsubs=[];
 function loadCallRecents(){
   callRecentsUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
