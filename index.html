@@ -583,9 +583,13 @@ try{if(!window.firebase||!firebase.initializeApp)throw new Error("Firebase SDK à
 
 auth.onAuthStateChanged(function(user){if(user){startApp(user);db.collection("public_profiles").doc(user.uid).set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}else{me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();endCallLocal()}});
 
+// Shared state used by the global room-presence and Cool Stage handlers.
+let presenceUnsub=null,presenceTimer=null,presenceRef=null,presenceRoomRef=null,emptyRoomTimer=null,chatPruneAt={},coolStageRef=null,coolStageUnsubs=[];
+function el(id){return document.getElementById(id)}
+
 /* Party & VIP Hub: Firestore-backed room, WebRTC voice, PK and matching. */
 (function(){
- var el=function(id){return document.getElementById(id)},micStream=null,lyricTimer=null,lyricIndex=0,partyRoomRef=null,seatUnsub=null,msgUnsub=null,pkUnsub=null,profileInviteUnsub=null,matchTimer=null,partyPeers={},partyPeerUnsubs=[],mySeat=-1,pkTeam="a",roomClosing=false,coolStageRef=null,coolStageUnsubs=[],presenceUnsub=null,presenceTimer=null,presenceRef=null,presenceRoomRef=null,emptyRoomTimer=null,chatPruneAt={};
+ var el=function(id){return document.getElementById(id)},micStream=null,lyricTimer=null,lyricIndex=0,partyRoomRef=null,seatUnsub=null,msgUnsub=null,pkUnsub=null,profileInviteUnsub=null,matchTimer=null,partyPeers={},partyPeerUnsubs=[],mySeat=-1,pkTeam="a",roomClosing=false;
  function open(id){var x=el(id);if(x)x.classList.add("show")}
  function close(id){var x=el(id);if(x)x.classList.remove("show");if(id==="partyVip"||id==="partyKaraoke")stopRoomPresence()}
  document.querySelectorAll("[data-party-close]").forEach(function(b){b.addEventListener("click",function(){close(b.dataset.partyClose)})});
