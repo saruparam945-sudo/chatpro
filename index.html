@@ -318,14 +318,25 @@ function mountChatRectangleAd(){
   var host=document.getElementById("chatRectangleAdFrame");
   if(!host||host.dataset.adsMounted==="1")return;
   host.dataset.adsMounted="1";
-  var frame=document.createElement("iframe");
-  frame.className="chatproAdFrame rectangle";
-  frame.width="300";frame.height="250";
-  frame.title="Sponsored 300x250 display ad";
-  frame.loading="lazy";frame.referrerPolicy="strict-origin-when-cross-origin";
-  frame.setAttribute("sandbox","allow-scripts");frame.scrolling="no";
-  frame.src="./ad-slot.html?type=300";
-  host.appendChild(frame);
+  host.style.width="300px";
+  host.style.minHeight="250px";
+  host.style.margin="0 auto";
+  host.style.display="flex";
+  host.style.alignItems="center";
+  host.style.justifyContent="center";
+  /* Load the real 300x250 Adsterra tag directly in the visible Chat slot. */
+  window.atOptions={
+    key:"8977a76d02af35c2550aefab1ea1354e",
+    format:"iframe",
+    height:250,
+    width:300,
+    params:{}
+  };
+  var script=document.createElement("script");
+  script.async=true;
+  script.type="text/javascript";
+  script.src="https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e";
+  host.appendChild(script);
 }
 function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){mountChatRectangleAd();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
 document.querySelectorAll(".bottom button").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.page)})});
