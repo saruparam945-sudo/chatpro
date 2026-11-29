@@ -563,7 +563,63 @@ async function searchKaraoke(){var q=(el("karaokeSearch").value||"").trim();if(!
  async function hostControl(action){if(!partyRoomRef||!me||!vipSelectedUid)return;try{await db.runTransaction(async function(tx){var snap=await tx.get(partyRoomRef);if(!snap.exists)throw new Error("रूम उपलब्ध नहीं है।");var d=snap.data()||{};if(d.hostUid!==me.uid)throw new Error("केवल Host कंट्रोल कर सकता है।");var seats=Array.isArray(d.seats)?d.seats:Array(8).fill(null),idx=seats.findIndex(function(x){return x&&x.uid===vipSelectedUid}),muted=d.mutedUsers||[],updates={};if(action==="seat"){if(idx>=0)throw new Error("यूज़र पहले से सीट पर है।");var req=(d.seatRequests||[]).find(function(x){return x.uid===vipSelectedUid&&x.status==="pending"}),target=seats.findIndex(function(x){return !x});if(!req)throw new Error("Seat Request नहीं मिली।");if(target<0)throw new Error("सभी 8 सीटें भरी हैं।");seats[target]={uid:req.uid,name:req.name||"Guest",team:target%2?"b":"a",micOn:false,joinedAt:Date.now()};updates.seats=seats;updates.members=firebase.firestore.FieldValue.arrayUnion(req.uid);updates.seatRequests=(d.seatRequests||[]).map(function(x){return x.uid===req.uid?Object.assign({},x,{status:"accepted"}):x})}else if(action==="mute"){updates.mutedUsers=muted.indexOf(vipSelectedUid)>=0?muted.filter(function(x){return x!==vipSelectedUid}):muted.concat([vipSelectedUid]);if(idx>=0){seats[idx].micOn=false;updates.seats=seats}}else if(action==="remove"){if(idx<0)throw new Error("यह यूज़र सीट पर नहीं है।");seats[idx]=null;updates.seats=seats;updates.mutedUsers=muted.filter(function(x){return x!==vipSelectedUid})}else if(action==="kick"){if(vipSelectedUid===me.uid)throw new Error("Host स्वयं को Kick नहीं कर सकता।");seats=seats.map(function(x){return x&&x.uid===vipSelectedUid?null:x});updates.seats=seats;updates.kickedUsers=firebase.firestore.FieldValue.arrayUnion(vipSelectedUid);updates.mutedUsers=muted.filter(function(x){return x!==vipSelectedUid});updates.seatRequests=(d.seatRequests||[]).filter(function(x){return x.uid!==vipSelectedUid});updates.members=(d.members||[]).filter(function(x){return x!==vipSelectedUid})}else if(action==="stage"){if(idx<0)throw new Error("यूज़र पहले सीट पर होना चाहिए।");updates.stageUid=vipSelectedUid}tx.update(partyRoomRef,updates)});if(action==="kick"||action==="remove"||action==="seat")vipSelectedUid=null;notify(action==="kick"?"यूज़र को Kick & Ban कर दिया गया।":"Host Control अपडेट हो गया।")}catch(e){notify(e.message)}}
  el("vipRequestSeat").onclick=requestVipSeat;el("vipPromoteStage").onclick=function(){hostControl("stage")};el("vipToggleMute").onclick=function(){hostControl("mute")};el("vipSeatAction").onclick=async function(){if(!partyRoomRef||!vipSelectedUid)return;try{var d=(await partyRoomRef.get()).data()||{},seats=d.seats||[];hostControl(seats.some(function(x){return x&&x.uid===vipSelectedUid})?"remove":"seat")}catch(e){notify(e.message)}};el("vipKickBan").onclick=function(){hostControl("kick")};
  el("vipRequestInbox").addEventListener("click",function(e){var b=e.target.closest("[data-vip-accept]");if(!b)return;vipSelectedUid=b.getAttribute("data-vip-accept");partyRoomRef.get().then(function(snap){renderSeats(snap.data()||{})}).catch(function(err){notify(err.message)})});
- async function openVipMode(mode){if(!me||!db){notify("VIP Room के लिए पहले लॉगिन करें।");return}vipRoomMode=mode||"family";var names={family:"🏡 Family VIP Room",sing:"🎤 Sing Karaoke Stage",chat:"💬 Chat Voice Room"};el("partyRoomTitle").textContent=names[vipRoomMode]||names.family;var yes=await appConfirm("क्या आप 50 Coins खर्च करके अपना 8-Seat VIP Room खोलना चाहते हैं?","👑 VIP Room");if(!yes)return;var createBtn=el("openVipRoom");if(createBtn)createBtn.disabled=true;try{await spend(50,"8-Seat "+vipRoomMode+" VIP Room Entry");partyRoomRef=db.collection("party_rooms").doc();var hostName=(myProfile&&myProfile.name)||me.displayName||"Host";await partyRoomRef.set({roomType:"vip_voice_8",roomMode:vipRoomMode,roomName:names[vipRoomMode],hostUid:me.uid,hostName:hostName,members:[me.uid],seats:Array(8).fill(null),seatRequests:[],mutedUsers:[],kickedUsers:[],status:"live",createdAt:firebase.firestore.FieldValue.serverTimestamp(),pk:{a:0,b:0,enabled:false,winner:null}});await db.runTransaction(async function(tx){var snap=await tx.get(partyRoomRef),d=snap.data()||{},seats=d.seats||Array(8).fill(null);seats[0]={uid:me.uid,name:hostName,team:"a",micOn:false,joinedAt:Date.now()};tx.update(partyRoomRef,{seats:seats})});listenRoom();open("partyVip");notify("आपका "+names[vipRoomMode]+" तैयार है।")}catch(e){notify(e.message==="LOW_BALANCE"?"आपके वॉलेट में 50 Coins नहीं हैं।":"VIP Room नहीं खुला: "+e.message)}finally{if(createBtn)createBtn.disabled=false}}
+ async function openVipMode(mode){
+ if(!me||!db){notify("VIP Room के लिए पहले लॉगिन करें।");return}
+ vipRoomMode=mode||"family";
+ var names={family:"🏡 Family VIP Room",sing:"🎤 Sing Karaoke Stage",chat:"💬 Chat Voice Room"};
+ var title=names[vipRoomMode]||names.family,createBtn=el("openVipRoom");
+ el("partyRoomTitle").textContent=title;
+ if(createBtn)createBtn.disabled=true;
+ try{
+  // Reuse an existing room already owned/paid for by this user; never charge twice.
+  var reusable=null;
+  if(partyRoomRef){
+   try{var current=await partyRoomRef.get(),cd=current.exists?current.data()||{}:{};if(current.exists&&cd.roomType==="vip_voice_8"&&cd.status==="live"&&(cd.hostUid===me.uid||(cd.paidEntryUids||[]).indexOf(me.uid)>=0||(cd.entryPaidUids||[]).indexOf(me.uid)>=0))reusable=partyRoomRef}catch(ignore){}
+  }
+  if(!reusable){
+   try{var owned=await db.collection("party_rooms").where("hostUid","==",me.uid).limit(20).get();owned.forEach(function(doc){var d=doc.data()||{};if(!reusable&&d.roomType==="vip_voice_8"&&d.status==="live")reusable=doc.ref})}catch(e){console.warn("VIP owned-room lookup:",e)}
+  }
+  if(!reusable){
+   try{var joined=await db.collection("party_rooms").where("members","array-contains",me.uid).limit(30).get();joined.forEach(function(doc){var d=doc.data()||{};if(!reusable&&d.roomType==="vip_voice_8"&&d.status==="live"&&((d.paidEntryUids||[]).indexOf(me.uid)>=0||(d.entryPaidUids||[]).indexOf(me.uid)>=0))reusable=doc.ref})}catch(e){console.warn("VIP paid-room lookup:",e)}
+  }
+  if(reusable){
+   partyRoomRef=reusable;
+   var existing=(await partyRoomRef.get()).data()||{};
+   if((existing.kickedUsers||[]).indexOf(me.uid)>=0)throw new Error("इस VIP Room से आपको ब्लॉक किया गया है।");
+   vipRoomMode=existing.roomMode||vipRoomMode;
+   el("partyRoomTitle").textContent=existing.roomName||title;
+   listenRoom();open("partyVip");notify("आपका VIP Room फिर से खुल गया।");return;
+  }
+  var yes=await appConfirm("क्या आप 50 Coins खर्च करके अपना 8-Seat VIP Room खोलना चाहते हैं?","👑 VIP Room");
+  if(!yes)return;
+  var hostName=(myProfile&&myProfile.name)||me.displayName||"Host";
+  var roomRef=db.collection("party_rooms").doc();
+  var profileRef=db.collection("public_profiles").doc(me.uid);
+  var legacyUserRef=db.collection("users").doc(me.uid);
+  await db.runTransaction(async function(tx){
+   var roomSnap=await tx.get(roomRef),profileSnap=await tx.get(profileRef),legacySnap=await tx.get(legacyUserRef);
+   if(roomSnap.exists)throw new Error("ROOM_ALREADY_EXISTS");
+   var profile=profileSnap.exists?profileSnap.data()||{}:{},legacy=legacySnap.exists?legacySnap.data()||{}:{};
+   var raw=profile.coinBalance;
+   if(raw==null)raw=profile.coins;
+   if(raw==null)raw=legacy.coinBalance;
+   if(raw==null)raw=legacy.coins;
+   if(raw==null)raw=500;
+   var balance=Number(raw);
+   if(!Number.isFinite(balance)||balance<50)throw new Error("LOW_BALANCE");
+   tx.set(profileRef,{uid:me.uid,coinBalance:balance-50,coinUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+   var seats=Array(8).fill(null);
+   seats[0]={uid:me.uid,name:hostName,team:"a",micOn:false,joinedAt:Date.now()};
+   tx.set(roomRef,{roomType:"vip_voice_8",roomMode:vipRoomMode,roomName:title,hostUid:me.uid,hostName:hostName,members:[me.uid],seats:seats,seatRequests:[],mutedUsers:[],kickedUsers:[],paidEntryUids:[me.uid],entryFee:50,entryPaymentStatus:"demo_coins",entryPaidAt:firebase.firestore.FieldValue.serverTimestamp(),status:"live",createdAt:firebase.firestore.FieldValue.serverTimestamp(),pk:{a:0,b:0,enabled:false,winner:null}});
+  });
+  partyRoomRef=roomRef;mySeat=0;
+  listenRoom();open("partyVip");
+  notify("50 Coins कटे। आपका "+title+" तैयार है।");
+ }catch(e){
+  console.error("VIP Room open:",e);
+  notify(e.message==="LOW_BALANCE"?"आपके वॉलेट में 50 Coins नहीं हैं।":e.message==="ROOM_ALREADY_EXISTS"?"VIP Room पहले से मौजूद है। कृपया दोबारा खोलें।":"VIP Room नहीं खुला: "+(e.message||"अज्ञात त्रुटि"));
+ }finally{if(createBtn)createBtn.disabled=false}
+}
 
  el("partySeats").addEventListener("click",async function(e){var b=e.target.closest("[data-party-seat]");if(!b||!partyRoomRef||!me)return;var n=Number(b.dataset.partySeat);try{var snap=await partyRoomRef.get(),d=snap.data()||{},seats=d.seats||[];if((d.kickedUsers||[]).indexOf(me.uid)>=0)throw new Error("Host ने आपको इस रूम से ब्लॉक किया है।");if(d.hostUid===me.uid&&seats[n]&&seats[n].uid!==me.uid){vipSelectedUid=seats[n].uid;renderSeats(d);return}if(seats[n]&&seats[n].uid!==me.uid){notify("यह सीट पहले से भरी है।");return}await db.runTransaction(async function(tx){var rs=await tx.get(partyRoomRef),rd=rs.data()||{},a=rd.seats||Array(8).fill(null);if((rd.kickedUsers||[]).indexOf(me.uid)>=0)throw new Error("Host ने आपको ब्लॉक किया है।");if(a[n]&&a[n].uid!==me.uid)throw new Error("यह सीट पहले से भरी है।");var existing=a.findIndex(function(x){return x&&x.uid===me.uid});if(existing>=0&&existing!==n)a[existing]=null;a[n]={uid:me.uid,name:(myProfile&&myProfile.name)||me.displayName||"Guest",team:n%2?"b":"a",micOn:false,joinedAt:Date.now()};tx.update(partyRoomRef,{seats:a,members:firebase.firestore.FieldValue.arrayUnion(me.uid)})});mySeat=n;el("partyRoomStatus").textContent="आप VIP Mic Seat "+(n+1)+" पर हैं।"}catch(err){notify(err.message)}});
  el("partyChatSend").onclick=async function(){var input=el("partyChatInput"),v=input.value.trim();if(!v)return;if(!me||!partyRoomRef)return notify("पहले VIP Room खोलें।");try{await partyRoomRef.collection("messages").add({uid:me.uid,name:(myProfile&&myProfile.name)||me.displayName||"सदस्य",text:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value=""}catch(e){notify("मैसेज नहीं भेजा: "+e.message)}};
