@@ -909,52 +909,60 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 </script>
 <script>
 (function(){
-  setInterval(function(){
-    document.querySelectorAll('h2').forEach(function(h){
-      if(h.textContent.indexOf('Watch Party') !== -1){
-        h.style.position = 'static';
-        h.style.margin = '0 0 12px 0';
-        h.style.display = 'block';
-      }
-    });
-  }, 500);
+  window.watchPartySeatClick = function(idx){
+    var btn = document.querySelector('#watchPartySeats button[data-watch-seat="' + idx + '"]');
+    if(!btn) return;
+    var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
+    var st = document.getElementById('watchPartyStatus');
+    if(btn.dataset.occupied === '1'){
+      btn.dataset.occupied = '0';
+      btn.innerHTML = (idx === 0 ? '<span>👑</span><b>Seat 1 · Host</b>' : '<span>🎙️</span><b>Seat ' + (idx+1) + '</b>') + '<small>खाली</small>';
+      btn.style.background = '';
+      btn.style.border = '';
+      if(st) st.textContent = 'सीट खाली हो गई।';
+    } else {
+      btn.dataset.occupied = '1';
+      btn.innerHTML = '<span>👤</span><b style="color:#d61f69">' + uname + '</b><small style="color:#059669">आप बैठे हैं</small>';
+      btn.style.background = '#ffe4ef';
+      btn.style.border = '2px solid #f59e0b';
+      if(st) st.textContent = uname + ' Seat ' + (idx+1) + ' पर बैठे हैं।';
+    }
+  };
 
-  document.addEventListener('click', function(e){
-    var seatBox = e.target.closest('div,button');
-    if(!seatBox) return;
-    var txt = (seatBox.innerText || '').trim();
-    if((txt.indexOf('Seat 1') === 0 || txt.indexOf('Seat 2') === 0 || txt.indexOf('Seat 3') === 0 || txt.indexOf('Seat 4') === 0 || seatBox.dataset.cpSeat) && txt.length < 45){
+  var closeBtn = document.getElementById('watchPartyClose');
+  if(closeBtn){
+    closeBtn.onclick = function(e){
       e.preventDefault();
-      e.stopImmediatePropagation();
-      var num = seatBox.dataset.cpSeat || (txt.match(/[1-4]/) ? txt.match(/[1-4]/) : '1');
-      seatBox.dataset.cpSeat = num;
-      var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'swarupmali694';
-      if(seatBox.dataset.taken === '1'){
-        seatBox.dataset.taken = '0';
-        seatBox.innerHTML = '🎙️<br><b>Seat ' + num + '</b><br><small style="color:#888">खाली</small>';
-        seatBox.style.background = '';
-        seatBox.style.border = '';
-      } else {
-        seatBox.dataset.taken = '1';
-        seatBox.innerHTML = '👑<br><b style="color:#d61f69">' + uname + '</b><br><small style="color:#059669">आप बैठे हैं</small>';
-        seatBox.style.background = '#ffe4ef';
-        seatBox.style.border = '2px solid #f59e0b';
-      }
+      var f = document.getElementById('watchPartyFrame');
+      if(f) f.src = '';
+      var stage = document.getElementById('watchPartyStage');
+      if(stage) stage.style.display = 'none';
+      var room = document.getElementById('watchPartyRoom');
+      if(room) room.style.display = 'none';
+    };
+  }
+
+  history.pushState({cp:1}, '');
+  window.addEventListener('popstate', function(){
+    var room = document.getElementById('watchPartyRoom');
+    if(room && getComputedStyle(room).display !== 'none'){
+      var f = document.getElementById('watchPartyFrame');
+      if(f) f.src = '';
+      room.style.display = 'none';
+      history.pushState({cp:1}, '');
       return;
     }
-    if(txt.indexOf('बंद करें') !== -1 && txt.length < 25){
-      var panel = seatBox.closest('[id*="watchParty"],[id*="WatchParty"],[id*="Room"],[id*="room"],[id*="Panel"],[id*="panel"],[id*="Modal"],[id*="modal"]');
-      if(panel){
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        panel.querySelectorAll('iframe').forEach(function(f){ f.src = ''; });
-        panel.style.display = 'none';
-        panel.hidden = true;
+    document.querySelectorAll('.partyOverlay').forEach(function(el){
+      if(getComputedStyle(el).display !== 'none'){
+        el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
+        el.style.display = 'none';
+        history.pushState({cp:1}, '');
       }
-    }
-  }, true);
+    });
+  });
 })();
- </script>
+</script>
+  
   
   
 
