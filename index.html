@@ -1375,7 +1375,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 (function(){
   setInterval(function(){
     var ifr = document.getElementById('singTuneFrame');
-    if(ifr && ifr.src && ifr.src.indexOf('://youtube.com') !== -1){
+    if(ifr && ifr.src && ifr.src.indexOf('youtube.com')
+       !== -1){
       var box = ifr.parentElement;
       if(box){
         box.style.cssText = 'display:block !important;position:relative !important;width:100% !important;height:185px !important;opacity:1 !important;pointer-events:auto !important;border-radius:14px;overflow:hidden;margin:10px 0;border:2px solid #f59e0b;';
