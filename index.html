@@ -1476,18 +1476,23 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
   var activeSong = null, startTime = 0, curMood = 'all';
 
-  function playSong(s){
+    function playSong(s){
     activeSong = s; startTime = Date.now();
     var ifr = document.getElementById('singTuneFrame');
+    var listCard = document.getElementById('cpBuiltInCard');
     if(!ifr){
       ifr = document.createElement('iframe');
-      ifr.id = 'singTuneFrame'; ifr.allow = 'autoplay; encrypted-media';
-      ifr.style.cssText = 'width:1px;height:1px;opacity:0;position:absolute;pointer-events:none;';
-      document.body.appendChild(ifr);
+      ifr.id = 'singTuneFrame';
     }
-    ifr.src = 'https://youtube.com' + s.id + '?autoplay=1&rel=0';
+    ifr.allow = 'autoplay; encrypted-media; fullscreen';
+    ifr.style.cssText = 'display:block;width:100%;height:82px;border-radius:12px;border:1px solid #f59e0b;margin-bottom:8px;opacity:1;position:static;pointer-events:auto;background:#000;';
+    if(listCard && ifr.parentNode !== listCard){
+      listCard.insertBefore(ifr, listCard.firstChild);
+    }
+    ifr.src = 'https://youtube.com' + s.id + '?autoplay=1&playsinline=1&rel=0';
     drawList();
-  }
+    }
+  
 
   function drawList(){
     var listEl = document.getElementById('cpBuiltInList');
