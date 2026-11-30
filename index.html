@@ -1403,7 +1403,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }
 
   async function fetchRealLyrics(rawTitle, userQuery){
-    var cleanTitle = String(rawTitle || '').replace(/\(.*?\)|\[.*?\]|\|.*|-.*|karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic/gi, '').trim();
+    var cleanTitle = String(rawTitle || '').replace(/\(.*?\)|\[.*?\]|\|.*|-.*|karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic|रूम में सिंक है|धुन चल रही है|›|•/gi, '').trim();
     var queries = [cleanTitle, userQuery].filter(Boolean);
     for(var i = 0; i < queries.length; i++){
       try{
@@ -1419,6 +1419,39 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }
 
   setInterval(function(){
+    var stage = document.getElementById('partySingingStage');
+    if(!stage) return;
+
+    var hostBox = stage.querySelector('.singHostCard, [id*="Host"]');
+    if(!hostBox){
+      stage.querySelectorAll('div').forEach(function(d){
+        if(!hostBox && d.textContent && d.textContent.indexOf('Singer Host Seat') !== -1 && d.offsetHeight > 100 && d.offsetHeight < 300){
+          hostBox = d;
+        }
+      });
+    }
+    if(hostBox && !document.getElementById('cpJoinHostBtn')){
+      var hb = document.createElement('button');
+      hb.id = 'cpJoinHostBtn';
+      hb.type = 'button';
+      hb.textContent = '👑 Host सीट पर बैठें';
+      hb.style.cssText = 'margin-top:8px;padding:8px 16px;border-radius:999px;border:none;background:linear-gradient(90deg,#f59e0b,#ff2e7a);color:#fff;font-weight:bold;font-size:13px;cursor:pointer;';
+      hb.onclick = function(){
+        var isSeated = hb.dataset.seated === '1';
+        var titleEl = Array.from(hostBox.querySelectorAll('*')).find(function(x){ return x.children.length === 0 && (x.textContent.indexOf('Host सीट खाली है') !== -1 || x.dataset.cpHostName === '1'); });
+        if(!isSeated){
+          hb.dataset.seated = '1';
+          hb.textContent = '🚪 Host सीट छोड़ें';
+          if(titleEl){ titleEl.dataset.cpHostName = '1'; titleEl.textContent = '👑 swarupmali694 (Live Host)'; titleEl.style.color = '#fde047'; }
+        } else {
+          hb.dataset.seated = '0';
+          hb.textContent = '👑 Host सीट पर बैठें';
+          if(titleEl){ titleEl.textContent = 'Host सीट खाली है'; titleEl.style.color = ''; }
+        }
+      };
+      hostBox.appendChild(hb);
+    }
+
     var ta = document.getElementById('singLyrics');
     if(!ta) return;
     ta.style.display = 'none';
@@ -1441,9 +1474,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     var ifr = document.getElementById('singTuneFrame');
     var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
     var fullTitle = '';
-    document.querySelectorAll('#partySingingStage *').forEach(function(el){
-      if(el.children.length === 0 && el.textContent && el.textContent.indexOf('धुन चल रही है') !== -1){
-        fullTitle = el.textContent.replace('धुन चल रही है','').replace('›','').replace(/•/g,'').trim();
+    stage.querySelectorAll('*').forEach(function(el){
+      if(el.children.length === 0 && el.textContent && (el.textContent.indexOf('धुन चल रही है') !== -1 || el.textContent.indexOf('रूम में सिंक है') !== -1 || el.textContent.indexOf('›') === 0)){
+        fullTitle = el.textContent.trim();
       }
     });
     var qInput = document.getElementById('singTuneSearch');
@@ -1454,7 +1487,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
       lastKey = key;
       syncedData = [];
       startTime = Date.now();
-      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ "' + (userQ || 'गाने') + '" के बोल लोड हो रहे हैं...</div>';
+      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ बोल लोड हो रहे हैं...</div>';
       fetchRealLyrics(fullTitle, userQ).then(function(data){
         syncedData = data;
         startTime = Date.now();
@@ -1488,7 +1521,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     if(activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, 1000);
 })();
-</script>
+        </script>
   
   
   
