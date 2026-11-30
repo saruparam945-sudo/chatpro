@@ -456,7 +456,10 @@ function mountChatRectangleAd(){
   frame.referrerPolicy="strict-origin-when-cross-origin";
   frame.setAttribute("sandbox","allow-scripts");
   frame.scrolling="no";
-  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\\/script><script async src="https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e" type="text/javascript"><\\/script><style id="liveSingingStageStyles">
+  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\\/script><script async src="https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e" type="text/javascript"><\\/script></body></html>';
+  host.appendChild(frame);
+}
+<style id="liveSingingStageStyles">
 #partySingingStage{position:fixed;inset:0;z-index:10020;background:radial-gradient(circle at 50% 0,#49214f,#160d20 65%,#090710);color:#fff;overflow:auto;padding:12px 12px 28px}
 #partySingingStage .singWrap{max-width:720px;margin:0 auto}
 #partySingingStage .singHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0 13px}
@@ -535,11 +538,8 @@ $("singStageClose").addEventListener("click",closeStage);$("singHostMic").addEve
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-party-action=\"sing\"],#openKaraoke,[data-party-filter=\"karaoke\"],[data-party-room=\"karaoke\"]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();openStage()},true);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#singGiftBtn");if(b){e.preventDefault();e.stopImmediatePropagation();if(typeof window.ChatProUniversalGift==="function")window.ChatProUniversalGift()}},true);
 })();
-<\\/script>
+</script>
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
-</body></html>';
-  host.appendChild(frame);
-}
 function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){mountChatRectangleAd();initGlobalChat();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
 document.querySelectorAll(".bottom button").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.page)})});
 function ensureWelcomeBonus(){if(!me||!db)return Promise.resolve();var ref=db.collection("public_profiles").doc(me.uid);return db.runTransaction(async function(tx){var snap=await tx.get(ref),d=snap.exists?(snap.data()||{}):{};if(d.welcomeBonusGranted===true)return;var balance=Number(d.coinBalance);if(!Number.isFinite(balance))balance=0;tx.set(ref,{uid:me.uid,coinBalance:balance+250,welcomeBonusGranted:true,welcomeBonusAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})})}
