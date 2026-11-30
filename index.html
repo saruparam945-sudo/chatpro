@@ -1373,45 +1373,79 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
   <script>
 (function(){
+  var lastSong = '';
+  var fetchedLines = [];
   var lineIdx = 0;
+
   setInterval(function(){
-    var ifr = document.getElementById('singTuneFrame');
-    var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
     var ta = document.getElementById('singLyrics');
-    if(!ta) return;
-
-    var prompter = document.getElementById('cpColorLyrics');
-    if(!prompter){
-      prompter = document.createElement('div');
-      prompter.id = 'cpColorLyrics';
-      prompter.style.cssText = 'margin-top:10px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:150px;overflow-y:auto;text-align:center;';
-      ta.parentNode.appendChild(prompter);
-    }
-
-    var lines = (ta.value || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-    if(!lines.length){
-      prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 कोई गाना चुनें या ऊपर बोल लिखें—धुन के साथ लाइनें रंग बदलेंगी!</div>';
-      return;
-    }
-
-    if(isPlaying){
-      lineIdx = (lineIdx + 1) % lines.length;
-    }
-
-    prompter.innerHTML = lines.map(function(line, i){
-      if(isPlaying && i === lineIdx){
-        return '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 10px rgba(255,46,122,0.5);">🎤 ' + line + '</div>';
+    if(ta){
+      ta.style.display = 'none';
+      var card = ta.closest('.singCard');
+      if(card){
+        Array.from(card.children).forEach(function(ch){
+          if(ch.id !== 'cpColorLyrics' && ch.tagName !== 'B' && !ch.querySelector('b')){
+            ch.style.display = 'none';
+          }
+        });
       }
-      return '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + line + '</div>';
-    }).join('');
+      var prompter = document.getElementById('cpColorLyrics');
+      if(!prompter){
+        prompter = document.createElement('div');
+        prompter.id = 'cpColorLyrics';
+        prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:175px;overflow-y:auto;text-align:center;';
+        ta.parentNode.appendChild(prompter);
+      }
 
-    var activeEl = document.getElementById('cpActiveLine');
-    if(activeEl){
-      activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      var ifr = document.getElementById('singTuneFrame');
+      var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
+      var qInput = document.getElementById('singTuneSearch');
+      var songName = (qInput && qInput.value.trim()) ? qInput.value.trim() : '';
+
+      if(isPlaying && songName && songName !== lastSong){
+        lastSong = songName;
+        lineIdx = 0;
+        fetchedLines = ['⏳ "' + songName + '" के बोल लोड हो रहे हैं...'];
+        fetch('https://lrclib.net' + encodeURIComponent(songName))
+          .then(function(r){ return r.json(); })
+          .then(function(arr){
+            var item = Array.isArray(arr) ? arr.find(function(x){ return x && x.plainLyrics; }) : null;
+            if(item && item.plainLyrics){
+              fetchedLines = item.plainLyrics.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+            } else {
+              fetchedLines = ['🎤 ' + songName + ' की धुन चल रही है—अपने सुर में गाएं!'];
+            }
+          })
+          .catch(function(){
+            fetchedLines = ['🎤 ' + songName + ' की धुन चल रही है—अपने सुर में गाएं!'];
+          });
+      }
+
+      if(!fetchedLines.length){
+        prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 ऊपर कोई भी गाना खोजकर चलाएं—यहीं बोल रंग बदलते हुए चलेंगे!</div>';
+        return;
+      }
+
+      if(isPlaying && fetchedLines.length > 1){
+        lineIdx = (lineIdx + 1) % fetchedLines.length;
+      }
+
+      prompter.innerHTML = fetchedLines.map(function(line, i){
+        if(isPlaying && i === lineIdx){
+          return '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 10px rgba(255,46,122,0.5);">🎤 ' + line + '</div>';
+        }
+        return '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + line + '</div>';
+      }).join('');
+
+      var activeEl = document.getElementById('cpActiveLine');
+      if(activeEl){
+        activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
     }
   }, 4000);
 })();
   </script>
+  
   
   
   
