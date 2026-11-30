@@ -1189,5 +1189,101 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
   
 
   
+
+<script>
+/* CP_MEHFIL_SEARCH_AD_BREAK_V1: isolated Live Music Search override only. */
+(function () {
+  "use strict";
+  var fallbackTracks = [
+    {t:"I Love You Bodyguard",id:"0JLRExeOH-k"},{t:"Kabhi Jo Badal Barse",id:"RazuWp5kSHk"},
+    {t:"Mera Mann Kehne Laga",id:"SbBi3NgtOwc"},{t:"Love Me Thoda Aur",id:"4rxAFT-z4nc"},
+    {t:"Hale Dil Murder 2",id:"uSibwB2TQC4"},{t:"Pyar Kiya Toh Nibhana",id:"OeeGeV3ve7k"},
+    {t:"Tum Hi Ho Aashiqui 2",id:"WWZxDA81JFk"},{t:"Aashiqui 2 Video Jukebox",id:"XNMMrbHMiNM"},
+    {t:"Chahun Main Ya Naa",id:"OQi2Z6Im8uQ"},{t:"Best Of Arijit Singh",id:"fdubeMFwuGs"},
+    {t:"Kabhi Jo Badal Barse Arijit",id:"KeyfUuXPOcY"}
+  ];
+  var activeTimer=null, searchSequence=0;
+  function byId(id){return document.getElementById(id)}
+  function validId(id){return typeof id==="string"&&/^[A-Za-z0-9_-]{11}$/.test(id)}
+  function fallbackId(q){
+    var query=String(q||"").toLowerCase();
+    var found=fallbackTracks.find(function(x){return x.t.toLowerCase().indexOf(query)!==-1||query.indexOf(x.t.toLowerCase())!==-1});
+    return (found||fallbackTracks[0]).id;
+  }
+  function extractId(data){
+    var rows=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
+    for(var i=0;i<rows.length;i++){
+      var row=rows[i]||{}, id=row.videoId||(row.id&&(row.id.videoId||row.id));
+      if(validId(id))return id;
+    }
+    return "";
+  }
+  function timedFetch(url,ms){
+    return Promise.race([
+      fetch(url,{method:"GET",mode:"cors",credentials:"omit",cache:"no-store"}).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}),
+      new Promise(function(_,reject){setTimeout(function(){reject(new Error("Search timeout"))},ms)})
+    ]);
+  }
+  async function searchVideo(q){
+    var url1="https://vid.puffyan.us/api/v1/search?q="+encodeURIComponent(q+" song")+"&type=video";
+    var url2="https://inv.nadeko.net/api/v1/search?q="+encodeURIComponent(q);
+    try{var a=extractId(await timedFetch(url1,4500));if(a)return a}catch(e){console.warn("Music search primary failed",e)}
+    try{var b=extractId(await timedFetch(url2,4500));if(b)return b}catch(e){console.warn("Music search backup failed",e)}
+    return fallbackId(q);
+  }
+  function ensureBreak(wrap){
+    var box=byId("cpMehfilSponsoredBreak");
+    if(box)return box;
+    box=document.createElement("div");box.id="cpMehfilSponsoredBreak";
+    box.style.cssText="box-sizing:border-box;width:100%;min-height:300px;margin-top:12px;padding:12px 8px;border-radius:14px;background:#17101b;color:#fff;text-align:center;display:none;overflow:hidden";
+    var title=document.createElement("b");title.textContent="Sponsored Break";title.style.cssText="display:block;color:#ffd27a;font-size:16px;margin:2px 0 6px";
+    var count=document.createElement("p");count.id="cpMehfilAdCountdown";count.textContent="⏳ 15 सेकंड में आपका गाना शुरू होगा...";count.style.cssText="margin:0 0 10px;font-size:13px;font-weight:700";
+    var slot=document.createElement("div");slot.id="cpMehfilAdSlot";slot.style.cssText="width:300px;height:250px;max-width:100%;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden";
+    box.appendChild(title);box.appendChild(count);box.appendChild(slot);wrap.parentNode.insertBefore(box,wrap);return box;
+  }
+  function mountAd(){
+    var slot=byId("cpMehfilAdSlot");if(!slot||slot.dataset.mounted==="1")return;slot.dataset.mounted="1";
+    var frame=document.createElement("iframe");frame.width="300";frame.height="250";frame.title="Sponsored banner advertisement 300x250";frame.loading="eager";frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.setAttribute("sandbox","allow-scripts allow-same-origin");frame.setAttribute("scrolling","no");frame.style.cssText="width:300px;height:250px;max-width:100%;border:0;display:block";
+    frame.src="https://saruparam945-sudo.github.io/chatpro-ads/?type=300";slot.appendChild(frame);
+  }
+  function showBreak(videoId,seq){
+    var frame=byId("shayariMusicFrame"),status=byId("shayariMusicStatus");if(!frame||!frame.parentNode||seq!==searchSequence)return;
+    var playerWrap=frame.parentNode,box=ensureBreak(playerWrap);
+    if(activeTimer)clearInterval(activeTimer);
+    frame.style.display="none";playerWrap.style.display="none";box.style.display="block";mountAd();
+    var left=15,label=byId("cpMehfilAdCountdown");
+    if(label)label.textContent="⏳ "+left+" सेकंड में आपका गाना शुरू होगा...";
+    if(status)status.textContent="Sponsored Break चल रहा है। विज्ञापन के बाद गाना इसी ऐप में शुरू होगा।";
+    activeTimer=setInterval(function(){
+      if(seq!==searchSequence){clearInterval(activeTimer);activeTimer=null;return}
+      left--;if(label)label.textContent=left>0?"⏳ "+left+" सेकंड में आपका गाना शुरू होगा...":"▶ आपका गाना शुरू हो रहा है...";
+      if(left<=0){clearInterval(activeTimer);activeTimer=null;box.style.display="none";playerWrap.style.display="";frame.style.display="block";
+        frame.src="https://www.youtube.com/embed/"+encodeURIComponent(videoId)+"?autoplay=1&rel=0";
+        if(status)status.textContent="▶ गाना इसी ऐप के अंदर चल रहा है।";
+      }
+    },1000);
+  }
+  function bind(){
+    var button=byId("shayariMusicPlay"),input=byId("shayariMusicSearch");
+    if(!button||!input||button.dataset.cpSearchOverride==="1")return;
+    button.dataset.cpSearchOverride="1";
+    async function run(event){
+      if(event){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation()}
+      var q=input.value.trim(),status=byId("shayariMusicStatus");
+      if(!q){if(status)status.textContent="पहले गाने या चैनल का नाम लिखें।";input.focus();return}
+      var seq=++searchSequence;if(activeTimer){clearInterval(activeTimer);activeTimer=null}
+      var frame=byId("shayariMusicFrame");if(frame)frame.src="about:blank";
+      if(status)status.textContent="🔍 गाना खोजा जा रहा है...";
+      try{var id=await searchVideo(q);if(seq===searchSequence&&validId(id))showBreak(id,seq)}
+      catch(e){console.error("ChatPro music search failed",e);if(status)status.textContent="गाना खोजने में समस्या हुई। कृपया दोबारा कोशिश करें।"}
+    }
+    button.addEventListener("click",run,true);
+    input.addEventListener("keydown",function(e){if(e.key==="Enter")run(e)},true);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});else bind();
+})();
+</script>
+
 </body>
 </html>
