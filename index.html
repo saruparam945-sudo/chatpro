@@ -1476,22 +1476,33 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
   var activeSong = null, startTime = 0, curMood = 'all';
 
-    function playSong(s){
+     var TRACKS = {
+    romantic: 'https://soundhelix.com',
+    sad: 'https://soundhelix.com',
+    sufi: 'https://soundhelix.com',
+    party: 'https://soundhelix.com',
+    retro: 'https://soundhelix.com'
+  };
+
+  function playSong(s){
     activeSong = s; startTime = Date.now();
-    var ifr = document.getElementById('singTuneFrame');
+    var aud = document.getElementById('cpTuneAudio');
     var listCard = document.getElementById('cpBuiltInCard');
-    if(!ifr){
-      ifr = document.createElement('iframe');
-      ifr.id = 'singTuneFrame';
+    if(!aud){
+      aud = document.createElement('audio');
+      aud.id = 'cpTuneAudio';
+      aud.controls = true;
+      aud.style.cssText = 'width:100%;height:42px;margin-bottom:8px;border-radius:10px;';
     }
-    ifr.allow = 'autoplay; encrypted-media; fullscreen';
-    ifr.style.cssText = 'display:block;width:100%;height:82px;border-radius:12px;border:1px solid #f59e0b;margin-bottom:8px;opacity:1;position:static;pointer-events:auto;background:#000;';
-    if(listCard && ifr.parentNode !== listCard){
-      listCard.insertBefore(ifr, listCard.firstChild);
+    if(listCard && aud.parentNode !== listCard){
+      listCard.insertBefore(aud, listCard.firstChild);
     }
-    ifr.src = 'https://youtube.com' + s.id + '?autoplay=1&playsinline=1&rel=0';
+    aud.src = TRACKS[s.mood] || TRACKS.romantic;
+    aud.volume = 1.0;
+    aud.play().catch(function(){});
     drawList();
-    }
+  }
+  
   
 
   function drawList(){
