@@ -907,6 +907,62 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 
 })();
 </script>
-
+<script>
+(function(){
+  function fixWatchPartyAndBack(){
+    const wp = document.getElementById('watchPartyPanel') || document.getElementById('watchPartyModal') || document.querySelector('[id*="watchParty"]');
+    if(wp){
+      wp.querySelectorAll('[style*="display:none"], [hidden]').forEach(el=>{
+        if(!el.querySelector('iframe') && el.tagName !== 'IFRAME') el.hidden = false;
+      });
+      const seats = wp.querySelectorAll('[id*="watchSeat"], [data-seat], .watch-seat, .partySeat');
+      seats.forEach((seat, idx)=>{
+        if(!seat.dataset.cpBound){
+          seat.dataset.cpBound = '1';
+          seat.style.cursor = 'pointer';
+          seat.addEventListener('click', function(e){
+            e.stopPropagation();
+            const user = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
+            if(seat.dataset.occupied === '1'){
+              seat.dataset.occupied = '0';
+              seat.innerHTML = '🎙️ Seat ' + (idx+1);
+              seat.style.background = '';
+            } else {
+              seat.dataset.occupied = '1';
+              seat.innerHTML = '👑 ' + user;
+              seat.style.background = '#ffe4ef';
+            }
+          });
+        }
+      });
+      const closeBtn = wp.querySelector('[id*="Close"], .watchPartyClose, .partyClose');
+      if(closeBtn && !closeBtn.dataset.cpClose){
+        closeBtn.dataset.cpClose = '1';
+        closeBtn.addEventListener('click', function(){
+          wp.querySelectorAll('iframe').forEach(f=>f.src='');
+          wp.style.display = 'none';
+          wp.hidden = true;
+        });
+      }
+    }
+  }
+  setInterval(fixWatchPartyAndBack, 800);
+  history.pushState({cpRoot:1}, '');
+  window.addEventListener('popstate', function(){
+    let closedAny = false;
+    document.querySelectorAll('[id*="Modal"],[id*="modal"],[id*="Panel"],[id*="panel"],[id*="Overlay"],[id*="overlay"]').forEach(el=>{
+      const st = getComputedStyle(el);
+      if(st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 120){
+        el.querySelectorAll('iframe').forEach(f=>f.src='');
+        el.style.display = 'none';
+        el.hidden = true;
+        closedAny = true;
+      }
+    });
+    if(closedAny) history.pushState({cpRoot:1}, '');
+  });
+})();
+</script>
+  
 </body>
 </html>
