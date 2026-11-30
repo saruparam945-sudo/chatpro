@@ -909,60 +909,81 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 </script>
 <script>
 (function(){
+  let lastOverlayOpen = false;
   function fixWatchPartyAndBack(){
     const wp = document.getElementById('watchPartyPanel') || document.getElementById('watchPartyModal') || document.querySelector('[id*="watchParty"]');
     if(wp){
-      wp.querySelectorAll('[style*="display:none"], [hidden]').forEach(el=>{
-        if(!el.querySelector('iframe') && el.tagName !== 'IFRAME') el.hidden = false;
+      wp.querySelectorAll('h2, .partyPanelHead').forEach(h=>{
+        if(h.textContent.includes('Watch Party')){
+          h.style.position = 'static';
+          h.style.marginBottom = '10px';
+          h.style.zIndex = '1';
+        }
       });
-      const seats = wp.querySelectorAll('[id*="watchSeat"], [data-seat], .watch-seat, .partySeat');
-      seats.forEach((seat, idx)=>{
-        if(!seat.dataset.cpBound){
-          seat.dataset.cpBound = '1';
-          seat.style.cursor = 'pointer';
-          seat.addEventListener('click', function(e){
+      Array.from(wp.querySelectorAll('div, button')).forEach(el=>{
+        const txt = (el.innerText || '').trim();
+        if(/^Seat [1-4](\s*•\s*Host)?\s*\n?खाली$/i.test(txt) || el.dataset.cpSeat){
+          el.style.position = 'relative';
+          el.style.zIndex = '50';
+          el.style.cursor = 'pointer';
+          if(!el.dataset.cpSeat){
+            const m = txt.match(/Seat ([1-4])/i);
+            el.dataset.cpSeat = m ? m : '1';
+            el.addEventListener('click', function(e){
+              e.stopPropagation();
+              const user = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'swarupmali694';
+              if(el.dataset.taken === '1'){
+                el.dataset.taken = '0';
+                el.innerHTML = '<div style="font-size:22px">🎙️</div><b>Seat ' + el.dataset.cpSeat + '</b><div style="font-size:11px;color:#888">खाली</div>';
+                el.style.background = '';
+                el.style.border = '';
+              } else {
+                el.dataset.taken = '1';
+                el.innerHTML = '<div style="font-size:22px">👤</div><b style="color:#d61f69">' + user + '</b><div style="font-size:11px;color:#059669">आप बैठे हैं</div>';
+                el.style.background = '#fff0f6';
+                el.style.border = '2px solid #f59e0b';
+              }
+            });
+          }
+        }
+        if(txt.includes('बंद करें') && !el.dataset.cpCloseDone){
+          el.dataset.cpCloseDone = '1';
+          el.style.position = 'relative';
+          el.style.zIndex = '60';
+          el.addEventListener('click', function(e){
             e.stopPropagation();
-            const user = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
-            if(seat.dataset.occupied === '1'){
-              seat.dataset.occupied = '0';
-              seat.innerHTML = '🎙️ Seat ' + (idx+1);
-              seat.style.background = '';
-            } else {
-              seat.dataset.occupied = '1';
-              seat.innerHTML = '👑 ' + user;
-              seat.style.background = '#ffe4ef';
-            }
+            wp.querySelectorAll('iframe').forEach(f=>f.src='');
+            wp.style.display = 'none';
+            wp.hidden = true;
           });
         }
       });
-      const closeBtn = wp.querySelector('[id*="Close"], .watchPartyClose, .partyClose');
-      if(closeBtn && !closeBtn.dataset.cpClose){
-        closeBtn.dataset.cpClose = '1';
-        closeBtn.addEventListener('click', function(){
-          wp.querySelectorAll('iframe').forEach(f=>f.src='');
-          wp.style.display = 'none';
-          wp.hidden = true;
-        });
-      }
     }
-  }
-  setInterval(fixWatchPartyAndBack, 800);
-  history.pushState({cpRoot:1}, '');
-  window.addEventListener('popstate', function(){
-    let closedAny = false;
-    document.querySelectorAll('[id*="Modal"],[id*="modal"],[id*="Panel"],[id*="panel"],[id*="Overlay"],[id*="overlay"]').forEach(el=>{
+    const anyOpen = Array.from(document.querySelectorAll('[id*="Modal"],[id*="modal"],[id*="Panel"],[id*="panel"],[id*="Room"],[id*="room"],[id*="Overlay"],[id*="overlay"]')).some(el=>{
       const st = getComputedStyle(el);
-      if(st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 120){
+      return st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 150 && el.id !== 'mainApp';
+    });
+    if(anyOpen && !lastOverlayOpen){
+      history.pushState({cpOverlay:1}, '');
+    }
+    lastOverlayOpen = anyOpen;
+  }
+  setInterval(fixWatchPartyAndBack, 600);
+  window.addEventListener('popstate', function(){
+    document.querySelectorAll('[id*="Modal"],[id*="modal"],[id*="Panel"],[id*="panel"],[id*="Room"],[id*="room"],[id*="Overlay"],[id*="overlay"]').forEach(el=>{
+      const st = getComputedStyle(el);
+      if(st.display !== 'none' && st.visibility !== 'hidden' && el.offsetHeight > 150 && el.id !== 'mainApp'){
         el.querySelectorAll('iframe').forEach(f=>f.src='');
         el.style.display = 'none';
         el.hidden = true;
-        closedAny = true;
       }
     });
-    if(closedAny) history.pushState({cpRoot:1}, '');
+    lastOverlayOpen = false;
   });
 })();
-</script>
+        </script>
+  
+
   
 </body>
 </html>
