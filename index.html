@@ -1371,80 +1371,120 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 })();
 </script>
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
-  <script>
+<script>
 (function(){
-  var lastSong = '';
-  var fetchedLines = [];
-  var lineIdx = 0;
+  var lastKey = '';
+  var syncedData = [];
+  var startTime = 0;
+
+  function parseLrc(lrc, plain){
+    var out = [];
+    if(lrc){
+      lrc.split('\n').forEach(function(line){
+        var m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
+        if(m && m[3].trim()){
+          out.push({ t: parseInt(m[1],10)*60 + parseFloat(m[2]), text: m[3].trim() });
+        }
+      });
+    }
+    if(!out.length && plain){
+      var lines = plain.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+      lines.forEach(function(txt, idx){
+        out.push({ t: idx * 4.2, text: txt });
+      });
+    }
+    return out;
+  }
+
+  async function fetchRealLyrics(rawTitle, userQuery){
+    var cleanTitle = (rawTitle || '').split('|')[0].split('-')[0].replace(/karaoke|instrumental|piano|cover|lyrics|with|track|song/gi, '').trim();
+    var queries = [cleanTitle, userQuery, cleanTitle.split(' ').slice(0, 3).join(' ')].filter(Boolean);
+    for(var i = 0; i < queries.length; i++){
+      try{
+        var res = await fetch('https://lrclib.net' + encodeURIComponent(queries[i]));
+        var arr = await res.json();
+        if(Array.isArray(arr) && arr.length){
+          var best = arr.find(function(x){ return x && x.syncedLyrics; }) || arr.find(function(x){ return x && x.plainLyrics; });
+          if(best) return parseLrc(best.syncedLyrics, best.plainLyrics);
+        }
+      }catch(e){}
+    }
+    return [];
+  }
 
   setInterval(function(){
     var ta = document.getElementById('singLyrics');
-    if(ta){
-      ta.style.display = 'none';
-      var card = ta.closest('.singCard');
-      if(card){
-        Array.from(card.children).forEach(function(ch){
-          if(ch.id !== 'cpColorLyrics' && ch.tagName !== 'B' && !ch.querySelector('b')){
-            ch.style.display = 'none';
-          }
-        });
-      }
-      var prompter = document.getElementById('cpColorLyrics');
-      if(!prompter){
-        prompter = document.createElement('div');
-        prompter.id = 'cpColorLyrics';
-        prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:175px;overflow-y:auto;text-align:center;';
-        ta.parentNode.appendChild(prompter);
-      }
-
-      var ifr = document.getElementById('singTuneFrame');
-      var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
-      var qInput = document.getElementById('singTuneSearch');
-      var songName = (qInput && qInput.value.trim()) ? qInput.value.trim() : '';
-
-      if(isPlaying && songName && songName !== lastSong){
-        lastSong = songName;
-        lineIdx = 0;
-        fetchedLines = ['⏳ "' + songName + '" के बोल लोड हो रहे हैं...'];
-        fetch('https://lrclib.net' + encodeURIComponent(songName))
-          .then(function(r){ return r.json(); })
-          .then(function(arr){
-            var item = Array.isArray(arr) ? arr.find(function(x){ return x && x.plainLyrics; }) : null;
-            if(item && item.plainLyrics){
-              fetchedLines = item.plainLyrics.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-            } else {
-              fetchedLines = ['🎤 ' + songName + ' की धुन चल रही है—अपने सुर में गाएं!'];
-            }
-          })
-          .catch(function(){
-            fetchedLines = ['🎤 ' + songName + ' की धुन चल रही है—अपने सुर में गाएं!'];
-          });
-      }
-
-      if(!fetchedLines.length){
-        prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 ऊपर कोई भी गाना खोजकर चलाएं—यहीं बोल रंग बदलते हुए चलेंगे!</div>';
-        return;
-      }
-
-      if(isPlaying && fetchedLines.length > 1){
-        lineIdx = (lineIdx + 1) % fetchedLines.length;
-      }
-
-      prompter.innerHTML = fetchedLines.map(function(line, i){
-        if(isPlaying && i === lineIdx){
-          return '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 10px rgba(255,46,122,0.5);">🎤 ' + line + '</div>';
+    if(!ta) return;
+    ta.style.display = 'none';
+    var card = ta.closest('.singCard');
+    if(card){
+      Array.from(card.children).forEach(function(ch){
+        if(ch.id !== 'cpColorLyrics' && ch.tagName !== 'B' && !ch.querySelector('b')){
+          ch.style.display = 'none';
         }
-        return '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + line + '</div>';
-      }).join('');
-
-      var activeEl = document.getElementById('cpActiveLine');
-      if(activeEl){
-        activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      }
+      });
     }
-  }, 4000);
+    var prompter = document.getElementById('cpColorLyrics');
+    if(!prompter){
+      prompter = document.createElement('div');
+      prompter.id = 'cpColorLyrics';
+      prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:180px;overflow-y:auto;text-align:center;';
+      ta.parentNode.appendChild(prompter);
+    }
+
+    var ifr = document.getElementById('singTuneFrame');
+    var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
+    var statusEl = document.getElementById('singTuneStatus') || (card && card.parentNode ? card.parentNode.querySelector('small, p, div') : null);
+    var fullTitle = '';
+    document.querySelectorAll('#partySingingStage *').forEach(function(el){
+      if(el.children.length === 0 && el.textContent && el.textContent.indexOf('धुन चल रही है') !== -1){
+        fullTitle = el.textContent.replace('धुन चल रही है','').replace('›','').trim();
+      }
+    });
+    var qInput = document.getElementById('singTuneSearch');
+    var userQ = (qInput && qInput.value.trim()) ? qInput.value.trim() : '';
+    var key = (ifr ? ifr.src : '') + '|' + fullTitle + '|' + userQ;
+
+    if(isPlaying && (fullTitle || userQ) && key !== lastKey){
+      lastKey = key;
+      syncedData = [];
+      startTime = Date.now();
+      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ "' + (fullTitle || userQ) + '" के टाइम-सिंक बोल लोड हो रहे हैं...</div>';
+      fetchRealLyrics(fullTitle, userQ).then(function(data){
+        syncedData = data;
+        startTime = Date.now();
+      });
+    }
+
+    if(!isPlaying){
+      prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 ऊपर कोई भी गाना खोजकर चलाएं—धुन की लय के साथ बोल चलेंगे!</div>';
+      return;
+    }
+
+    if(!syncedData.length){
+      prompter.innerHTML = '<div style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:14px;padding:8px;border-radius:8px;">🎤 ' + (fullTitle || userQ) + ' की धुन चल रही है!</div>';
+      return;
+    }
+
+    var elapsed = (Date.now() - startTime) / 1000;
+    var activeIdx = 0;
+    for(var j = 0; j < syncedData.length; j++){
+      if(elapsed >= syncedData[j].t) activeIdx = j;
+    }
+
+    prompter.innerHTML = syncedData.map(function(item, idx){
+      if(idx === activeIdx){
+        return '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 10px rgba(255,46,122,0.5);">🎤 ' + item.text + '</div>';
+      }
+      return '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + item.text + '</div>';
+    }).join('');
+
+    var activeEl = document.getElementById('cpActiveLine');
+    if(activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 1000);
 })();
-  </script>
+</script>
+  
   
   
   
