@@ -745,14 +745,16 @@ async function shareChatProAndReward(button){
   if(button&&button.dataset.busy==="1")return;
   if(button){button.dataset.busy="1";button.disabled=true}
   try{
-    if(navigator.share){
-      var sharePromise=navigator.share({title:"ChatPro",text:CHATPRO_SHARE_MESSAGE});
-      Promise.resolve(sharePromise).catch(function(err){if(err&&err.name!=="AbortError")console.warn("ChatPro share:",err)});
-    }else{
-      var waUrl="https://wa.me/?text="+encodeURIComponent(CHATPRO_SHARE_MESSAGE);
-      var waWindow=window.open(waUrl,"_blank","noopener,noreferrer");
-      if(!waWindow)window.location.href=waUrl;
-    }
+    try{
+      if(navigator.share){
+        var sharePromise=navigator.share({title:"ChatPro",text:CHATPRO_SHARE_MESSAGE});
+        Promise.resolve(sharePromise).catch(function(err){if(err&&err.name!=="AbortError")console.warn("ChatPro share:",err)});
+      }else{
+        var waUrl="https://wa.me/?text="+encodeURIComponent(CHATPRO_SHARE_MESSAGE);
+        var waWindow=window.open(waUrl,"_blank","noopener,noreferrer");
+        if(!waWindow)window.location.href=waUrl;
+      }
+    }catch(shareError){console.warn("ChatPro share unavailable:",shareError)}
     var ref=db.collection("public_profiles").doc(me.uid),newBalance=0;
     await db.runTransaction(async function(tx){
       var snap=await tx.get(ref),d=snap.exists?(snap.data()||{}):{};
