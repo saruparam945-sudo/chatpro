@@ -1379,17 +1379,16 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
   function parseLrc(lrc, plain){
     var out = [];
-    if(lrc){
+    if(lrc && typeof lrc === 'string'){
       lrc.split('\n').forEach(function(line){
         var m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
-        if(m && m[3].trim()){
+        if(m && m[3] && m[3].trim()){
           out.push({ t: parseInt(m[1],10)*60 + parseFloat(m[2]), text: m[3].trim() });
         }
       });
     }
-    if(!out.length && plain){
-      var lines = plain.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-      lines.forEach(function(txt, idx){
+    if(!out.length && plain && typeof plain === 'string'){
+      plain.split('\n').map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(txt, idx){
         out.push({ t: idx * 4.2, text: txt });
       });
     }
@@ -1397,8 +1396,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }
 
   async function fetchRealLyrics(rawTitle, userQuery){
-    var cleanTitle = (rawTitle || '').split('|')[0].split('-')[0].replace(/karaoke|instrumental|piano|cover|lyrics|with|track|song/gi, '').trim();
-    var queries = [cleanTitle, userQuery, cleanTitle.split(' ').slice(0, 3).join(' ')].filter(Boolean);
+    var part1 = String(rawTitle || '').split('|')[0] || '';
+    var part2 = part1.split('-')[0] || '';
+    var cleanTitle = part2.replace(/karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic|guitar|chords/gi, '').trim();
+    var queries = [cleanTitle, userQuery, cleanTitle.split(/\s+/).slice(0, 3).join(' ')].filter(Boolean);
     for(var i = 0; i < queries.length; i++){
       try{
         var res = await fetch('https://lrclib.net' + encodeURIComponent(queries[i]));
@@ -1434,11 +1435,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
     var ifr = document.getElementById('singTuneFrame');
     var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
-    var statusEl = document.getElementById('singTuneStatus') || (card && card.parentNode ? card.parentNode.querySelector('small, p, div') : null);
     var fullTitle = '';
     document.querySelectorAll('#partySingingStage *').forEach(function(el){
       if(el.children.length === 0 && el.textContent && el.textContent.indexOf('धुन चल रही है') !== -1){
-        fullTitle = el.textContent.replace('धुन चल रही है','').replace('›','').trim();
+        fullTitle = el.textContent.replace('धुन चल रही है','').replace('›','').replace(/•/g,'').trim();
       }
     });
     var qInput = document.getElementById('singTuneSearch');
@@ -1449,7 +1449,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
       lastKey = key;
       syncedData = [];
       startTime = Date.now();
-      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ "' + (fullTitle || userQ) + '" के टाइम-सिंक बोल लोड हो रहे हैं...</div>';
+      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ "' + (userQ || 'गाने') + '" के बोल लोड हो रहे हैं...</div>';
       fetchRealLyrics(fullTitle, userQ).then(function(data){
         syncedData = data;
         startTime = Date.now();
@@ -1462,7 +1462,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     }
 
     if(!syncedData.length){
-      prompter.innerHTML = '<div style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:14px;padding:8px;border-radius:8px;">🎤 ' + (fullTitle || userQ) + ' की धुन चल रही है!</div>';
+      prompter.innerHTML = '<div style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:14px;padding:8px;border-radius:8px;">🎤 ' + (userQ || 'गाने') + ' की धुन चल रही है!</div>';
       return;
     }
 
@@ -1484,6 +1484,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }, 1000);
 })();
 </script>
+  
   
   
   
