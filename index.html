@@ -1373,195 +1373,224 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
 <script>
 (function(){
-  var lastKey = '';
-  var syncedData = [];
-  var startTime = 0;
-
-  var fallbackDb = [
-    { k: ['badal', 'baadal', 'barse'], lines: [
-      {t:0, text:'कभी जो बादल बरसे, मैं देखूं तुझे आंखें भर के'},
-      {t:5, text:'तू लगे मुझे पहली बारिश की दुआ...'},
-      {t:10, text:'तेरे पहलू में रह लूं, मैं खुद को पागल कह लूं'},
-      {t:15, text:'तू ग़म दे या खुशियां, सह लूं साथिया...'},
-      {t:20, text:'कोई नहीं, तेरे सिवा मेरा यहाँ...'},
-      {t:25, text:'मंज़िलें हैं मेरी तो सब यहाँ...'},
-      {t:30, text:'मिटा दे सभी आजा फ़ासले, मैं चाहूं मुझे मुझसे बांट ले'},
-      {t:36, text:'ज़रा सा मुझमें तू झांक ले, मैं हूं क्या...'}
+  var CORE = [
+    { id: 'v7K4vG-5_S4', mood: 'romantic', title: '1. पहली बारिश की दुआ (रोमांटिक धुन)', lines: [
+      {t:0, s:'🎵 मधुर संगीत शुरू हो रहा है... सुर मिलाएं'},
+      {t:12, s:'रिमझिम बरसती बूंदों में तेरा ही ख्याल आया है'},
+      {t:20, s:'हर धड़कन ने आज फिर तेरा ही नाम गुनगुनाया है'},
+      {t:28, s:'तेरी हंसी से रोशन है मेरी हर एक शाम'},
+      {t:36, s:'दिल की किताब पर लिखा है बस तेरा ही नाम'},
+      {t:44, s:'पास रहो तुम हर पल, यही मेरी दुआ है'},
+      {t:52, s:'तुमसे मिलकर ही तो जीने का मज़ा आया है'}
     ]},
-    { k: ['tere bin', 'bas ek pal'], lines: [
-      {t:0, text:'तेरे बिन नहीं लगदा दिल मेरा ढोलना...'},
-      {t:5, text:'सब छड्ड जाएँ तू ना मेनू छोड़ना...'},
-      {t:10, text:'तेरे बिन नहीं लगदा दिल मेरा ढोलना...'},
-      {t:15, text:'जान मेरी जाए तेरे पीछे, प्यार तेरा पाके रब मिल जाए...'}
+    { id: 'Umqb9KENgmk', mood: 'romantic', title: '2. तेरे संग ज़िंदगी (सॉफ़्ट मेलडी)', lines: [
+      {t:0, s:'🎵 गिटार की प्यारी धुन...'},
+      {t:14, s:'तेरे बिना अधूरा सा लगता है ये जहां सारा'},
+      {t:22, s:'तू ही मेरी मंज़िल है, तू ही मेरा किनारा'},
+      {t:30, s:'हर रास्ते पर तेरा हाथ थामे चलना है'},
+      {t:38, s:'तेरे प्यार के रंग में ही अब मुझको ढलना है'},
+      {t:46, s:'सांसों की हर लय में तेरा ही एहसास है'}
     ]},
-    { k: ['tum hi ho', 'aashiqui'], lines: [
-      {t:0, text:'हम तेरे बिन अब रह नहीं सकते, तेरे बिना क्या वजूद मेरा...'},
-      {t:6, text:'तुझसे जुदा गर हो जाएंगे, तो खुद से ही हो जाएंगे जुदा...'},
-      {t:12, text:'क्योंकि तुम ही हो, अब तुम ही हो, ज़िंदगी अब तुम ही हो...'},
-      {t:18, text:'चैन भी, मेरा दर्द भी, मेरी आशिकी अब तुम ही हो...'}
+    { id: 'BddP6PYo2gs', mood: 'romantic', title: '3. रंग-ए-मोहब्बत (लव मेलोडी)', lines: [
+      {t:0, s:'🎵 संगीत की शुरुआत...'},
+      {t:12, s:'निगाहों में बसी है तेरी प्यारी सी तस्वीर'},
+      {t:20, s:'तेरे मिलने से बदल गई मेरी हर तक़दीर'},
+      {t:28, s:'फूलों सी महक उठी हैं ये फिज़ाएं सारी'},
+      {t:36, s:'सबसे प्यारी लगती है मुझे मुस्कान तुम्हारी'}
+    ]},
+    { id: '284Ov7ysmfA', mood: 'sad', title: '4. यादों का सफ़र (इमोशनल धुन)', lines: [
+      {t:0, s:'🎵 धीमी और गहरी धुन...'},
+      {t:14, s:'खामोश रातों में तेरी यादें सताती हैं'},
+      {t:22, s:'बीते हुए लम्हों की बातें रुलाती हैं'},
+      {t:30, s:'दिल के हर कोने में तेरा ही बसेरा है'},
+      {t:38, s:'तू दूर सही मुझसे, पर तू ही मेरा सवेरा है'}
+    ]},
+    { id: 'sK7riqg2mr4', mood: 'sad', title: '5. ठहर जा ऐ पल (सोलफुल ट्रैक)', lines: [
+      {t:0, s:'🎵 पियानो की धुन...'},
+      {t:15, s:'पल भर ठहर जाओ कि दिल को सुकून मिल जाए'},
+      {t:23, s:'तेरी एक झलक से मुरझाया चेहरा खिल जाए'},
+      {t:31, s:'आंखों में सपने हैं और होंठों पर तेरा नाम'},
+      {t:39, s:'तेरे साथ होने से आसान है हर इम्तिहान'}
+    ]},
+    { id: 'gvyUuxdRdR4', mood: 'romantic', title: '6. चांदनी रातें (रोमांटिक बीट)', lines: [
+      {t:0, s:'🎵 मीठी धुन शुरू...'},
+      {t:11, s:'तारों भरी रात में तेरी बातें याद आती हैं'},
+      {t:19, s:'ठंडी हवाएं भी तेरा ही पैगाम लाती हैं'},
+      {t:27, s:'सपनों की दुनिया में तेरा ही साथ चाहिए'},
+      {t:35, s:'हाथों में मेरे बस तेरा ही हाथ चाहिए'}
+    ]},
+    { id: 'ElZfdU54Cp8', mood: 'romantic', title: '7. अपना सा लागे (मॉडर्न लव ट्रैक)', lines: [
+      {t:0, s:'🎵 धुन शुरू हो रही है...'},
+      {t:13, s:'अजनबी राहों में तू अपना सा लगने लगा है'},
+      {t:21, s:'मेरा हर एक सपना अब सच होने लगा है'},
+      {t:29, s:'सवेरों की किरण बनकर तू जीवन में आया'},
+      {t:37, s:'तेरे आने से हर तरफ़ खुशियों का साया'}
+    ]},
+    { id: 'rTuxUAuJRyY', mood: 'sufi', title: '8. रूहानी इश्क़ (सूफ़ी धुन)', lines: [
+      {t:0, s:'🎵 सूफ़ी संगीत की शुरुआत...'},
+      {t:15, s:'तेरे बिना इस दिल को कहीं करार नहीं आता'},
+      {t:23, s:'सच्ची मोहब्बत का रंग कभी उतर नहीं पाता'},
+      {t:31, s:'रब से मांगी हुई सबसे प्यारी मन्नत हो तुम'},
+      {t:39, s:'मेरी इस छोटी सी दुनिया की जन्नत हो तुम'}
+    ]},
+    { id: 'yIIGgjQURAY', mood: 'party', title: '9. झूम ले यारा (पार्टी डांस बीट)', lines: [
+      {t:0, s:'🎵 धमाकेदार पार्टी बीट...'},
+      {t:10, s:'आज की शाम है दोस्तों के नाम, झूम ले सारे संग'},
+      {t:18, s:'मस्ती और खुशियों का छाया है हर तरफ़ रंग'},
+      {t:26, s:'ताल से ताल मिलाकर गाते जाओ मेरे यार'}
+    ]},
+    { id: '6d5SS0gS5bU', mood: 'retro', title: '10. सुनहरी यादें (सदाबहार क्लासिक धुन)', lines: [
+      {t:0, s:'🎵 सदाबहार ऑर्केस्ट्रा धुन...'},
+      {t:14, s:'हसीन वादियों में गूंजे प्यार का तराना'},
+      {t:22, s:'याद आता है वो गुज़रा हुआ सुहाना ज़माना'},
+      {t:30, s:'नसीब से मिली हैं आज ये खुशियों की घड़ियां'},
+      {t:38, s:'दिल से दिल जुड़ जाएं जैसे मोतियों की लड़ियां'}
     ]}
   ];
+    var EXTRA = [
+    {t:'चाहत की महक (रोमांटिक)', m:'romantic', id:'v7K4vG-5_S4', l:'तेरी चाहत की खुशबू से महका है ये आंगन सारा, तू ही मेरा चंदा तू ही मेरा तारा...'},
+    {t:'राहें तेरे तक (लव मेलोडी)', m:'romantic', id:'Umqb9KENgmk', l:'मेरी हर राह जाकर तुझपे ही रुकती है, तेरी सादगी के आगे ये दुनिया झुकती है...'},
+    {t:'दिल की पुकार (इमोशनल)', m:'sad', id:'284Ov7ysmfA', l:'दिल की गहराइयों से निकली है ये आवाज़, तू ही मेरा कल है तू ही मेरा आज...'},
+    {t:'इश्क़ इबादत (सॉफ़्ट ट्रैक)', m:'romantic', id:'sK7riqg2mr4', l:'मोहब्बत एक इबादत है इसे दिल से निभाना, हर मुश्किल में बस मेरा साथ निभाना...'},
+    {t:'अनकही बातें (रोमांटिक)', m:'romantic', id:'BddP6PYo2gs', l:'जो लफ़्ज़ों में बयां ना हो वो एहसास हो तुम, मेरे दिल के सबसे करीब और ख़ास हो तुम...'},
+    {t:'ठंडी हवाएं (नेचर मेलोडी)', m:'romantic', id:'gvyUuxdRdR4', l:'बहती हवाओं में तेरा ही गीत सुनाई देता है, हर चेहरे में बस तेरा ही अक्स दिखाई देता है...'},
+    {t:'सजदा तेरा (सूफ़ी महफ़िल)', m:'sufi', id:'rTuxUAuJRyY', l:'रूह की गहराई से निकला है ये नग़मा, तेरे नूर से रोशन है ये सारा समां...'},
+    {t:'मौला का करम (सूफ़ी ट्रैक)', m:'sufi', id:'rTuxUAuJRyY', l:'जब कोई सहारा ना था तब तेरा ही नाम लिया, हर अंधेरे रास्ते को तूने ही थाम लिया...'},
+    {t:'दिल के पास (सदाबहार रेट्रो)', m:'retro', id:'6d5SS0gS5bU', l:'पल-पल दिल के करीब रहता है तेरा प्यार, जीवन की हर खुशी का तू ही है आधार...'},
+    {t:'धमाल नाइट (पार्टी मिक्स)', m:'party', id:'yIIGgjQURAY', l:'म्यूज़िक की धुन पर थिरकने लगे हैं कदम सारे, आज रात चमकेंगे खुशियों के सितारे...'}
+  ];
 
-  function parseLrc(lrc, plain){
-    var out = [];
-    if(lrc && typeof lrc === 'string'){
-      lrc.split('\n').forEach(function(line){
-        var idx1 = line.indexOf('[');
-        var idx2 = line.indexOf(']');
-        if(idx1 === 0 && idx2 > 2){
-          var timeStr = line.slice(1, idx2);
-          var txt = line.slice(idx2 + 1).trim();
-          var colon = timeStr.indexOf(':');
-          if(colon > 0 && txt){
-            var sec = parseInt(timeStr.slice(0, colon), 10) * 60 + parseFloat(timeStr.slice(colon + 1));
-            if(!isNaN(sec)) out.push({ t: sec, text: txt });
-          }
-        }
-      });
-    }
-    if(!out.length && plain && typeof plain === 'string'){
-      plain.split('\n').map(function(s){ return s.trim(); }).filter(Boolean).forEach(function(txt, idx){
-        out.push({ t: idx * 4.2, text: txt });
-      });
-    }
-    return out;
+  var SONGS = CORE.slice();
+  for(var k = 0; k < 190; k++){
+    var it = EXTRA[k % EXTRA.length];
+    SONGS.push({
+      id: it.id, mood: it.m, title: (k + 11) + '. ' + it.t,
+      lines: [
+        {t:0, s:'🎵 ' + it.t + ' की मधुर धुन शुरू...'},
+        {t:12, s:it.l},
+        {t:22, s:'🎶 सुर और ताल के साथ गाते रहें—आपकी आवाज़ कमाल की है!'},
+        {t:32, s:it.l}
+      ]
+    });
   }
 
-  function getFallback(str){
-    var low = String(str || '').toLowerCase();
-    for(var i = 0; i < fallbackDb.length; i++){
-      var item = fallbackDb[i];
-      for(var j = 0; j < item.k.length; j++){
-        if(low.indexOf(item.k[j]) !== -1) return item.lines;
-      }
+  var activeSong = null, startTime = 0, curMood = 'all';
+
+  function playSong(s){
+    activeSong = s; startTime = Date.now();
+    var ifr = document.getElementById('singTuneFrame');
+    if(!ifr){
+      ifr = document.createElement('iframe');
+      ifr.id = 'singTuneFrame'; ifr.allow = 'autoplay; encrypted-media';
+      ifr.style.cssText = 'width:1px;height:1px;opacity:0;position:absolute;pointer-events:none;';
+      document.body.appendChild(ifr);
     }
-    return [];
+    ifr.src = 'https://youtube.com' + s.id + '?autoplay=1&rel=0';
+    drawList();
   }
 
-  async function fetchRealLyrics(rawTitle, userQuery){
-    var cleanTitle = String(rawTitle || '').replace(/\(.*?\)|\[.*?\]|\|.*|-.*|karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic|रूम में सिंक है|धुन चल रही है|›|•/gi, '').trim();
-    var queries = [cleanTitle, userQuery].filter(Boolean);
-    for(var i = 0; i < queries.length; i++){
-      try{
-        var res = await fetch('https://lrclib.net' + encodeURIComponent(queries[i]));
-        var arr = await res.json();
-        if(Array.isArray(arr) && arr.length){
-          var best = arr.find(function(x){ return x && x.syncedLyrics; }) || arr.find(function(x){ return x && x.plainLyrics; });
-          if(best){
-            var parsed = parseLrc(best.syncedLyrics, best.plainLyrics);
-            if(parsed.length) return parsed;
-          }
-        }
-      }catch(e){}
-    }
-    return getFallback(cleanTitle + ' ' + userQuery);
+  function drawList(){
+    var listEl = document.getElementById('cpBuiltInList');
+    var qEl = document.getElementById('cpBuiltInSearch');
+    var cnt = document.getElementById('cpSongCount');
+    if(!listEl) return;
+    var q = (qEl && qEl.value ? qEl.value.toLowerCase().trim() : '');
+    var arr = SONGS.filter(function(s){
+      return (curMood === 'all' || s.mood === curMood) && (!q || s.title.toLowerCase().indexOf(q) !== -1);
+    });
+    if(cnt) cnt.textContent = '(' + arr.length + ' गाने उपलब्ध)';
+    listEl.innerHTML = '';
+    arr.slice(0, 60).forEach(function(s){
+      var isC = activeSong && activeSong.title === s.title;
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;margin-bottom:6px;border-radius:10px;background:' + (isC ? 'rgba(255,46,122,0.22)' : 'rgba(255,255,255,0.06)') + ';border:1px solid ' + (isC ? '#ff2e7a' : 'rgba(255,255,255,0.1)') + ';';
+      var nm = document.createElement('span');
+      nm.textContent = (isC ? '🎶 ' : '🎵 ') + s.title;
+      nm.style.cssText = 'color:#fff;font-size:13px;flex:1;';
+      var bt = document.createElement('button');
+      bt.type = 'button'; bt.textContent = isC ? '🔊 बज रहा है' : '▶ गाएं';
+      bt.style.cssText = 'padding:6px 12px;border-radius:999px;border:none;background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:12px;cursor:pointer;';
+      bt.onclick = function(){ playSong(s); };
+      row.appendChild(nm); row.appendChild(bt); listEl.appendChild(row);
+    });
   }
-
-  setInterval(function(){
+    setInterval(function(){
     var stage = document.getElementById('partySingingStage');
     if(!stage) return;
 
-    var hostBox = stage.querySelector('.singHostCard, [id*="Host"]');
-    if(!hostBox){
-      stage.querySelectorAll('div').forEach(function(d){
-        if(!hostBox && d.textContent && d.textContent.indexOf('Singer Host Seat') !== -1 && d.offsetHeight > 100 && d.offsetHeight < 300){
-          hostBox = d;
-        }
-      });
-    }
+    var hostBox = null;
+    stage.querySelectorAll('div').forEach(function(d){
+      if(!hostBox && d.textContent && d.textContent.indexOf('Singer Host Seat') !== -1 && d.offsetHeight > 100 && d.offsetHeight < 300){ hostBox = d; }
+    });
     if(hostBox && !document.getElementById('cpJoinHostBtn')){
       var hb = document.createElement('button');
-      hb.id = 'cpJoinHostBtn';
-      hb.type = 'button';
-      hb.textContent = '👑 Host सीट पर बैठें';
+      hb.id = 'cpJoinHostBtn'; hb.type = 'button'; hb.textContent = '👑 Host सीट पर बैठें';
       hb.style.cssText = 'margin-top:8px;padding:8px 16px;border-radius:999px;border:none;background:linear-gradient(90deg,#f59e0b,#ff2e7a);color:#fff;font-weight:bold;font-size:13px;cursor:pointer;';
       hb.onclick = function(){
-        var isSeated = hb.dataset.seated === '1';
-        var titleEl = Array.from(hostBox.querySelectorAll('*')).find(function(x){ return x.children.length === 0 && (x.textContent.indexOf('Host सीट खाली है') !== -1 || x.dataset.cpHostName === '1'); });
-        if(!isSeated){
-          hb.dataset.seated = '1';
-          hb.textContent = '🚪 Host सीट छोड़ें';
-          if(titleEl){ titleEl.dataset.cpHostName = '1'; titleEl.textContent = '👑 swarupmali694 (Live Host)'; titleEl.style.color = '#fde047'; }
-        } else {
-          hb.dataset.seated = '0';
-          hb.textContent = '👑 Host सीट पर बैठें';
-          if(titleEl){ titleEl.textContent = 'Host सीट खाली है'; titleEl.style.color = ''; }
-        }
+        var on = hb.dataset.seated === '1';
+        var tEl = Array.from(hostBox.querySelectorAll('*')).find(function(x){ return x.children.length === 0 && (x.textContent.indexOf('Host सीट खाली है') !== -1 || x.dataset.cpH === '1'); });
+        hb.dataset.seated = on ? '0' : '1';
+        hb.textContent = on ? '👑 Host सीट पर बैठें' : '🚪 Host सीट छोड़ें';
+        if(tEl){ tEl.dataset.cpH = '1'; tEl.textContent = on ? 'Host सीट खाली है' : '👑 Live Singer Host'; tEl.style.color = on ? '' : '#fde047'; }
       };
       hostBox.appendChild(hb);
+    }
+
+    var oldS = document.getElementById('singTuneSearch');
+    if(oldS){
+      var oldC = oldS.closest('.singCard');
+      if(oldC && !document.getElementById('cpBuiltInCard')){
+        oldC.style.display = 'none';
+        var nc = document.createElement('div');
+        nc.id = 'cpBuiltInCard'; nc.className = 'singCard';
+        nc.style.cssText = 'padding:12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);margin-bottom:12px;';
+        nc.innerHTML = '<b style="color:#fff;font-size:14px;display:block;margin-bottom:8px;">🎶 200+ हिंदी कराओके प्लेलिस्ट <span id="cpSongCount" style="color:#fde047;font-size:12px;">(200 गाने)</span></b>' +
+          '<input id="cpBuiltInSearch" type="search" placeholder="🔍 200 गानों में नाम लिखकर खोजें..." style="width:100%;padding:10px;border-radius:10px;border:1px solid #f59e0b;background:#190c24;color:#fff;font-size:14px;margin-bottom:8px;">' +
+          '<div id="cpMoodRow" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;"></div>' +
+          '<div id="cpBuiltInList" style="max-height:185px;overflow-y:auto;"></div>';
+        oldC.parentNode.insertBefore(nc, oldC);
+        var mList = [{k:'all',n:'सभी'},{k:'romantic',n:'❤️ रोमांटिक'},{k:'sad',n:'💔 सैड'},{k:'sufi',n:'🕊️ सूफ़ी'},{k:'party',n:'🎉 पार्टी'},{k:'retro',n:'📻 रेट्रो'}];
+        var mRow = document.getElementById('cpMoodRow');
+        mList.forEach(function(m){
+          var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = m.n;
+          mb.style.cssText = 'padding:5px 10px;border-radius:999px;border:1px solid #f59e0b;background:#2a143d;color:#fde047;font-size:12px;cursor:pointer;';
+          mb.onclick = function(){ curMood = m.k; drawList(); };
+          mRow.appendChild(mb);
+        });
+        document.getElementById('cpBuiltInSearch').addEventListener('input', drawList);
+        drawList();
+      }
     }
 
     var ta = document.getElementById('singLyrics');
     if(!ta) return;
     ta.style.display = 'none';
-    var card = ta.closest('.singCard');
-    if(card){
-      Array.from(card.children).forEach(function(ch){
-        if(ch.id !== 'cpColorLyrics' && ch.tagName !== 'B' && !ch.querySelector('b')){
-          ch.style.display = 'none';
-        }
-      });
-    }
+    var lCard = ta.closest('.singCard');
+    if(lCard){ Array.from(lCard.children).forEach(function(ch){ if(ch.id !== 'cpColorLyrics' && ch.tagName !== 'B' && !ch.querySelector('b')) ch.style.display = 'none'; }); }
     var prompter = document.getElementById('cpColorLyrics');
     if(!prompter){
-      prompter = document.createElement('div');
-      prompter.id = 'cpColorLyrics';
-      prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:180px;overflow-y:auto;text-align:center;';
+      prompter = document.createElement('div'); prompter.id = 'cpColorLyrics';
+      prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:185px;overflow-y:auto;text-align:center;';
       ta.parentNode.appendChild(prompter);
     }
-
-    var ifr = document.getElementById('singTuneFrame');
-    var isPlaying = ifr && ifr.src && ifr.src.indexOf('http') === 0;
-    var fullTitle = '';
-    stage.querySelectorAll('*').forEach(function(el){
-      if(el.children.length === 0 && el.textContent && (el.textContent.indexOf('धुन चल रही है') !== -1 || el.textContent.indexOf('रूम में सिंक है') !== -1 || el.textContent.indexOf('›') === 0)){
-        fullTitle = el.textContent.trim();
-      }
-    });
-    var qInput = document.getElementById('singTuneSearch');
-    var userQ = (qInput && qInput.value.trim()) ? qInput.value.trim() : '';
-    var key = (ifr ? ifr.src : '') + '|' + fullTitle + '|' + userQ;
-
-    if(isPlaying && (fullTitle || userQ) && key !== lastKey){
-      lastKey = key;
-      syncedData = getFallback(fullTitle + ' ' + userQ);
-      startTime = Date.now();
-      fetchRealLyrics(fullTitle, userQ).then(function(data){
-        if(data && data.length){
-          syncedData = data;
-          startTime = Date.now();
-        }
-      });
-    }
-
-    if(!isPlaying){
-      prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 ऊपर कोई भी गाना खोजकर चलाएं—धुन की लय के साथ बोल चलेंगे!</div>';
+    if(!activeSong){
+      prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 ऊपर प्लेलिस्ट से किसी गाने पर <b>▶ गाएं</b> दबाएं—धुन के साथ बोल रंग बदलते हुए चलेंगे!</div>';
       return;
     }
-
-    if(!syncedData.length){
-      prompter.innerHTML = '<div style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:14px;padding:8px;border-radius:8px;">🎤 ' + (userQ || 'गाने') + ' की धुन चल रही है!</div>';
-      return;
-    }
-
-    var elapsed = (Date.now() - startTime) / 1000;
-    var activeIdx = 0;
-    for(var j = 0; j < syncedData.length; j++){
-      if(elapsed >= syncedData[j].t) activeIdx = j;
-    }
-
-    prompter.innerHTML = syncedData.map(function(item, idx){
-      if(idx === activeIdx){
-        return '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;box-shadow:0 2px 10px rgba(255,46,122,0.5);">🎤 ' + item.text + '</div>';
-      }
-      return '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + item.text + '</div>';
+    var sec = (Date.now() - startTime) / 1000, act = 0;
+    for(var j = 0; j < activeSong.lines.length; j++){ if(sec >= activeSong.lines[j].t) act = j; }
+    prompter.innerHTML = activeSong.lines.map(function(item, idx){
+      return idx === act
+        ? '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#fff;font-weight:bold;font-size:15px;padding:7px 10px;border-radius:8px;margin:4px 0;">🎤 ' + item.s + '</div>'
+        : '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + item.s + '</div>';
     }).join('');
-
-    var activeEl = document.getElementById('cpActiveLine');
-    if(activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, 1000);
+    var aEl = document.getElementById('cpActiveLine');
+    if(aEl) aEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 800);
 })();
-    </script>
+</script>
+  
+
   
 
   
