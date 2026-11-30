@@ -1381,9 +1381,16 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     var out = [];
     if(lrc && typeof lrc === 'string'){
       lrc.split('\n').forEach(function(line){
-        var m = line.match(/\[(\d+):(\d+(?:\.\d+)?)\](.*)/);
-        if(m && m[3] && m[3].trim()){
-          out.push({ t: parseInt(m[1],10)*60 + parseFloat(m[2]), text: m[3].trim() });
+        var idx1 = line.indexOf('[');
+        var idx2 = line.indexOf(']');
+        if(idx1 === 0 && idx2 > 2){
+          var timeStr = line.slice(1, idx2);
+          var txt = line.slice(idx2 + 1).trim();
+          var colon = timeStr.indexOf(':');
+          if(colon > 0 && txt){
+            var sec = parseInt(timeStr.slice(0, colon), 10) * 60 + parseFloat(timeStr.slice(colon + 1));
+            if(!isNaN(sec)) out.push({ t: sec, text: txt });
+          }
         }
       });
     }
@@ -1396,10 +1403,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }
 
   async function fetchRealLyrics(rawTitle, userQuery){
-    var part1 = String(rawTitle || '').split('|')[0] || '';
-    var part2 = part1.split('-')[0] || '';
-    var cleanTitle = part2.replace(/karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic|guitar|chords/gi, '').trim();
-    var queries = [cleanTitle, userQuery, cleanTitle.split(/\s+/).slice(0, 3).join(' ')].filter(Boolean);
+    var cleanTitle = String(rawTitle || '').replace(/\(.*?\)|\[.*?\]|\|.*|-.*|karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic/gi, '').trim();
+    var queries = [cleanTitle, userQuery].filter(Boolean);
     for(var i = 0; i < queries.length; i++){
       try{
         var res = await fetch('https://lrclib.net' + encodeURIComponent(queries[i]));
@@ -1484,6 +1489,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   }, 1000);
 })();
 </script>
+  
   
   
   
