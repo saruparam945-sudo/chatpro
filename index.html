@@ -1371,5 +1371,25 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 })();
 </script>
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
+  <script>
+(function(){
+  setInterval(function(){
+    var ifr = document.getElementById('singTuneFrame');
+    if(ifr && ifr.src && ifr.src.indexOf('://youtube.com') !== -1){
+      var box = ifr.parentElement;
+      if(box){
+        box.style.cssText = 'display:block !important;position:relative !important;width:100% !important;height:185px !important;opacity:1 !important;pointer-events:auto !important;border-radius:14px;overflow:hidden;margin:10px 0;border:2px solid #f59e0b;';
+      }
+      ifr.style.cssText = 'width:100% !important;height:185px !important;opacity:1 !important;position:relative !important;pointer-events:auto !important;border:0;';
+    }
+    document.querySelectorAll('#partySingingStage .singCard').forEach(function(card){
+      if(card.innerText && card.innerText.indexOf('गाने के बोल (Lyrics Text)') !== -1){
+        card.style.display = 'none';
+      }
+    });
+  }, 700);
+})();
+  </script>
+  
 </body>
 </html>
