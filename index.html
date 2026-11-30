@@ -288,7 +288,7 @@
 <div class="partyCard"><div class="todChoices"><button id="todTruth" class="partySoft">💬 TRUTH</button><button id="todDare" class="partyAction">🔥 DARE</button></div><div id="todPrompt" class="todPrompt">स्पिन के बाद Truth या Dare चुनें।</div></div>
 <div class="partyCard"><b>💬 Live Room Chat</b><div class="todChatLog" id="todChatLog"><p class="partyMuted">रूम में आपका स्वागत है!</p></div><div class="todChatSend"><input id="todChatInput" class="partyField" maxlength="240" placeholder="मैसेज या इमोजी लिखें…"><button id="todEmoji" class="partySoft">😊</button><button id="todSend" class="partyAction">➤</button></div></div>
 </div></div>
-<div id="shayariMehfil" class="partyOverlay"><div class="partyPanel shayariPanel"><div class="partyPanelHead"><h2>🎧 Live Music Search &amp; Shayari Mehfil</h2><button class="partyClose shayariClose" id="shayariClose" type="button" aria-label="बंद करें">✕<small>बंद करें</small></button></div><div class="partyCard"><label for="shayariMusicSearch"><b>🔍 कोई भी गाना या गायक सर्च करें...</b></label><div class="shayariSearchRow"><input id="shayariMusicSearch" class="partyField" type="search" placeholder="गाने या सिंगर का नाम लिखें..." autocomplete="off"><button id="shayariMusicPlay" class="partyAction" type="button">▶ बजाएं</button></div><div class="shayariPlayerWrap"><iframe id="shayariMusicFrame" title="YouTube Music Search Player" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="partyMuted" id="shayariMusicStatus">अपनी पसंद का गाना खोजें। हर यूज़र अपने डिवाइस पर अलग गाना चला सकता है।</p></div><div class="partyCard"><button id="shayariNewQuote" class="partyAction" type="button">✍️ नई शायरी देखें &amp; चैट में भेजें</button><p id="shayariQuoteText" class="shayariQuoteText">महफ़िल में आपका स्वागत है! नई शायरी पाने के लिए बटन दबाएं।</p></div><div class="partyCard"><b>💬 Live Shayari Mehfil Chat</b><div class="shayariChatLog" id="shayariChatLog"><p class="partyMuted">महफ़िल में आपका स्वागत है।</p></div><div class="shayariChatSend"><input id="shayariChatInput" class="partyField" maxlength="240" placeholder="अपना संदेश लिखें..."><button id="shayariChatSendBtn" class="partyAction" type="button">➤</button></div></div></div></div>
+<div id="shayariMehfil" class="partyOverlay"><div class="partyPanel shayariPanel"><div class="partyPanelHead"><h2>🎧 Live Music Search &amp; Shayari Mehfil</h2><button class="partyClose shayariClose" id="shayariClose" type="button" aria-label="बंद करें">✕<small>बंद करें</small></button></div><div class="partyCard"><label for="shayariMusicSearch"><b>🔍 गाना या मूड चुनें / सर्च करें</b></label><div class="shayariSearchRow"><input id="shayariMusicSearch" class="partyField" type="search" placeholder="जैसे Tum Hi Ho, romantic, Bollywood..." autocomplete="off"><button id="shayariMusicPlay" class="partyAction" type="button">▶ बजाएं</button><a id="shayariYoutubeSearch" class="partySoft" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;padding:10px 12px">▶ YouTube पर सुनें</a></div><div id="shayariQuickPlay" class="shayariQuickPlay" aria-label="Quick Play गाने"></div><div class="shayariPlayerWrap"><iframe id="shayariMusicFrame" title="YouTube Music Player" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="partyMuted" id="shayariMusicStatus">20+ चुने हुए हिंदी गाने • चिप पर टैप करके सीधे प्लेयर में चलाएँ।</p></div><div class="partyCard"><button id="shayariNewQuote" class="partyAction" type="button">✍️ नई शायरी देखें &amp; चैट में भेजें</button><p id="shayariQuoteText" class="shayariQuoteText">महफ़िल में आपका स्वागत है! नई शायरी पाने के लिए बटन दबाएं।</p></div><div class="partyCard"><b>💬 Live Shayari Mehfil Chat</b><div class="shayariChatLog" id="shayariChatLog"><p class="partyMuted">महफ़िल में आपका स्वागत है।</p></div><div class="shayariChatSend"><input id="shayariChatInput" class="partyField" maxlength="240" placeholder="अपना संदेश लिखें..."><button id="shayariChatSendBtn" class="partyAction" type="button">➤</button></div></div></div></div>
 <div id="watchPartyRoom" class="partyOverlay"><div class="partyPanel watchPartyPanel">
 <div class="partyPanelHead"><h2>🎬 Watch Party · 4 Friends</h2><button class="partyClose watchPartyClose" id="watchPartyClose" type="button" aria-label="बंद करें">✕<small>बंद करें</small></button></div>
 <div class="watchPartySeats" id="watchPartySeats"><button type="button" data-watch-seat="0" onclick="window.watchPartySeatClick(0)"><span>👑</span><b>Seat 1 · Host</b><small>खाली</small></button><button type="button" data-watch-seat="1" onclick="window.watchPartySeatClick(1)"><span>🎙️</span><b>Seat 2</b><small>खाली</small></button><button type="button" data-watch-seat="2" onclick="window.watchPartySeatClick(2)"><span>🎙️</span><b>Seat 3</b><small>खाली</small></button><button type="button" data-watch-seat="3" onclick="window.watchPartySeatClick(3)"><span>🎙️</span><b>Seat 4</b><small>खाली</small></button></div>
@@ -975,8 +975,48 @@ var todRef=null,todUnsub=null,todMsgUnsub=null,todMySeat=-1,todMicOn=false,todCl
   function openShayariMehfil(){if(!me||!db){notify("Live Music & Shayari Mehfil के लिए पहले लॉगिन करें।");return}open("shayariMehfil");shayariRoomRef=db.collection("rooms").doc("shayari_mehfil");shayariRoomRef.set({roomType:"shayari_mehfil",status:"live",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){notify("महफ़िल रूम नहीं खुला: "+e.message)});if(shayariMessagesUnsub){shayariMessagesUnsub();shayariMessagesUnsub=null}shayariMessagesUnsub=shayariRoomRef.collection("messages").orderBy("createdAt","desc").limit(50).onSnapshot(function(snap){var box=el("shayariChatLog");if(!box)return;box.innerHTML=snap.docs.slice().reverse().map(function(doc){var d=doc.data()||{};return '<p class="'+(d.gift?"universalGiftGlow":"")+'"><b>'+escapeHtml(d.name||"सदस्य")+':</b> '+escapeHtml(d.text||"")+'</p>'}).join("")||'<p class="partyMuted">महफ़िल में अभी पहला संदेश भेजें।</p>';box.scrollTop=box.scrollHeight},function(e){notify("महफ़िल चैट sync नहीं हुई: "+e.message)})}
   function closeShayariMehfil(){var f=el("shayariMusicFrame");if(f)f.src="about:blank";if(shayariMessagesUnsub){shayariMessagesUnsub();shayariMessagesUnsub=null}close("shayariMehfil");shayariRoomRef=null}
   el("shayariClose").onclick=closeShayariMehfil;
-  function playMehfilMusic(){var i=el("shayariMusicSearch"),q=i.value.trim();if(!q){el("shayariMusicStatus").textContent="पहले गाने या गायक का नाम लिखें।";i.focus();return}el("shayariMusicFrame").src="https://www.youtube.com/embed?listType=search&list="+encodeURIComponent(q+" song")+"&autoplay=1";el("shayariMusicStatus").textContent="YouTube Search: "+q+" • autoplay YouTube की अनुमति पर निर्भर है।"}
-  el("shayariMusicPlay").onclick=playMehfilMusic;el("shayariMusicSearch").addEventListener("keydown",function(e){if(e.key==="Enter")playMehfilMusic()});
+  // Curated video IDs sourced from official T-Series video pages / verified T-Series uploads.
+  // YouTube can still disable embedding or restrict a video by region/account at any time.
+  var mehfilMusicTracks=[
+    {t:"I Love You • Bodyguard",id:"0JLRExeOH-k",m:"romantic bollywood"},
+    {t:"Kabhi Jo Badal Barse",id:"RazuWp5kSHk",m:"romantic bollywood"},
+    {t:"Mera Mann Kehne Laga",id:"SbBi3NgtOwc",m:"romantic"},
+    {t:"Love Me Thoda Aur",id:"4rxAFT-z4nc",m:"romantic"},
+    {t:"Hale Dil • Murder 2",id:"uSibwB2TQC4",m:"romantic"},
+    {t:"Pyar Kiya Toh Nibhana Jukebox",id:"OeeGeV3ve7k",m:"bollywood"},
+    {t:"Pyaar Hua Hai Jukebox",id:"4Sx05fsYpGM",m:"bollywood"},
+    {t:"Dil Kyun Yeh Mera Shor Kare",id:"maKDIvUVkQo",m:"romantic"},
+    {t:"Pad Gaye Tere Pyaar Mein",id:"diSWYnWpBhw",m:"romantic"},
+    {t:"Subhanallah • Yeh Jawaani Hai Deewani",id:"QYO6AlxiRE4",m:"romantic"},
+    {t:"Yu Hi Re • David",id:"D7ib6Bs5EQY",m:"bollywood"},
+    {t:"Raabta • Agent Vinod",id:"-d9nvq3402M",m:"romantic"},
+    {t:"Dildara • Ra.One",id:"OA7yVcqlX_Y",m:"bollywood"},
+    {t:"Titli • Chennai Express",id:"OzeQr87qmfg",m:"bollywood"},
+    {t:"Tumse Hi Tumse • Anjaana Anjaani",id:"KWCLOpaZeLc",m:"romantic"},
+    {t:"Kya Mujhe Pyar Hai",id:"1DGNn0GslLQ",m:"romantic"},
+    {t:"Pee Loon • Once Upon A Time In Mumbai",id:"1M2gC86Q_9o",m:"romantic"},
+    {t:"Main Tera Boyfriend • Raabta",id:"1ac9FLyQo88",m:"bollywood"},
+    {t:"Tu Mila To Haina",id:"q1mWY7Ms994",m:"romantic"},
+    {t:"Thodi Jagah",id:"_bHDUATHWRo",m:"romantic"},
+    {t:"Tujhe Kitna Chahne Lage",id:"AgX2II9si7w",m:"romantic"},
+    {t:"Tum Hi Aana",id:"RemShT6JAHw",m:"romantic"},
+    {t:"Love Me Thoda Aur • Arijit Singh",id:"lZ1-1Q8Gync",m:"romantic"},
+    {t:"Milne Hai Mujhse Aayi",id:"GtPvCa3vvxA",m:"romantic"},
+    {t:"Chahun Main Ya Naa",id:"VdyBtGaspss",m:"romantic"},
+    {t:"Tum Hi Ho • Aashiqui 2",id:"WWZxDA81JFk",m:"romantic"},
+    {t:"Aashiqui 2 Video Jukebox",id:"XNMMrbHMiNM",m:"bollywood"},
+    {t:"Chahun Main Ya Naa • Full Song",id:"OQi2Z6Im8uQ",m:"romantic"},
+    {t:"Best Of Arijit Singh Jukebox",id:"fdubeMFwuGs",m:"bollywood"},
+    {t:"Kabhi Jo Badal Barse • Arijit",id:"KeyfUuXPOcY",m:"romantic"}
+  ];
+  function playMehfilTrack(track){if(!track)return;var f=el("shayariMusicFrame");f.src="https://www.youtube.com/embed/"+encodeURIComponent(track.id)+"?autoplay=1&rel=0";el("shayariMusicSearch").value=track.t;el("shayariMusicStatus").textContent="▶ "+track.t+" • अगर किसी वीडियो पर YouTube प्रतिबंध हो तो “YouTube पर सुनें” चुनें।"}
+  function renderMehfilQuickPlay(filter){var box=el("shayariQuickPlay");if(!box)return;var q=(filter||"").toLowerCase().trim();var list=mehfilMusicTracks.filter(function(x){return !q||(x.t+" "+x.m).toLowerCase().indexOf(q)!==-1});box.innerHTML=list.map(function(x){return '<button type="button" class="partySoft shayariTrackChip" data-mehfil-track="'+x.id+'">▶ '+x.t+'</button>'}).join("")||'<span class="partyMuted">कोई मैच नहीं मिला। बाहरी YouTube सर्च इस्तेमाल करें।</span>';box.querySelectorAll("[data-mehfil-track]").forEach(function(b){b.onclick=function(){var track=mehfilMusicTracks.find(function(x){return x.id===b.dataset.mehfilTrack});playMehfilTrack(track)}})}
+  function playMehfilMusic(){var i=el("shayariMusicSearch"),q=i.value.trim();if(!q){el("shayariMusicStatus").textContent="पहले गाने या मूड का नाम लिखें।";i.focus();return}var exact=mehfilMusicTracks.find(function(x){return x.t.toLowerCase()===q.toLowerCase()});var match=exact||mehfilMusicTracks.find(function(x){return (x.t+" "+x.m).toLowerCase().indexOf(q.toLowerCase())!==-1});if(match){playMehfilTrack(match);return}el("shayariMusicStatus").textContent="इस नाम का बिल्ट-इन मैच नहीं मिला। YouTube पर सुनें बटन से खोजें।";var a=el("shayariYoutubeSearch");a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q+" hindi song");}
+  el("shayariMusicPlay").onclick=playMehfilMusic;
+  el("shayariMusicSearch").addEventListener("input",function(){renderMehfilQuickPlay(this.value);el("shayariYoutubeSearch").href="https://www.youtube.com/results?search_query="+encodeURIComponent(this.value.trim()+" hindi song")});
+  el("shayariMusicSearch").addEventListener("keydown",function(e){if(e.key==="Enter")playMehfilMusic()});
+  el("shayariYoutubeSearch").href="https://www.youtube.com/results?search_query=hindi+songs";
+  renderMehfilQuickPlay("");
   el("shayariNewQuote").onclick=function(){var q=mehfilShayari[Math.floor(Math.random()*mehfilShayari.length)];el("shayariQuoteText").textContent=q;sendMehfilMessage("✍️ "+q)};
   function sendMehfilChat(){var i=el("shayariChatInput"),v=i.value.trim();if(!v)return;sendMehfilMessage(v);i.value=""}
   el("shayariChatSendBtn").onclick=sendMehfilChat;el("shayariChatInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendMehfilChat()});
