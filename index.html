@@ -1375,22 +1375,29 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 (function(){
   setInterval(function(){
     var ifr = document.getElementById('singTuneFrame');
-    if(ifr && ifr.src && ifr.src.indexOf('youtube.com')
-       !== -1){
-      var box = ifr.parentElement;
-      if(box){
-        box.style.cssText = 'display:block !important;position:relative !important;width:100% !important;height:185px !important;opacity:1 !important;pointer-events:auto !important;border-radius:14px;overflow:hidden;margin:10px 0;border:2px solid #f59e0b;';
+    if(ifr && ifr.getAttribute('src') && ifr.getAttribute('src').indexOf('youtube') !== -1){
+      var p = ifr.parentElement;
+      for(var i = 0; i < 4 && p && p.id !== 'partySingingStage'; i++){
+        p.hidden = false;
+        p.removeAttribute('hidden');
+        if(getComputedStyle(p).display === 'none' || p.offsetHeight < 50){
+          p.style.cssText = 'display:block !important;position:relative !important;width:100% !important;height:auto !important;opacity:1 !important;pointer-events:auto !important;';
+        }
+        p = p.parentElement;
       }
-      ifr.style.cssText = 'width:100% !important;height:185px !important;opacity:1 !important;position:relative !important;pointer-events:auto !important;border:0;';
+      ifr.hidden = false;
+      ifr.removeAttribute('hidden');
+      ifr.style.cssText = 'display:block !important;position:relative !important;width:100% !important;height:190px !important;opacity:1 !important;pointer-events:auto !important;border-radius:14px;border:2px solid #f59e0b;margin-top:10px;';
     }
     document.querySelectorAll('#partySingingStage .singCard').forEach(function(card){
       if(card.innerText && card.innerText.indexOf('गाने के बोल (Lyrics Text)') !== -1){
         card.style.display = 'none';
       }
     });
-  }, 700);
+  }, 600);
 })();
   </script>
+  
   
 </body>
 </html>
