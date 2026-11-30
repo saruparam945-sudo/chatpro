@@ -369,19 +369,17 @@ function mountChatRectangleAd(){
   host.style.display="flex";
   host.style.alignItems="center";
   host.style.justifyContent="center";
-  /* Load the real 300x250 Adsterra tag directly in the visible Chat slot. */
-  window.atOptions={
-    key:"8977a76d02af35c2550aefab1ea1354e",
-    format:"iframe",
-    height:250,
-    width:300,
-    params:{}
-  };
-  var script=document.createElement("script");
-  script.async=true;
-  script.type="text/javascript";
-  script.src="https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e";
-  host.appendChild(script);
+  /* Keep the 300x250 banner isolated; do not allow popunders or top-level navigation. */
+  var frame=document.createElement("iframe");
+  frame.width="300";
+  frame.height="250";
+  frame.title="Sponsored display ad 300x250";
+  frame.loading="lazy";
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.setAttribute("sandbox","allow-scripts");
+  frame.scrolling="no";
+  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\\/script><script async src="https://bicea.org/22/8977a76d02af35c2550aefab1ea1354e" type="text/javascript"><\\/script></body></html>';
+  host.appendChild(frame);
 }
 function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){mountChatRectangleAd();initGlobalChat();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
 document.querySelectorAll(".bottom button").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.page)})});
