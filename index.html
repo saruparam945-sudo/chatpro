@@ -909,42 +909,54 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 </script>
 <script>
 (function(){
+  function exitOverlay(){
+    var room = document.getElementById('watchPartyRoom');
+    if(room){
+      var f = document.getElementById('watchPartyFrame');
+      if(f) f.src = '';
+      var stage = document.getElementById('watchPartyStage');
+      if(stage) stage.style.setProperty('display','none','important');
+      room.style.setProperty('display','none','important');
+      room.classList.remove('active','open','show');
+    }
+    document.querySelectorAll('.partyOverlay').forEach(function(el){
+      el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
+      el.style.setProperty('display','none','important');
+      el.classList.remove('active','open','show');
+    });
+    var sp = document.getElementById('screenParty');
+    if(sp) sp.style.display = 'block';
+  }
+
   window.watchPartySeatClick = function(idx){
     var btn = document.querySelector('#watchPartySeats button[data-watch-seat="' + idx + '"]');
     if(!btn) return;
-    var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
+    var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'आप (Host)';
     var st = document.getElementById('watchPartyStatus');
     if(btn.dataset.occupied === '1'){
       btn.dataset.occupied = '0';
       btn.innerHTML = (idx === 0 ? '<span>👑</span><b>Seat 1 · Host</b>' : '<span>🎙️</span><b>Seat ' + (idx+1) + '</b>') + '<small>खाली</small>';
-      btn.style.background = '';
-      btn.style.border = '';
+      btn.style.background = ''; btn.style.border = '';
       if(st) st.textContent = 'सीट खाली हो गई।';
     } else {
       btn.dataset.occupied = '1';
       btn.innerHTML = '<span>👤</span><b style="color:#d61f69">' + uname + '</b><small style="color:#059669">आप बैठे हैं</small>';
-      btn.style.background = '#ffe4ef';
-      btn.style.border = '2px solid #f59e0b';
+      btn.style.background = '#ffe4ef'; btn.style.border = '2px solid #f59e0b';
       if(st) st.textContent = uname + ' Seat ' + (idx+1) + ' पर बैठे हैं।';
     }
   };
 
   document.addEventListener('click', function(e){
-    if(e.target.closest('#watchPartyClose')){
+    if(e.target.closest('#watchPartyClose') || e.target.closest('.partyClose')){
       e.preventDefault(); e.stopImmediatePropagation();
-      var f = document.getElementById('watchPartyFrame');
-      if(f) f.src = '';
-      var stage = document.getElementById('watchPartyStage');
-      if(stage) stage.style.display = 'none';
-      var room = document.getElementById('watchPartyRoom');
-      if(room){ room.style.display = 'none'; room.classList.remove('active', 'open'); }
+      exitOverlay();
     }
     if(e.target.closest('#watchPartySend')){
       e.preventDefault(); e.stopImmediatePropagation();
       var inp = document.getElementById('watchPartyChatInput');
       var log = document.getElementById('watchPartyChatLog');
       if(inp && log && inp.value.trim() !== ''){
-        var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
+        var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'आप (Host)';
         var msg = document.createElement('p');
         msg.style.margin = '4px 0';
         msg.innerHTML = '<b style="color:#d61f69">' + uname + ':</b> ' + inp.value.trim();
@@ -953,25 +965,15 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
         inp.value = '';
       }
     }
+    if(e.target.closest('[data-party-room], [data-party-action]')){
+      history.pushState({cpOverlay:1}, '');
+    }
   }, true);
 
-  history.pushState({cp:1}, '');
+  history.pushState({cpRoot:1}, '');
   window.addEventListener('popstate', function(){
-    var room = document.getElementById('watchPartyRoom');
-    if(room && getComputedStyle(room).display !== 'none'){
-      var f = document.getElementById('watchPartyFrame');
-      if(f) f.src = '';
-      room.style.display = 'none'; room.classList.remove('active', 'open');
-      history.pushState({cp:1}, '');
-      return;
-    }
-    document.querySelectorAll('.partyOverlay').forEach(function(el){
-      if(getComputedStyle(el).display !== 'none'){
-        el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
-        el.style.display = 'none'; el.classList.remove('active', 'open');
-        history.pushState({cp:1}, '');
-      }
-    });
+    exitOverlay();
+    history.pushState({cpRoot:1}, '');
   });
 })();
 </script>
