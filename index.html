@@ -908,20 +908,13 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 <script>
 (function(){
   function exitOverlay(){
-    var room = document.getElementById('watchPartyRoom');
-    if(room){
-      var f = document.getElementById('watchPartyFrame');
-      if(f) f.src = '';
-      var stage = document.getElementById('watchPartyStage');
-      if(stage) stage.style.setProperty('display','none','important');
-      room.style.setProperty('display','none','important');
-      room.classList.remove('active','open','show');
-    }
     document.querySelectorAll('.partyOverlay').forEach(function(el){
       el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
-      el.style.setProperty('display','none','important');
+      el.style.display = 'none';
       el.classList.remove('active','open','show');
     });
+    var stage = document.getElementById('watchPartyStage');
+    if(stage) stage.style.display = 'none';
     var sp = document.getElementById('screenParty');
     if(sp) sp.style.display = 'block';
   }
@@ -963,9 +956,6 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
         inp.value = '';
       }
     }
-    if(e.target.closest('[data-party-room], [data-party-action]')){
-      history.pushState({cpOverlay:1}, '');
-    }
   }, true);
 
   history.pushState({cpRoot:1}, '');
@@ -974,7 +964,8 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
     history.pushState({cpRoot:1}, '');
   });
 })();
-</script>
+      </script>
+  
   
   
   
