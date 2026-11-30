@@ -1373,7 +1373,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 <!-- CP_LIVE_SINGING_STAGE_V1 -->
 <script>
 (function(){
-  var lineIdx = 0;
   setInterval(function(){
     var stage = document.getElementById('partySingingStage');
     if(!stage) return;
@@ -1415,27 +1414,14 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     if(!prompter){
       prompter = document.createElement('div');
       prompter.id = 'cpColorLyrics';
-      prompter.style.cssText = 'margin-top:8px;padding:12px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;max-height:150px;overflow-y:auto;text-align:center;';
+      prompter.style.cssText = 'margin-top:8px;padding:14px;border-radius:12px;background:#190c24;border:1px solid #f59e0b;text-align:center;';
       ta.parentNode.appendChild(prompter);
     }
 
-    var lines = (ta.value || '').split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
-    if(!lines.length){
-      prompter.innerHTML = '<div style="color:#d8b4fe;font-size:13px;">🎤 कोई गाना चलाएं—यहीं बोल रंग बदलते हुए चलेंगे!</div>';
-      return;
-    }
-
-    if(isPlaying) lineIdx = (lineIdx + 1) % lines.length;
-
-    prompter.innerHTML = lines.map(function(line, i){
-      return (isPlaying && i === lineIdx)
-        ? '<div id="cpActiveLine" style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:6px 10px;border-radius:8px;margin:4px 0;">🎤 ' + line + '</div>'
-        : '<div style="color:#e9d5ff;opacity:0.65;font-size:13px;padding:3px 8px;">' + line + '</div>';
-    }).join('');
-
-    var activeEl = document.getElementById('cpActiveLine');
-    if(activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, 4000);
+    prompter.innerHTML = isPlaying
+      ? '<div style="background:linear-gradient(90deg,#ff2e7a,#f59e0b);color:#ffffff;font-weight:bold;font-size:15px;padding:8px 12px;border-radius:8px;">🎶 गाने की धुन बज रही है...</div>'
+      : '<div style="color:#d8b4fe;font-size:13px;">🎤 कोई गाना खोजकर चलाएं...</div>';
+  }, 1000);
 })();
 </script>
   
