@@ -456,7 +456,7 @@ function mountChatRectangleAd(){
   frame.setAttribute("sandbox","allow-scripts allow-same-origin");
   frame.setAttribute("scrolling","no");
   host.appendChild(frame);
-  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\\/script></body></html>';
+  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script></body></html>';
 }
 
 function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){mountChatRectangleAd();initGlobalChat();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
