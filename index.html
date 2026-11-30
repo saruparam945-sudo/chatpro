@@ -929,18 +929,31 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
     }
   };
 
-  var closeBtn = document.getElementById('watchPartyClose');
-  if(closeBtn){
-    closeBtn.onclick = function(e){
-      e.preventDefault();
+  document.addEventListener('click', function(e){
+    if(e.target.closest('#watchPartyClose')){
+      e.preventDefault(); e.stopImmediatePropagation();
       var f = document.getElementById('watchPartyFrame');
       if(f) f.src = '';
       var stage = document.getElementById('watchPartyStage');
       if(stage) stage.style.display = 'none';
       var room = document.getElementById('watchPartyRoom');
-      if(room) room.style.display = 'none';
-    };
-  }
+      if(room){ room.style.display = 'none'; room.classList.remove('active', 'open'); }
+    }
+    if(e.target.closest('#watchPartySend')){
+      e.preventDefault(); e.stopImmediatePropagation();
+      var inp = document.getElementById('watchPartyChatInput');
+      var log = document.getElementById('watchPartyChatLog');
+      if(inp && log && inp.value.trim() !== ''){
+        var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'आप (Host)';
+        var msg = document.createElement('p');
+        msg.style.margin = '4px 0';
+        msg.innerHTML = '<b style="color:#d61f69">' + uname + ':</b> ' + inp.value.trim();
+        log.appendChild(msg);
+        log.scrollTop = log.scrollHeight;
+        inp.value = '';
+      }
+    }
+  }, true);
 
   history.pushState({cp:1}, '');
   window.addEventListener('popstate', function(){
@@ -948,14 +961,14 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
     if(room && getComputedStyle(room).display !== 'none'){
       var f = document.getElementById('watchPartyFrame');
       if(f) f.src = '';
-      room.style.display = 'none';
+      room.style.display = 'none'; room.classList.remove('active', 'open');
       history.pushState({cp:1}, '');
       return;
     }
     document.querySelectorAll('.partyOverlay').forEach(function(el){
       if(getComputedStyle(el).display !== 'none'){
         el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
-        el.style.display = 'none';
+        el.style.display = 'none'; el.classList.remove('active', 'open');
         history.pushState({cp:1}, '');
       }
     });
