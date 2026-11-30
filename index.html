@@ -1377,6 +1377,31 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   var syncedData = [];
   var startTime = 0;
 
+  var fallbackDb = [
+    { k: ['badal', 'baadal', 'barse'], lines: [
+      {t:0, text:'कभी जो बादल बरसे, मैं देखूं तुझे आंखें भर के'},
+      {t:5, text:'तू लगे मुझे पहली बारिश की दुआ...'},
+      {t:10, text:'तेरे पहलू में रह लूं, मैं खुद को पागल कह लूं'},
+      {t:15, text:'तू ग़म दे या खुशियां, सह लूं साथिया...'},
+      {t:20, text:'कोई नहीं, तेरे सिवा मेरा यहाँ...'},
+      {t:25, text:'मंज़िलें हैं मेरी तो सब यहाँ...'},
+      {t:30, text:'मिटा दे सभी आजा फ़ासले, मैं चाहूं मुझे मुझसे बांट ले'},
+      {t:36, text:'ज़रा सा मुझमें तू झांक ले, मैं हूं क्या...'}
+    ]},
+    { k: ['tere bin', 'bas ek pal'], lines: [
+      {t:0, text:'तेरे बिन नहीं लगदा दिल मेरा ढोलना...'},
+      {t:5, text:'सब छड्ड जाएँ तू ना मेनू छोड़ना...'},
+      {t:10, text:'तेरे बिन नहीं लगदा दिल मेरा ढोलना...'},
+      {t:15, text:'जान मेरी जाए तेरे पीछे, प्यार तेरा पाके रब मिल जाए...'}
+    ]},
+    { k: ['tum hi ho', 'aashiqui'], lines: [
+      {t:0, text:'हम तेरे बिन अब रह नहीं सकते, तेरे बिना क्या वजूद मेरा...'},
+      {t:6, text:'तुझसे जुदा गर हो जाएंगे, तो खुद से ही हो जाएंगे जुदा...'},
+      {t:12, text:'क्योंकि तुम ही हो, अब तुम ही हो, ज़िंदगी अब तुम ही हो...'},
+      {t:18, text:'चैन भी, मेरा दर्द भी, मेरी आशिकी अब तुम ही हो...'}
+    ]}
+  ];
+
   function parseLrc(lrc, plain){
     var out = [];
     if(lrc && typeof lrc === 'string'){
@@ -1402,6 +1427,17 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     return out;
   }
 
+  function getFallback(str){
+    var low = String(str || '').toLowerCase();
+    for(var i = 0; i < fallbackDb.length; i++){
+      var item = fallbackDb[i];
+      for(var j = 0; j < item.k.length; j++){
+        if(low.indexOf(item.k[j]) !== -1) return item.lines;
+      }
+    }
+    return [];
+  }
+
   async function fetchRealLyrics(rawTitle, userQuery){
     var cleanTitle = String(rawTitle || '').replace(/\(.*?\)|\[.*?\]|\|.*|-.*|karaoke|instrumental|piano|cover|lyrics|with|track|song|acoustic|रूम में सिंक है|धुन चल रही है|›|•/gi, '').trim();
     var queries = [cleanTitle, userQuery].filter(Boolean);
@@ -1411,11 +1447,14 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
         var arr = await res.json();
         if(Array.isArray(arr) && arr.length){
           var best = arr.find(function(x){ return x && x.syncedLyrics; }) || arr.find(function(x){ return x && x.plainLyrics; });
-          if(best) return parseLrc(best.syncedLyrics, best.plainLyrics);
+          if(best){
+            var parsed = parseLrc(best.syncedLyrics, best.plainLyrics);
+            if(parsed.length) return parsed;
+          }
         }
       }catch(e){}
     }
-    return [];
+    return getFallback(cleanTitle + ' ' + userQuery);
   }
 
   setInterval(function(){
@@ -1485,12 +1524,13 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 
     if(isPlaying && (fullTitle || userQ) && key !== lastKey){
       lastKey = key;
-      syncedData = [];
+      syncedData = getFallback(fullTitle + ' ' + userQ);
       startTime = Date.now();
-      prompter.innerHTML = '<div style="color:#fde047;font-size:14px;">⏳ बोल लोड हो रहे हैं...</div>';
       fetchRealLyrics(fullTitle, userQ).then(function(data){
-        syncedData = data;
-        startTime = Date.now();
+        if(data && data.length){
+          syncedData = data;
+          startTime = Date.now();
+        }
       });
     }
 
@@ -1521,7 +1561,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     if(activeEl) activeEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, 1000);
 })();
-        </script>
+    </script>
+  
+
   
   
   
