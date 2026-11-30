@@ -931,7 +931,7 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
             el.dataset.cpSeat = m ? m : '1';
             el.addEventListener('click', function(e){
               e.stopPropagation();
-              const user = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'swarupmali694';
+              const user = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')[0]) : 'swarupmali694';
               if(el.dataset.taken === '1'){
                 el.dataset.taken = '0';
                 el.innerHTML = '<div style="font-size:22px">🎙️</div><b>Seat ' + el.dataset.cpSeat + '</b><div style="font-size:11px;color:#888">खाली</div>';
