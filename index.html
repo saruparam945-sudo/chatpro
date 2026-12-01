@@ -58,7 +58,7 @@
 .coupleComposer input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;padding:9px 8px;font-size:12px}
 .coupleComposer input::placeholder{color:#bba3cd}
 .coupleComposer button,.coupleMicBtn,.coupleGiftBtn{border:1px solid #d6a1ed66;border-radius:99px;background:#402052;color:#ffe9fa;padding:9px 11px;font-size:12px;font-weight:850}
-.coupleBottom{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:11px;align-items:center}
+.coupleBottom{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:11px;align-items:center;pointer-events:auto}.coupleBottom button{position:relative;z-index:6;pointer-events:auto;touch-action:manipulation}
 .coupleMicBtn{padding:12px 13px;background:linear-gradient(110deg,#a13bcb,#e64caa);border:0;color:white;box-shadow:0 5px 18px #d63ca955}
 .coupleGiftBtn{padding:12px 15px;background:linear-gradient(110deg,#ffbd63,#ff5eaa);border:0;color:#40122f;box-shadow:0 5px 18px #ff70b955}
 .coupleStatus{font-size:10px;color:#cbb4dc;text-align:center;min-height:15px;margin:9px 0 0}
@@ -1269,7 +1269,7 @@ async function coupleToggleMic(){try{
   await db.runTransaction(async function(tx){var snap=await tx.get(coupleSeatRef),a=(snap.data()||{}).seats||[null,null];if(!a[coupleMySeat]||a[coupleMySeat].uid!==me.uid)throw new Error("आपकी सीट उपलब्ध नहीं है।");a[coupleMySeat].micOn=true;tx.set(coupleSeatRef,{type:"seats",seats:a,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})});
   coupleMicOn=true;el("coupleMic").textContent="🔇 Mic On";el("coupleMicStatus").textContent="माइक चालू • Peers: "+peerIds.length+" • आवाज़ कनेक्शन बन रहा है।";
 }catch(e){if(micStream){micStream.getTracks().forEach(function(t){t.stop()});micStream=null}coupleMicOn=false;el("coupleMic").textContent="🎙️ Mic Off";notify("Mic चालू नहीं हुआ: "+e.message)}}
-el("coupleMic").onclick=coupleToggleMic;
+el("coupleMic").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();coupleToggleMic()});
 async function coupleSend(){var input=el("coupleChatInput"),v=input.value.trim();if(!v)return;if(!coupleRef||!me)return notify("रूम में शामिल हों।");try{await coupleRef.collection("messages").add({type:"chat",uid:me.uid,name:coupleName(),photo:couplePhoto(),level:Number(myProfile&&myProfile.level)||1,text:v,createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value=""}catch(e){notify("मैसेज नहीं भेजा: "+e.message)}}
 el("coupleSend").onclick=coupleSend;el("coupleChatInput").addEventListener("keydown",function(e){if(e.key==="Enter")coupleSend()});el("coupleEmoji").onclick=function(){var i=el("coupleChatInput");i.value+=(i.value?" ":"")+"💖";i.focus()};
 el("coupleGift").onclick=openUniversalGiftPanel;
