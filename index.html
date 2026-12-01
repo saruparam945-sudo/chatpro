@@ -783,7 +783,7 @@ var antaLetters=["क","ख","ग","घ","च","ज","ट","त","द","न","�
 function antaPickLetter(){return antaLetters[Math.floor(Math.random()*antaLetters.length)]}
 /* Shared ChatPro WebRTC Audio Mesh primitives. Existing room voice/{pairId} signaling is preserved. */
 var CHATPRO_RTC_CONFIG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.relay.metered.ca:80"},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443"],username:"openrelayproject",credential:"openrelayproject"},/* Add standard.relay.metered.ca only with username/password issued by Metered; OpenRelay static credentials are not interchangeable. */]};
-document.addEventListener("pointerdown",function(e){if(e.target&&e.target.closest&&e.target.closest("#coupleSeats [data-couple-seat],#partySeats [data-party-seat],#watchPartySeats button,.todSeats button,#coupleMic,#partyMicToggle,#watchPartyMic,#todMicToggle"))chatproUnlockRemoteAudio()},true);
+document.addEventListener("pointerdown",function(e){if(e.target&&e.target.closest&&e.target.closest("#coupleSeats [data-couple-seat],#partySeats [data-party-seat],#watchPartySeats button,.todSeats button,#coupleMic,#partyMicToggle,#watchPartyMic,#todMicToggle,#coupleClose,#watchPartyClose,.todClose,[data-open-room],#chatproRemoteAudioPrompt"))chatproUnlockRemoteAudio()},true);
 function chatproPrepareRemoteAudio(owner,uid){
   if(!owner||!uid||!me||uid===me.uid)return null;
   var entry=owner[uid];if(!entry)return null;
@@ -799,10 +799,12 @@ function chatproPrepareRemoteAudio(owner,uid){
   return entry.audio;
 }
 function chatproUnlockRemoteAudio(){
+  try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!window.chatproPlaybackAudioContext)window.chatproPlaybackAudioContext=new AC();if(window.chatproPlaybackAudioContext.state==="suspended")window.chatproPlaybackAudioContext.resume().catch(function(e){console.warn("AudioContext resume:",e)})}}catch(e){console.warn("AudioContext unlock:",e)}
   var bridges=window.chatproRoomVoiceBridges||{};
   Object.keys(bridges).forEach(function(key){try{bridges[key].unlock()}catch(e){console.warn("Remote audio unlock:",key,e)}});
   var legacy=window.chatproCoupleBridge&&window.chatproCoupleBridge.peers?window.chatproCoupleBridge.peers():{};
-  Object.keys(legacy).forEach(function(uid){var a=chatproPrepareRemoteAudio(legacy,uid);if(a){a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(e){console.warn("Remote audio awaits browser playback permission:",e)})}});
+  Object.keys(legacy).forEach(function(uid){var a=chatproPrepareRemoteAudio(legacy,uid);if(a){a.muted=false;a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(e){console.warn("Remote audio awaits browser playback permission:",e);chatproShowRemoteAudioPrompt("VIP")})}});
+  Array.prototype.forEach.call(document.querySelectorAll("audio"),function(a){a.muted=false;a.volume=1;if(a.srcObject){var p=a.play();if(p&&p.catch)p.catch(function(){chatproShowRemoteAudioPrompt("room")})}});
 }
 function chatproAttachRemoteAudio(owner,uid,event){
   if(!owner||!owner[uid]||!me||uid===me.uid)return;
@@ -819,7 +821,7 @@ function chatproAttachRemoteAudio(owner,uid,event){
     entry.remoteStream=target;
   }
   audio.muted=false;audio.volume=1;
-  var play=audio.play();if(play&&play.catch)play.catch(function(e){console.warn("Remote audio playback blocked:",e)});
+  var play=audio.play();if(play&&play.then)play.then(function(){chatproHideRemoteAudioPrompt()}).catch(function(e){console.warn("Remote audio playback blocked:",e);chatproShowRemoteAudioPrompt("room")});else chatproShowRemoteAudioPrompt("room");
 }
 async function setupAntaVoicePeer(uid){if(!antaRoomRef||!antaMicStream||uid===me.uid||antaVoicePeers[uid])return;var pair=[me.uid,uid].sort(),pairId=pair.join("__"),ref=antaRoomRef.collection("voice").doc(pairId),initiator=me.uid===pair[0],peer=new RTCPeerConnection(CHATPRO_RTC_CONFIG);antaVoicePeers[uid]={pc:peer,ref:ref,audio:null};antaMicStream.getTracks().forEach(function(t){peer.addTrack(t,antaMicStream)});peer.ontrack=function(e){chatproAttachRemoteAudio(antaVoicePeers,uid,e)};peer.onicecandidate=function(e){if(e.candidate)ref.collection(initiator?"callerCandidates":"calleeCandidates").add(e.candidate.toJSON()).catch(console.warn)};var un=ref.onSnapshot(async function(s){if(!s.exists)return;var d=s.data()||{};try{if(initiator&&d.answer&&!peer.currentRemoteDescription)await peer.setRemoteDescription(new RTCSessionDescription(d.answer));if(!initiator&&d.offer&&!peer.currentRemoteDescription){await peer.setRemoteDescription(new RTCSessionDescription(d.offer));var answer=await peer.createAnswer();await peer.setLocalDescription(answer);await ref.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid},{merge:true})}}catch(e){console.warn("Antakshari voice signaling:",e)}});antaVoiceUnsubs.push(un);var remote=ref.collection(initiator?"calleeCandidates":"callerCandidates").onSnapshot(function(s){s.docChanges().forEach(function(c){if(c.type==="added")peer.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(function(){})})});antaVoiceUnsubs.push(remote);if(initiator){var offer=await peer.createOffer();await peer.setLocalDescription(offer);await ref.set({callerUid:me.uid,calleeUid:uid,offer:{type:offer.type,sdp:offer.sdp},createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}}
 function stopAntaVoice(){antaVoiceUnsubs.forEach(function(u){try{u()}catch(e){}});antaVoiceUnsubs=[];Object.keys(antaVoicePeers).forEach(function(k){var p=antaVoicePeers[k];try{p.pc.close();if(p.audio)p.audio.remove()}catch(e){}});antaVoicePeers={};if(antaMicStream){antaMicStream.getTracks().forEach(function(t){t.stop()});antaMicStream=null}}
@@ -1128,7 +1130,13 @@ async function searchKaraoke(){var q=(el("karaokeSearch").value||"").trim();if(!
  function syncPartyPeers(seats){var active=(seats||[]).filter(function(x){return x&&x.uid&&me&&x.uid!==me.uid}).map(function(x){return x.uid});Object.keys(partyPeers).forEach(function(uid){if(active.indexOf(uid)<0){var x=partyPeers[uid];x.unsubs.forEach(function(u){try{u()}catch(e){}});x.pc.close();if(x.audio)x.audio.remove();delete partyPeers[uid]}});return Promise.all(active.map(function(uid){return ensurePartyPeer(uid,seats).catch(function(e){console.warn("VIP peer:",e);throw e})}))}
  window.chatproCoupleBridge={setRoom:function(ref){partyRoomRef=ref},sync:function(seats){return syncPartyPeers(seats)},peers:function(){return partyPeers},close:function(){closePartyPeers()},setMic:function(stream){micStream=stream;Object.keys(partyPeers).forEach(function(uid){var x=partyPeers[uid];if(x&&x.sender)x.sender.replaceTrack(stream&&stream.getAudioTracks()[0]||null).catch(console.warn)})},getMic:function(){return micStream}};
  window.chatproRoomVoiceBridges=window.chatproRoomVoiceBridges||{};
- function createIsolatedRoomVoiceBridge(roomKey){
+ function chatproShowRemoteAudioPrompt(roomKey){
+ var id="chatproRemoteAudioPrompt",b=document.getElementById(id);
+ if(!b){b=document.createElement("button");b.id=id;b.type="button";b.textContent="🔊 सामने वाले की आवाज़ सुनें (Tap to Unmute)";b.style.cssText="position:fixed;z-index:2147483000;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);max-width:94vw;padding:12px 17px;border:1px solid #f5cf75;border-radius:999px;background:linear-gradient(110deg,#ffdf83,#ff9d43);color:#321b05;font-weight:900;font-size:13px;box-shadow:0 8px 28px #0008;display:none;white-space:normal";document.body.appendChild(b);b.addEventListener("click",function(){chatproUnlockRemoteAudio();setTimeout(function(){var aud=[].slice.call(document.querySelectorAll("audio"));if(aud.every(function(a){return !a.srcObject||a.paused===false}))b.style.display="none"},350)})}
+ b.dataset.room=roomKey||"";b.style.display="block";
+}
+function chatproHideRemoteAudioPrompt(){var b=document.getElementById("chatproRemoteAudioPrompt");if(b)b.style.display="none"}
+function createIsolatedRoomVoiceBridge(roomKey){
   var roomRef=null,stream=null,peers={},generation=0;
   function removePeer(uid){var x=peers[uid];if(!x)return;x.unsubs.forEach(function(u){try{u()}catch(e){}});try{x.pc.ontrack=null;x.pc.close()}catch(e){}if(x.audio){try{x.audio.pause();x.audio.srcObject=null;x.audio.remove()}catch(e){}}delete peers[uid]}
   function close(){generation++;Object.keys(peers).forEach(removePeer);if(stream){stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});stream=null}roomRef=null}
@@ -1147,7 +1155,7 @@ async function searchKaraoke(){var q=(el("karaokeSearch").value||"").trim();if(!
    try{
     await trans.sender.replaceTrack(stream&&stream.getAudioTracks()[0]||null);
     if(gen!==generation||peers[uid]!==entry){removePeer(uid);return}
-    pcv.ontrack=function(e){if(peers[uid]===entry){chatproAttachRemoteAudio(owner,uid,e);if(e.track)e.track.onunmute=function(){console.info("Room voice track unmuted:",roomKey,uid)}}};
+    pcv.ontrack=function(e){if(peers[uid]===entry){if(e.track){e.track.enabled=true;e.track.onunmute=function(){console.info("Room voice track unmuted:",roomKey,uid)}}chatproShowRemoteAudioPrompt(roomKey);chatproAttachRemoteAudio(owner,uid,e)}};
     pcv.onconnectionstatechange=function(){if(roomKey==="couple"&&el("coupleMicStatus")&&peers[uid]===entry)el("coupleMicStatus").textContent="कनेक्शन: "+pcv.connectionState+" • ICE: "+pcv.iceConnectionState};
     pcv.oniceconnectionstatechange=function(){if(roomKey==="couple"&&el("coupleMicStatus")&&peers[uid]===entry)el("coupleMicStatus").textContent="आवाज़ कनेक्शन: "+pcv.iceConnectionState};
     pcv.onicecandidate=function(e){if(e.candidate&&peers[uid]===entry)sessionRef.collection(initiator?"callerCandidates":"calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Room ICE write:",roomKey,err)})};
@@ -1157,13 +1165,13 @@ async function searchKaraoke(){var q=(el("karaokeSearch").value||"").trim();if(!
      var d=snap.data()||{};if(d.sessionId!==sessionId)return;
      try{
       if(initiator&&d.answer&&!pcv.currentRemoteDescription){await pcv.setRemoteDescription(new RTCSessionDescription(d.answer));entry.remoteDescriptionReady=true;await flushCandidates()}
-      else if(!initiator&&d.offer&&!pcv.currentRemoteDescription){await pcv.setRemoteDescription(new RTCSessionDescription(d.offer));entry.remoteDescriptionReady=true;await flushCandidates();var answer=await pcv.createAnswer();await pcv.setLocalDescription(answer);await sessionRef.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid,sessionId:sessionId},{merge:true})}
+      else if(!initiator&&d.offer&&!pcv.currentRemoteDescription){await pcv.setRemoteDescription(new RTCSessionDescription(d.offer));entry.remoteDescriptionReady=true;await flushCandidates();var answer=await pcv.createAnswer({offerToReceiveAudio:true});await pcv.setLocalDescription(answer);await sessionRef.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid,sessionId:sessionId},{merge:true})}
      }catch(err){console.warn("Room signaling:",roomKey,uid,err)}
     });
     entry.unsubs.push(sig);
     var cand=sessionRef.collection(initiator?"calleeCandidates":"callerCandidates").onSnapshot(function(snap){snap.docChanges().forEach(function(ch){if(ch.type!=="added"||peers[uid]!==entry)return;var c=ch.doc.data();if(!entry.remoteDescriptionReady||!pcv.remoteDescription)entry.remoteCandidates.push(c);else pcv.addIceCandidate(new RTCIceCandidate(c)).catch(function(err){console.warn("Room ICE:",roomKey,uid,err)})})});
     entry.unsubs.push(cand);
-    if(initiator){await sessionRef.set({sessionId:sessionId,callerUid:me.uid,calleeUid:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});var offer=await pcv.createOffer();await pcv.setLocalDescription(offer);await sessionRef.set({offer:{type:offer.type,sdp:offer.sdp},sessionId:sessionId},{merge:true})}
+    if(initiator){await sessionRef.set({sessionId:sessionId,callerUid:me.uid,calleeUid:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});var offer=await pcv.createOffer({offerToReceiveAudio:true});await pcv.setLocalDescription(offer);await sessionRef.set({offer:{type:offer.type,sdp:offer.sdp},sessionId:sessionId},{merge:true})}
    }catch(err){removePeer(uid);throw err}
   }
   async function sync(seats){
@@ -1174,7 +1182,7 @@ async function searchKaraoke(){var q=(el("karaokeSearch").value||"").trim();if(!
    await Promise.all(active.map(function(uid){return ensurePeer(uid,all,gen).catch(function(err){console.warn("Room peer sync:",roomKey,uid,err)})}));
   }
   function setMic(next){stream=next||null;Object.keys(peers).forEach(function(uid){var x=peers[uid];if(x&&x.sender)x.sender.replaceTrack(stream&&stream.getAudioTracks()[0]||null).catch(function(err){console.warn("Room mic track:",roomKey,uid,err)})})}
-  function unlock(){Object.keys(peers).forEach(function(uid){var a=chatproPrepareRemoteAudio(peers,uid);if(a){a.muted=false;var p=a.play();if(p&&p.catch)p.catch(function(){})}})}
+  function unlock(){Object.keys(peers).forEach(function(uid){var a=chatproPrepareRemoteAudio(peers,uid);if(a){a.muted=false;a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(){chatproShowRemoteAudioPrompt(roomKey)})}})}
   return {setRoom:function(ref){if(roomRef&&ref&&roomRef.path!==ref.path)close();roomRef=ref},sync:sync,peers:function(){return peers},close:close,setMic:setMic,getMic:function(){return stream},unlock:unlock};
  }
  window.chatproRoomVoiceBridges.watch=createIsolatedRoomVoiceBridge("watch");
