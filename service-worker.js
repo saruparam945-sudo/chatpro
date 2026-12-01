@@ -3,7 +3,7 @@
    Other requests pass through to the network and are not cached here.
 */
 const CACHE_PREFIX = 'chatpro-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v2026.11.30.3';
+const CACHE_NAME = CACHE_PREFIX + 'v2026.12.01.2';
 const APP_SHELL = '/chatpro/index.html';
 
 self.addEventListener('install', event => {
