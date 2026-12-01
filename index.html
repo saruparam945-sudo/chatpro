@@ -1260,7 +1260,7 @@ async function coupleToggleMic(){try{
     el("coupleMic").textContent="🎙️ Mic Off";el("coupleMicStatus").textContent="माइक बंद है।";return;
   }
   if(coupleMySeat<0)throw new Error("पहले Seat 1 या Seat 2 पर बैठें।");
-  partyRoomRef=coupleRef;
+  window.chatproCoupleBridge.setRoom(coupleRef);
   if(typeof chatproUnlockRemoteAudio==="function")chatproUnlockRemoteAudio();
   el("coupleMicStatus").textContent="फोन से माइक्रोफोन कनेक्शन माँगा जा रहा है…";
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("इस ब्राउज़र में माइक्रोफोन API उपलब्ध नहीं है।");
@@ -1268,8 +1268,8 @@ async function coupleToggleMic(){try{
   el("coupleMicStatus").textContent="माइक्रोफोन मिल गया…";
   var track=newStream.getAudioTracks()[0];if(!track)throw new Error("माइक्रोफोन ट्रैक नहीं मिला।");
   window.chatproCoupleBridge.setMic(newStream);
-  var peerIds=Object.keys(partyPeers);
-  await Promise.all(peerIds.map(function(uid){return partyPeers[uid].sender.replaceTrack(track).catch(function(e){console.warn("Couple mic attach:",uid,e);throw e})}));
+  var peerMap=window.chatproCoupleBridge.peers(),peerIds=Object.keys(peerMap);
+  await Promise.all(peerIds.map(function(uid){return peerMap[uid].sender.replaceTrack(track).catch(function(e){console.warn("Couple mic attach:",uid,e);throw e})}));
   await db.runTransaction(async function(tx){var snap=await tx.get(coupleSeatRef),a=(snap.data()||{}).seats||[null,null];if(!a[coupleMySeat]||a[coupleMySeat].uid!==me.uid)throw new Error("आपकी सीट उपलब्ध नहीं है।");a[coupleMySeat].micOn=true;tx.set(coupleSeatRef,{type:"seats",seats:a,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})});
   coupleMicOn=true;el("coupleMic").textContent="🔇 Mic On";el("coupleMicStatus").textContent="माइक चालू • Peers: "+peerIds.length+" • आवाज़ कनेक्शन बन रहा है।";
 }catch(e){if(window.chatproCoupleBridge.getMic()){window.chatproCoupleBridge.getMic().getTracks().forEach(function(t){t.stop()});window.chatproCoupleBridge.setMic(null)}coupleMicOn=false;el("coupleMic").textContent="🎙️ Mic Off";el("coupleMicStatus").textContent="Mic error: "+(e&&e.message||e);notify("Mic चालू नहीं हुआ: "+(e&&e.message||e))}}
