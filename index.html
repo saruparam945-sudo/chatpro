@@ -783,13 +783,13 @@ var antaLetters=["क","ख","ग","घ","च","ज","ट","त","द","न","�
 function antaPickLetter(){return antaLetters[Math.floor(Math.random()*antaLetters.length)]}
 /* Shared ChatPro WebRTC Audio Mesh primitives. Existing room voice/{pairId} signaling is preserved. */
 var CHATPRO_RTC_CONFIG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.relay.metered.ca:80"},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443"],username:"openrelayproject",credential:"openrelayproject"},/* Add standard.relay.metered.ca only with username/password issued by Metered; OpenRelay static credentials are not interchangeable. */]};
-document.addEventListener("pointerdown",function(e){if(e.target&&e.target.closest&&e.target.closest("#coupleSeats [data-couple-seat],#partySeats [data-party-seat],#watchPartySeats button,.todSeats button,#coupleMic,#partyMicToggle,#watchPartyMic,#todMicToggle,#coupleClose,#watchPartyClose,.todClose,[data-open-room],#chatproRemoteAudioPrompt"))chatproUnlockRemoteAudio()},true);
+document.addEventListener("pointerdown",function(){chatproUnlockRemoteAudio()},true);
 function chatproPrepareRemoteAudio(owner,uid){
   if(!owner||!uid||!me||uid===me.uid)return null;
   var entry=owner[uid];if(!entry)return null;
   if(!entry.audio){
     var audio=document.createElement("audio");
-    audio.autoplay=true;audio.setAttribute("autoplay","");
+    audio.dataset.chatproRemoteAudio="true";audio.autoplay=true;audio.setAttribute("autoplay","");
     audio.setAttribute("playsinline","");audio.playsInline=true;
     audio.muted=false;audio.volume=1;audio.controls=false;
     audio.style.cssText="position:fixed;width:1px;height:1px;opacity:.01;pointer-events:none;left:-10px;bottom:0";
@@ -804,7 +804,7 @@ function chatproUnlockRemoteAudio(){
   Object.keys(bridges).forEach(function(key){try{bridges[key].unlock()}catch(e){console.warn("Remote audio unlock:",key,e)}});
   var legacy=window.chatproCoupleBridge&&window.chatproCoupleBridge.peers?window.chatproCoupleBridge.peers():{};
   Object.keys(legacy).forEach(function(uid){var a=chatproPrepareRemoteAudio(legacy,uid);if(a){a.muted=false;a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(e){console.warn("Remote audio awaits browser playback permission:",e);chatproShowRemoteAudioPrompt("VIP")})}});
-  Array.prototype.forEach.call(document.querySelectorAll("audio"),function(a){a.muted=false;a.volume=1;if(a.srcObject){var p=a.play();if(p&&p.catch)p.catch(function(){chatproShowRemoteAudioPrompt("room")})}});
+  Array.prototype.forEach.call(document.querySelectorAll('audio[data-chatpro-remote-audio="true"]'),function(a){a.muted=false;a.volume=1;if(a.srcObject){var p=a.play();if(p&&p.catch)p.catch(function(){chatproShowRemoteAudioPrompt("room")})}});
 }
 function chatproAttachRemoteAudio(owner,uid,event){
   if(!owner||!owner[uid]||!me||uid===me.uid)return;
