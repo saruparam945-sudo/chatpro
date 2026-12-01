@@ -1,4 +1,4 @@
-/* ChatPro service worker — v2026.11.30.3
+/* ChatPro service worker — v2026.12.01.1
    Network-first for HTML navigation; offline fallback uses the last successful shell.
    Other requests pass through to the network and are not cached here.
 */
