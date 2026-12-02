@@ -1191,8 +1191,9 @@ function createIsolatedRoomVoiceBridge(roomKey){
  }
 
  function createCoupleCallsVoiceBridge(){
-  var stream=null,peers={},generation=0,roomRef=null;
+  var stream=null,streamPromise=null,peers={},generation=0,roomRef=null;
   function setRoom(ref){roomRef=ref||null;return roomRef}
+  async function ensureMic(){if(stream&&stream.getAudioTracks().some(function(t){return t.readyState==="live"}))return stream;if(streamPromise)return streamPromise;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("माइक्रोफ़ोन API उपलब्ध नहीं है।");streamPromise=navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;return s}).finally(function(){streamPromise=null});return streamPromise}
   window.__chatproCoupleRemoteOwner=peers;
   function seatToken(x){var v=x&&(x.joinedAt||x.seatSessionId)||x&&x.uid||"seat";var z=typeof v==="object"?(v.toMillis?v.toMillis():JSON.stringify(v)):String(v);return z.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,48)}
   function removePeer(uid,markEnded){
@@ -1203,7 +1204,7 @@ function createIsolatedRoomVoiceBridge(roomKey){
    try{x.pc.ontrack=null;x.pc.close()}catch(e){}
    if(x.audio){try{var arr=window.__chatproRemoteAudios||[],idx=arr.indexOf(x.audio);if(idx>=0)arr.splice(idx,1);x.audio.pause();x.audio.srcObject=null;x.audio.remove()}catch(e){}}
   }
-  function close(){generation++;Object.keys(peers).forEach(function(uid){removePeer(uid,true)});if(stream){stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});stream=null}}
+  function close(){generation++;Object.keys(peers).forEach(function(uid){removePeer(uid,true)});if(stream){stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});stream=null}streamPromise=null}
   async function ensurePeer(uid,seats,gen){
    if(!me||!db||!uid||uid===me.uid||peers[uid])return;
    var mine=(seats||[]).find(function(x){return x&&x.uid===me.uid}),theirs=(seats||[]).find(function(x){return x&&x.uid===uid});
@@ -1212,14 +1213,19 @@ function createIsolatedRoomVoiceBridge(roomKey){
    var sessionId=pair[0]+"_"+seatToken((seats||[]).find(function(x){return x&&x.uid===pair[0]}))+"__"+pair[1]+"_"+seatToken((seats||[]).find(function(x){return x&&x.uid===pair[1]}));
    var callId=("couple_"+sessionId).slice(0,700),ref=db.collection("calls").doc(callId),owner=peers;
    chatproPrepareRemoteAudio(owner,uid);
-   var pcv=new RTCPeerConnection(CHATPRO_RTC_CONFIG),trans=pcv.addTransceiver("audio",{direction:"sendrecv"});
-   var entry={pc:pcv,ref:ref,audio:null,sender:trans.sender,unsubs:[],remoteCandidates:[],remoteDescriptionReady:false,sessionId:sessionId,created:false};
+   var micStream=await ensureMic();
+   var audioTrack=micStream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"});
+   if(!audioTrack)throw new Error("माइक्रोफ़ोन ऑडियो ट्रैक उपलब्ध नहीं है।");
+   var pcv=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
+   var sender=pcv.addTrack(audioTrack,micStream);
+   var entry={pc:pcv,ref:ref,audio:null,sender:sender,unsubs:[],remoteCandidates:[],remoteDescriptionReady:false,sessionId:sessionId,created:false};
    peers[uid]=entry;
    try{
-    await trans.sender.replaceTrack(stream&&stream.getAudioTracks().find(function(t){return t.readyState==="live"})||null);
     if(gen!==generation||peers[uid]!==entry){removePeer(uid,false);return}
     pcv.ontrack=function(e){if(peers[uid]!==entry||!e.track||e.track.kind!=="audio")return;e.track.enabled=true;entry.uid=uid;entry.owner=owner;entry.remoteAudioTrack=e.track;attachCallRemoteTrack(e,false,entry)};
-    pcv.onconnectionstatechange=function(){if(peers[uid]===entry&&el("coupleMicStatus"))el("coupleMicStatus").textContent="Couple आवाज़: "+pcv.connectionState+" • ICE: "+pcv.iceConnectionState};
+    function updateCoupleConnectionStatus(){if(peers[uid]===entry&&el("coupleMicStatus"))el("coupleMicStatus").textContent="कनेक्शन: "+pcv.connectionState+" • ICE: "+pcv.iceConnectionState}
+    pcv.onconnectionstatechange=updateCoupleConnectionStatus;
+    pcv.oniceconnectionstatechange=updateCoupleConnectionStatus;
     pcv.onicecandidate=function(e){if(e.candidate&&peers[uid]===entry)ref.collection(initiator?"callerCandidates":"calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Couple calls ICE write:",err)})};
     async function flushCandidates(){if(!entry.remoteDescriptionReady||!pcv.remoteDescription)return;while(entry.remoteCandidates.length){var c=entry.remoteCandidates.shift();try{await pcv.addIceCandidate(new RTCIceCandidate(c))}catch(err){console.warn("Couple calls queued ICE:",err)}}}
     var sig=ref.onSnapshot(async function(snap){
@@ -1233,10 +1239,9 @@ function createIsolatedRoomVoiceBridge(roomKey){
       else if(!initiator&&d.offer&&!pcv.currentRemoteDescription){
        await pcv.setRemoteDescription(new RTCSessionDescription(d.offer));
        entry.remoteDescriptionReady=true;await flushCandidates();
-       var answerTrack=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;
+       var answerStream=await ensureMic();
+       var answerTrack=answerStream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"});
        var answerSender=pcv.getSenders().find(function(s){return s.track&&s.track.kind==="audio"})||entry.sender;
-       var answerTransceiver=pcv.getTransceivers().find(function(t){return t.receiver&&t.receiver.track&&t.receiver.track.kind==="audio"});
-       if(answerTransceiver)answerTransceiver.direction="sendrecv";
        if(answerTrack&&answerSender)await answerSender.replaceTrack(answerTrack);
        var answer=await pcv.createAnswer();await pcv.setLocalDescription(answer);
        await ref.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid,status:"connected",answeredAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
@@ -1266,10 +1271,10 @@ function createIsolatedRoomVoiceBridge(roomKey){
    active.forEach(function(uid){if(peers[uid]&&peers[uid].sessionId!==expected(uid))removePeer(uid,true)});
    await Promise.all(active.map(function(uid){return ensurePeer(uid,all,gen).catch(function(err){console.warn("Couple calls sync:",uid,err)})}));
   }
-  async function setMic(next){stream=next||null;var track=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;await Promise.all(Object.keys(peers).map(async function(uid){var x=peers[uid];if(!x||!x.pc||x.pc.signalingState==="closed")return;var sender=x.pc.getSenders().find(function(s){return s.track&&s.track.kind==="audio"})||x.sender;if(sender){x.sender=sender;await sender.replaceTrack(track)}else if(track){console.warn("Couple audio sender missing; existing sendrecv transceiver should provide it",uid)}}))}
+  async function setMic(next){stream=next||null;var track=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;await Promise.all(Object.keys(peers).map(async function(uid){var x=peers[uid];if(!x||!x.pc||x.pc.signalingState==="closed")return;var sender=x.pc.getSenders().find(function(s){return s.track&&s.track.kind==="audio"})||x.sender;if(sender){x.sender=sender;await sender.replaceTrack(track)}else if(track){x.sender=x.pc.addTrack(track,stream)}}))}
   function unlock(){Object.keys(peers).forEach(function(uid){var a=chatproPrepareRemoteAudio(peers,uid);if(a){a.muted=false;a.removeAttribute("muted");a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(err){console.warn("Couple speaker playback:",err);chatproShowRemoteAudioPrompt("couple")})}})}
   function diagnostics(){var count=0,playing=false;Object.keys(peers).forEach(function(uid){var x=peers[uid],t=x&&x.remoteAudioTrack;if(t&&t.kind==="audio"&&t.readyState!=="ended")count++;var a=x&&x.audio;if(a&&!a.paused&&!a.muted&&a.volume>0&&a.readyState>=2)playing=true});return {remoteTracks:count,speaker:playing?"Playing":(count?"Muted/Blocked":"Waiting")}}
-  return {setRoom:setRoom,sync:sync,peers:function(){return peers},close:close,setMic:setMic,getMic:function(){return stream},unlock:unlock,diagnostics:diagnostics};
+  return {setRoom:setRoom,sync:sync,peers:function(){return peers},close:close,setMic:setMic,ensureMic:ensureMic,getMic:function(){return stream},unlock:unlock,diagnostics:diagnostics};
  }
 
  window.chatproRoomVoiceBridges.watch=createIsolatedRoomVoiceBridge("watch");
@@ -1416,7 +1421,7 @@ async function coupleToggleMic(){if(coupleVoice)coupleVoice.unlock();if(typeof c
   if(typeof chatproUnlockRemoteAudio==="function")chatproUnlockRemoteAudio();
   el("coupleMicStatus").textContent="फोन से माइक्रोफोन कनेक्शन माँगा जा रहा है…";
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("इस ब्राउज़र में माइक्रोफोन API उपलब्ध नहीं है।");
-  var newStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false},video:false});
+  var newStream=await coupleVoice.ensureMic();
   el("coupleMicStatus").textContent="माइक्रोफोन मिल गया…";
   var track=newStream.getAudioTracks()[0];if(!track)throw new Error("माइक्रोफोन ट्रैक नहीं मिला।");
   await coupleVoice.setMic(newStream);
