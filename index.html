@@ -1377,6 +1377,7 @@ function createIsolatedRoomVoiceBridge(roomKey){
   async function sync(seats){
    var gen=generation,all=seats||[],mine=all.find(function(x){return x&&me&&x.uid===me.uid});
    var active=mine?all.filter(function(x){return x&&x.uid&&x.uid!==me.uid}).map(function(x){return x.uid}):[];
+   if(!mine&&stream){stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});stream=null;streamPromise=null;}
    Object.keys(peers).forEach(function(uid){if(active.indexOf(uid)<0)removePeer(uid,true)});
    function expected(uid){var a=all.find(function(x){return x&&x.uid===me.uid}),b=all.find(function(x){return x&&x.uid===uid});return [me.uid,uid].sort().map(function(id){var x=id===me.uid?a:b;return id+"_"+seatToken(x)}).join("__")}
    active.forEach(function(uid){if(peers[uid]&&peers[uid].sessionId!==expected(uid))removePeer(uid,true)});
