@@ -1230,7 +1230,17 @@ function createIsolatedRoomVoiceBridge(roomKey){
      if(d.status==="ended"||d.status==="declined"||d.status==="blocked"){removePeer(uid,false);return}
      try{
       if(initiator&&d.answer&&!pcv.currentRemoteDescription){await pcv.setRemoteDescription(new RTCSessionDescription(d.answer));entry.remoteDescriptionReady=true;await flushCandidates();if(pcv.connectionState==="connected")ref.set({status:"connected"},{merge:true}).catch(function(){});}
-      else if(!initiator&&d.offer&&!pcv.currentRemoteDescription){await pcv.setRemoteDescription(new RTCSessionDescription(d.offer));entry.remoteDescriptionReady=true;await flushCandidates();var answer=await pcv.createAnswer();await pcv.setLocalDescription(answer);await ref.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid,status:"connected",answeredAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}
+      else if(!initiator&&d.offer&&!pcv.currentRemoteDescription){
+       await pcv.setRemoteDescription(new RTCSessionDescription(d.offer));
+       entry.remoteDescriptionReady=true;await flushCandidates();
+       var answerTrack=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;
+       var answerSender=pcv.getSenders().find(function(s){return s.track&&s.track.kind==="audio"})||entry.sender;
+       var answerTransceiver=pcv.getTransceivers().find(function(t){return t.receiver&&t.receiver.track&&t.receiver.track.kind==="audio"});
+       if(answerTransceiver)answerTransceiver.direction="sendrecv";
+       if(answerTrack&&answerSender)await answerSender.replaceTrack(answerTrack);
+       var answer=await pcv.createAnswer();await pcv.setLocalDescription(answer);
+       await ref.set({answer:{type:answer.type,sdp:answer.sdp},calleeUid:me.uid,status:"connected",answeredAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+      }
      }catch(err){console.warn("Couple calls signaling:",uid,err);if(el("coupleMicStatus"))el("coupleMicStatus").textContent="Couple signaling error: "+err.message}
     });
     entry.unsubs.push(sig);
@@ -1256,7 +1266,7 @@ function createIsolatedRoomVoiceBridge(roomKey){
    active.forEach(function(uid){if(peers[uid]&&peers[uid].sessionId!==expected(uid))removePeer(uid,true)});
    await Promise.all(active.map(function(uid){return ensurePeer(uid,all,gen).catch(function(err){console.warn("Couple calls sync:",uid,err)})}));
   }
-  async function setMic(next){stream=next||null;var track=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;await Promise.all(Object.keys(peers).map(async function(uid){var x=peers[uid];if(!x||!x.pc||x.pc.signalingState==="closed")return;await x.sender.replaceTrack(track)}))}
+  async function setMic(next){stream=next||null;var track=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;await Promise.all(Object.keys(peers).map(async function(uid){var x=peers[uid];if(!x||!x.pc||x.pc.signalingState==="closed")return;var sender=x.pc.getSenders().find(function(s){return s.track&&s.track.kind==="audio"})||x.sender;if(sender){x.sender=sender;await sender.replaceTrack(track)}else if(track){console.warn("Couple audio sender missing; existing sendrecv transceiver should provide it",uid)}}))}
   function unlock(){Object.keys(peers).forEach(function(uid){var a=chatproPrepareRemoteAudio(peers,uid);if(a){a.muted=false;a.removeAttribute("muted");a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(err){console.warn("Couple speaker playback:",err);chatproShowRemoteAudioPrompt("couple")})}})}
   function diagnostics(){var count=0,playing=false;Object.keys(peers).forEach(function(uid){var x=peers[uid],t=x&&x.remoteAudioTrack;if(t&&t.kind==="audio"&&t.readyState!=="ended")count++;var a=x&&x.audio;if(a&&!a.paused&&!a.muted&&a.volume>0&&a.readyState>=2)playing=true});return {remoteTracks:count,speaker:playing?"Playing":(count?"Muted/Blocked":"Waiting")}}
   return {setRoom:setRoom,sync:sync,peers:function(){return peers},close:close,setMic:setMic,getMic:function(){return stream},unlock:unlock,diagnostics:diagnostics};
