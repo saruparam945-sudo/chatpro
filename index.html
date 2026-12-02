@@ -1191,7 +1191,8 @@ function createIsolatedRoomVoiceBridge(roomKey){
  }
 
  function createCoupleCallsVoiceBridge(){
-  var stream=null,peers={},generation=0;
+  var stream=null,peers={},generation=0,roomRef=null;
+  function setRoom(ref){roomRef=ref||null;return roomRef}
   window.__chatproCoupleRemoteOwner=peers;
   function seatToken(x){var v=x&&(x.joinedAt||x.seatSessionId)||x&&x.uid||"seat";var z=typeof v==="object"?(v.toMillis?v.toMillis():JSON.stringify(v)):String(v);return z.replace(/[^A-Za-z0-9_-]/g,"_").slice(0,48)}
   function removePeer(uid,markEnded){
@@ -1258,7 +1259,7 @@ function createIsolatedRoomVoiceBridge(roomKey){
   async function setMic(next){stream=next||null;var track=stream&&stream.getAudioTracks().find(function(t){return t.kind==="audio"&&t.readyState==="live"})||null;await Promise.all(Object.keys(peers).map(async function(uid){var x=peers[uid];if(!x||!x.pc||x.pc.signalingState==="closed")return;await x.sender.replaceTrack(track)}))}
   function unlock(){Object.keys(peers).forEach(function(uid){var a=chatproPrepareRemoteAudio(peers,uid);if(a){a.muted=false;a.removeAttribute("muted");a.volume=1;var p=a.play();if(p&&p.catch)p.catch(function(err){console.warn("Couple speaker playback:",err);chatproShowRemoteAudioPrompt("couple")})}})}
   function diagnostics(){var count=0,playing=false;Object.keys(peers).forEach(function(uid){var x=peers[uid],t=x&&x.remoteAudioTrack;if(t&&t.kind==="audio"&&t.readyState!=="ended")count++;var a=x&&x.audio;if(a&&!a.paused&&!a.muted&&a.volume>0&&a.readyState>=2)playing=true});return {remoteTracks:count,speaker:playing?"Playing":(count?"Muted/Blocked":"Waiting")}}
-  return {sync:sync,peers:function(){return peers},close:close,setMic:setMic,getMic:function(){return stream},unlock:unlock,diagnostics:diagnostics};
+  return {setRoom:setRoom,sync:sync,peers:function(){return peers},close:close,setMic:setMic,getMic:function(){return stream},unlock:unlock,diagnostics:diagnostics};
  }
 
  window.chatproRoomVoiceBridges.watch=createIsolatedRoomVoiceBridge("watch");
