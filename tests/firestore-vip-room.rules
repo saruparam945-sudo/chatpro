@@ -16,7 +16,7 @@ service cloud.firestore {
    return validSeats(oldD) && validSeats(newD)
     && ((seatEntry(oldD,0)==seatEntry(newD,0)) || (seatAt(newD,0)==uid() || seatAt(oldD,0)==uid()))
     && ((seatEntry(oldD,1)==seatEntry(newD,1)) || (seatAt(newD,1)==uid() || seatAt(oldD,1)==uid()))
-    && (seatEntry(oldD,0)==seatEntry(newD,0) || seatEntry(oldD,1)==seatEntry(newD,1));
+    ;
   }
   match /party_rooms/{roomId} {
    allow get: if member(roomId);
@@ -83,7 +83,7 @@ service cloud.firestore {
     function pairMember(){ return signedIn() && parentRoom().roomType=="vip_voice_2" && (parentRoom().hostUid==uid() || seated(parentRoom(),uid())); }
     function otherSeat(){ return seatAt(parentRoom(),0)==uid() ? seatAt(parentRoom(),1) : seatAt(parentRoom(),0); }
     allow get,list: if pairMember() && (resource.data.callerUid==uid() || resource.data.calleeUid==uid());
-    allow create: if pairMember() && pairId==([uid(),otherSeat()].sort().join("__"))
+    allow create: if pairMember() && pairId==(uid()+"__"+otherSeat())
      && otherSeat()!=null && uid()<otherSeat()
      && request.resource.data.keys().hasOnly(["sessionId","callerUid","calleeUid","createdAt"])
      && request.resource.data.sessionId==sessionId && request.resource.data.callerUid==uid()
