@@ -134,3 +134,28 @@ Latest CI run **47546306809** completed successfully: **69 passing, 0 failing**.
 - Quick Match is not covered by the VIP candidate. It writes `party_rooms/{roomId}` plus `public_profiles/{uid}.quickMatchInvite` and relies on two-sided block checks and invite acceptance. It needs a separate candidate and tests, including transaction invariants and profile field permissions.
 
 These are development-only emulator candidates. Their passing tests demonstrate only the assertions listed in each test suite, not complete room compatibility or production security.
+
+
+## Quick Match emulator candidate (2026-12-05)
+
+Added:
+- `tests/firestore-quick-match.rules`
+- `tests/firestore-quick-match.rules.test.cjs`
+
+CI run **47546904546** completed successfully: **77 passing, 0 failing**.
+
+Covered assertions:
+- Host-bound two-member room creation and exact two-seat member mapping.
+- Denial of forged host, duplicate member identities, and mismatched seat identity.
+- Read access for the two matched users and denial for an outsider.
+- Acceptance marker restricted to the invited second member.
+- Chat sender UID binding.
+- Invite creation constrained to a recipient profile and a matching room in the same transaction (`getAfter`).
+- Unrelated profile field updates and invite sender spoofing denied.
+
+Limitations:
+- This candidate does not yet cover invite timeout cleanup, cancellation, profile invite deletion by the other participant during room leave, blocked-user checks, stale presence checks, Quick Match voice session signaling, activeViewers presence, gifts, or coin balance changes.
+- Current client cleanup may delete another participant's `quickMatchInvite`; this candidate intentionally permits only the profile owner to clear their own invite. That client cleanup path needs a dedicated safe redesign or explicit separate rule contract before compatibility can be claimed.
+- It does not establish complete production security or guarantee the current production Rules permit Quick Match.
+
+Development-only emulator candidate. Do not replace or deploy production Rules from this file.
