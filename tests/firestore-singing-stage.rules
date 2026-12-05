@@ -4,6 +4,7 @@ service cloud.firestore {
   function signedIn(){return request.auth!=null;}
   function uid(){return request.auth.uid;}
   function member(d){return signedIn() && d.members is list && d.members.hasAny([uid()]);}
+  function seatUid(d,n){return d.seats is list && d.seats.size()==2 && d.seats[n] is map ? d.seats[n].uid : null;}
   match /rooms/singing_stage {
    allow get: if member(resource.data);
    allow list: if false;
@@ -35,7 +36,7 @@ service cloud.firestore {
     allow update,delete: if false;
    }
    match /voice/{pairId} {
-    function pairMember(){return signedIn() && member(get(/databases/$(database)/documents/rooms/singing_stage).data) && pairId.split("__").size()==2 && pairId.split("__")[0]<pairId.split("__")[1] && pairId.split("__").hasAny([uid()]);}
+    function pairMember(){let d=get(/databases/$(database)/documents/rooms/singing_stage).data;let a=seatUid(d,0);let b=seatUid(d,1);return signedIn() && a is string && b is string && a!=b && pairId.split("__").size()==2 && pairId.split("__")[0]<pairId.split("__")[1] && pairId== (a<b ? a+"__"+b : b+"__"+a) && uid() in [a,b];}
     allow get: if pairMember();
     allow create: if pairMember() && uid()==pairId.split("__")[0]
      && request.resource.data.callerUid==uid() && request.resource.data.calleeUid==pairId.split("__")[1]
