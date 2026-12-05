@@ -2,7 +2,7 @@
   "name": "chatpro-firestore-chat-rules-tests",
   "private": true,
   "scripts": {
-    "test:firestore": "mocha tests/firestore-chat.rules.test.cjs tests/webrtc-call-path-contract.test.cjs tests/firestore-friend-call.rules.test.cjs tests/firestore-couple-call.rules.test.cjs tests/firestore-watch-call.rules.test.cjs tests/firestore-antakshari.rules.test.cjs tests/firestore-ludo.rules.test.cjs tests/firestore-vip-room.rules.test.cjs tests/firestore-singing-stage.rules.test.cjs",
+    "test:firestore": "mocha tests/firestore-chat.rules.test.cjs tests/webrtc-call-path-contract.test.cjs tests/firestore-friend-call.rules.test.cjs tests/firestore-couple-call.rules.test.cjs tests/firestore-watch-call.rules.test.cjs tests/firestore-antakshari.rules.test.cjs tests/firestore-ludo.rules.test.cjs tests/firestore-vip-room.rules.test.cjs tests/firestore-singing-stage.rules.test.cjs tests/firestore-quick-match.rules.test.cjs",
     "emulator:test": "firebase emulators:exec --only firestore --project demo-chatpro-chat-tests \"npm run test:firestore\""
   },
   "devDependencies": {
