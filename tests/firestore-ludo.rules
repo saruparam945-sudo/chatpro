@@ -31,6 +31,7 @@ service cloud.firestore {
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["members","status","game","tokens","updatedBy","updatedAt"])
     && validMembers(request.resource.data.members)
     && request.resource.data.members.size() <= resource.data.players
+    && sameMemberIds(resource.data.members,request.resource.data.members)
     && request.resource.data.updatedBy == uid())
      || (signedIn() && resource.data.status == "waiting"
       && request.resource.data.hostUid == resource.data.hostUid
