@@ -1,0 +1,14 @@
+{
+  "name": "chatpro-firestore-chat-rules-tests",
+  "private": true,
+  "scripts": {
+    "test:firestore": "mocha tests/firestore-chat.rules.test.cjs",
+    "emulator:test": "firebase emulators:exec --only firestore --project demo-chatpro-chat-tests \"npm run test:firestore\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "4.0.1",
+    "firebase": "11.0.2",
+    "firebase-tools": "13.29.2",
+    "mocha": "10.7.3"
+  }
+}
