@@ -695,6 +695,19 @@ async function privateChatMarkReceipts(docs,uid,token){
  });
  if(updates.length)await Promise.all(updates);
 }
+function chatproMessageAlert(uid,message){
+ var profile=userMap[uid]||{},name=profile.name||"आपके मित्र",body=String(message||"नया संदेश").slice(0,100);
+ if(document.visibilityState==="hidden"){
+  if("Notification" in window&&Notification.permission==="granted"){
+   try{var n=new Notification("ChatPro • "+name,{body:body,tag:"chatpro-message-"+uid});n.onclick=function(){window.focus();n.close()}}catch(e){console.warn("Message notification unavailable:",e)}
+  }
+  return;
+ }
+ var old=document.getElementById("chatproMessageToast");if(old)old.remove();
+ var el=document.createElement("div");el.id="chatproMessageToast";el.textContent="💬 "+name+": "+body;
+ el.style.cssText="position:fixed;left:14px;right:14px;bottom:86px;z-index:120;background:#fff;color:#29202a;border:1px solid #ff8ab5;border-radius:14px;padding:12px 15px;box-shadow:0 5px 22px #0002;font-size:13px;font-weight:650";
+ document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},4500);
+}
 async function openChat(uid){
  if(!me||!uid||uid===me.uid)return;
  var token=++privateChatOpenToken;
@@ -707,8 +720,18 @@ async function openChat(uid){
  var roomId=[me.uid,uid].sort().join("_");
  $("chatHeading").textContent="Chat • "+((userMap[uid]&&userMap[uid].name)||uid.slice(0,8));
  $("messageInput").disabled=false;$("sendMessage").disabled=false;$("chatMessages").innerHTML="";
+ var chatSnapshotReady=false;
  chatUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){
   if(token!==privateChatOpenToken||currentChat!==uid)return;
+  if(chatSnapshotReady){
+   snap.docChanges().forEach(function(change){
+    if(change.type!=="added")return;
+    var incoming=change.doc.data()||{};
+    if(incoming.senderId&&incoming.senderId!==me.uid&&!awaitBlockFilter(incoming.senderId)&&!(document.visibilityState==="visible"&&$("chatPage").classList.contains("active"))){
+     chatproMessageAlert(uid,incoming.text||(incoming.gift?"🎁 आपको Gift मिला":"नया संदेश"));
+    }
+   });
+  }else{chatSnapshotReady=true}
   $("chatMessages").innerHTML="";
   snap.docs.slice().reverse().forEach(function(d){var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");var body=document.createElement("div");body.textContent=m.text||"";div.appendChild(body);var meta=document.createElement("small");meta.style.cssText="display:block;margin-top:4px;font-size:10px;opacity:.7;text-align:right";meta.textContent=(m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"")+(m.senderId===me.uid?privateChatReceiptLabel(m):"");div.appendChild(meta);$("chatMessages").appendChild(div)});
   if(snap.empty)$("chatMessages").innerHTML='<div class="empty">यहाँ से बातचीत शुरू करें।</div>';
