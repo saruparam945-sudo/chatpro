@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function pairId(a, b) { return a < b ? a + "_" + b : b + "_" + a; }
+    function acceptedPair(a, b) {
+      return exists(/databases/$(database)/documents/friend_requests/$(pairId(a, b))) &&
+        get(/databases/$(database)/documents/friend_requests/$(pairId(a, b))).data.status == "accepted" &&
+        get(/databases/$(database)/documents/friend_requests/$(pairId(a, b))).data.senderUid in [a, b] &&
+        get(/databases/$(database)/documents/friend_requests/$(pairId(a, b))).data.receiverUid in [a, b] &&
+        get(/databases/$(database)/documents/friend_requests/$(pairId(a, b))).data.senderUid !=
+        get(/databases/$(database)/documents/friend_requests/$(pairId(a, b))).data.receiverUid;
+    }
+    function validPairRoom(roomId, data) {
+      return signedIn() && data.roomType == "private" &&
+        data.members is list && data.members.size() == 2 &&
+        data.members[0] is string && data.members[1] is string &&
+        data.members[0] != data.members[1] &&
+        roomId == pairId(data.members[0], data.members[1]) &&
+        uid() in data.members &&
+        acceptedPair(data.members[0], data.members[1]);
+    }
+
+    match /friend_requests/{requestId} {
+      allow get, list: if signedIn() &&
+        (resource.data.senderUid == uid() || resource.data.receiverUid == uid());
+      allow create: if signedIn() &&
+        request.resource.data.keys().hasOnly(["senderUid", "receiverUid", "status", "updatedAt"]) &&
+        request.resource.data.senderUid == uid() &&
+        request.resource.data.receiverUid is string &&
+        request.resource.data.receiverUid != uid() &&
+        request.resource.data.status == "pending" &&
+        request.resource.data.updatedAt == request.time &&
+        requestId == pairId(uid(), request.resource.data.receiverUid);
+      allow update: if signedIn() &&
+        resource.data.status == "pending" &&
+        resource.data.receiverUid == uid() &&
+        request.resource.data.senderUid == resource.data.senderUid &&
+        request.resource.data.receiverUid == resource.data.receiverUid &&
+        request.resource.data.status in ["accepted", "rejected"] &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["status", "updatedAt", "acceptedAt"]) &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /rooms/{roomId} {
+      allow get: if validPairRoom(roomId, resource.data);
+      allow list: if false;
+      allow create: if validPairRoom(roomId, request.resource.data) &&
+        request.resource.data.keys().hasOnly(["members", "roomType", "updatedAt"]) &&
+        request.resource.data.updatedAt == request.time;
+      allow update: if validPairRoom(roomId, resource.data) &&
+        validPairRoom(roomId, request.resource.data) &&
+        request.resource.data.members == resource.data.members &&
+        request.resource.data.roomType == resource.data.roomType &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(["updatedAt"]) &&
+        request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function parentAllowed() {
+          return signedIn() &&
+            exists(/databases/$(database)/documents/rooms/$(roomId)) &&
+            validPairRoom(roomId, get(/databases/$(database)/documents/rooms/$(roomId)).data);
+        }
+        allow get, list: if parentAllowed();
+        allow create: if parentAllowed() &&
+          request.resource.data.keys().hasOnly(["senderId", "text", "createdAt"]) &&
+          request.resource.data.senderId == uid() &&
+          request.resource.data.text is string &&
+          request.resource.data.text.size() > 0 &&
+          request.resource.data.text.size() <= 2000 &&
+          request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
