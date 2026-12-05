@@ -144,3 +144,31 @@ Exact parent paths and client fields are now documented. A secure executable Rul
 ## 8. Explicit non-actions
 
 No production Rules were authored or deployed. No call documents, ICE candidates, or user data were changed. The app's audio behavior was not runtime-tested on Android or in Firebase Emulator.
+
+## 9. Friend Call schema cross-check against captured Rules screenshots (2026-12-05)
+
+A direct comparison found a material schema mismatch:
+
+### Current client writes in `index.html`
+- `callerUid`
+- `calleeUid`
+- `offer`
+- `status: "ringing"`
+- `video`
+- `createdAt`
+
+The incoming-call listener queries `calleeUid` and `status`. Call history queries `callerUid` and `calleeUid`. Candidate paths are `callerCandidates` and `calleeCandidates`.
+
+### Partial Rules screenshot transcription
+The visible `/calls/{callId}` rule instead refers to:
+- `callerId`
+- `receiverId`
+- `status`
+- `receiverPeerId`
+
+The screenshot's create condition checks `callerId` and `receiverId`; its read/update conditions also use those names. This does not match the current client field names. If that transcription accurately represents the deployed matching rule, the current client call create/read/update flow may be denied by that rule. This cannot be confirmed from partial screenshots alone because overlapping wildcard matches may grant access, and the complete deployed Rules source is not available.
+
+### Test decision
+Do not create a positive Friend Call Rules candidate by silently choosing either field naming scheme. Doing so could test a schema that is not deployed and produce misleading green results. The safe executable test must first use the complete exported Rules source and an explicit decision on the canonical call schema. The isolated static path tests remain useful but do not establish Firestore authorization.
+
+No production Rules, app code, call documents, or user data were changed in this review.
