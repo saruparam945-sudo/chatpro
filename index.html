@@ -1089,10 +1089,11 @@ function cleanupPartyRoom(){if(roomClosing)return;roomClosing=true;var closingRe
  function escapeHtml(v){return String(v||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
  function renderSeats(data){var seats=Array.isArray(data.seats)?data.seats:Array(2).fill(null),html="";for(var p=0;p<2;p++){var x=seats[p];html+='<button class="partySeat '+(x?"occupied":"empty")+(x&&x.micOn?" micLive":"")+'" data-party-seat="'+p+'"><span class="seatCircle">'+(x?(x.photo?'<img src="'+escapeHtml(x.photo)+'" alt="">':(x.micOn?"🔊":"👤")):"＋")+'</span><b>'+(x?escapeHtml(x.name||"VIP Guest"):"") +'</b><small>'+(x?(x.micOn?"● LIVE":"Lv. "+(x.level||2)):"Seat "+(p+1)+" · Apply") +'</small></button>'}el("partySeats").innerHTML=html;}
  async function ensurePartyPeer(uid,seatedUsers){
-  if(!partyRoomRef||!me||uid===me.uid||partyPeers[uid])return;
+  var roomRef=partyRoomRef;
+  if(!roomRef||!me||uid===me.uid||partyPeers[uid])return;
   var seats=Array.isArray(seatedUsers)?seatedUsers:null;
   if(!seats){
-    var roomSnap=await partyRoomRef.get();
+    var roomSnap=await roomRef.get();if(partyRoomRef!==roomRef)return;
     if(!roomSnap.exists)return;
     seats=(roomSnap.data()||{}).seats||[];
   }
@@ -1100,7 +1101,8 @@ function cleanupPartyRoom(){if(roomClosing)return;roomClosing=true;var closingRe
   var theirs=seats.find(function(x){return x&&x.uid===uid});
   if(!mine||!theirs)return;
   var pair=[me.uid,uid].sort(),pairId=pair.join("__"),seatToken=function(x){var v=x.joinedAt||x.seatSessionId||x.uid;return typeof v==="object"?(v.toMillis?v.toMillis():JSON.stringify(v)):String(v)},seatPair=[{uid:me.uid,token:seatToken(mine)},{uid:uid,token:seatToken(theirs)}].sort(function(a,b){return a.uid.localeCompare(b.uid)}),sessionId=seatPair.map(function(x){return x.uid+"_"+x.token}).join("__"),pairSessionId=sessionId,initiator=me.uid===pair[0];
-  var ref=partyRoomRef.collection("voice").doc(pairId);
+  if(partyRoomRef!==roomRef)return;
+  var ref=roomRef.collection("voice").doc(pairId);
   var sessionRef=ref.collection("sessions").doc(sessionId);
   chatproPrepareRemoteAudio(partyPeers,uid);
   var pcv=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
@@ -1110,6 +1112,7 @@ function cleanupPartyRoom(){if(roomClosing)return;roomClosing=true;var closingRe
   try{
     var localTrack=micStream&&micStream.getAudioTracks()[0];
     await trans.sender.replaceTrack(localTrack||null);
+    if(partyRoomRef!==roomRef||partyPeers[uid]!==entry){entry.unsubs.forEach(function(unsub){try{unsub()}catch(e){}});try{pcv.close()}catch(e){};if(entry.audio){entry.audio.pause();entry.audio.srcObject=null;entry.audio.remove()}if(partyPeers[uid]===entry)delete partyPeers[uid];return}
     pcv.ontrack=function(e){
       console.info("Couple/Party remote audio track:",uid,e.track&&e.track.kind,e.track&&e.track.readyState);
       chatproAttachRemoteAudio(partyPeers,uid,e);
