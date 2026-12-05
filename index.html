@@ -641,9 +641,11 @@ async function sendMessage(){
   if(await isBlockedEitherWay(uid)){if(currentChat===uid)notify("यह यूज़र Blocked है; मैसेज नहीं भेजा जा सकता।");return}
   if(currentChat!==uid)return;
   var roomRef=db.collection("rooms").doc([me.uid,uid].sort().join("_"));
-  await roomRef.set({members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  var messageRef=roomRef.collection("messages").doc(),batch=db.batch();
+  batch.set(roomRef,{members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  batch.set(messageRef,{senderId:me.uid,text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
   if(currentChat!==uid)return;
-  await roomRef.collection("messages").add({senderId:me.uid,text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await batch.commit();
   if(currentChat===uid&&$("messageInput").value.trim()===text)$("messageInput").value="";
  }catch(e){notify("मैसेज नहीं भेजा गया: "+e.message)}
  finally{privateChatSending=false;$("sendMessage").disabled=!currentChat}
