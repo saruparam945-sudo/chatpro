@@ -1156,19 +1156,19 @@ function closePartyPeers(){Object.keys(partyPeers).forEach(function(uid){dispose
     };
     pcv.onicecandidateerror=function(e){console.warn("Couple/Party ICE candidate error:",uid,e.errorCode,e.errorText,e.url)};
     pcv.onicecandidate=function(e){
-      if(e.candidate&&partyPeers[uid]===entry)
+      if(e.candidate&&partyRoomRef===roomRef&&partyPeers[uid]===entry)
         sessionRef.collection(initiator?"callerCandidates":"calleeCandidates").add(e.candidate.toJSON()).catch(console.warn);
     };
     async function applyQueuedCandidates(){
-      if(!entry.remoteDescriptionReady||!pcv.remoteDescription)return;
-      while(entry.remoteCandidates.length){
+      if(partyRoomRef!==roomRef||partyPeers[uid]!==entry||!entry.remoteDescriptionReady||!pcv.remoteDescription)return;
+      while(entry.remoteCandidates.length&&partyRoomRef===roomRef&&partyPeers[uid]===entry){
         var candidate=entry.remoteCandidates.shift();
         try{await pcv.addIceCandidate(new RTCIceCandidate(candidate))}
         catch(err){console.warn("VIP queued ICE candidate:",err)}
       }
     }
     var signalUnsub=sessionRef.onSnapshot(async function(snap){
-      if(!snap.exists||partyPeers[uid]!==entry)return;
+      if(!snap.exists||partyRoomRef!==roomRef||partyPeers[uid]!==entry)return;
       var d=snap.data()||{};
       if(d.sessionId!==sessionId)return;
       try{
@@ -1189,7 +1189,7 @@ function closePartyPeers(){Object.keys(partyPeers).forEach(function(uid){dispose
     entry.unsubs.push(signalUnsub);
     var remoteUnsub=sessionRef.collection(initiator?"calleeCandidates":"callerCandidates").onSnapshot(function(snap){
       snap.docChanges().forEach(function(change){
-        if(change.type!=="added"||partyPeers[uid]!==entry)return;
+        if(change.type!=="added"||partyRoomRef!==roomRef||partyPeers[uid]!==entry)return;
         var candidate=change.doc.data();
         if(!entry.remoteDescriptionReady||!pcv.remoteDescription)entry.remoteCandidates.push(candidate);
         else pcv.addIceCandidate(new RTCIceCandidate(candidate)).catch(function(err){console.warn("VIP ICE candidate:",err)});
@@ -1198,8 +1198,10 @@ function closePartyPeers(){Object.keys(partyPeers).forEach(function(uid){dispose
     entry.unsubs.push(remoteUnsub);
     if(initiator){
       await sessionRef.set({sessionId:sessionId,callerUid:me.uid,calleeUid:uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      if(partyRoomRef!==roomRef||partyPeers[uid]!==entry)return;
       var offer=await pcv.createOffer();
       await pcv.setLocalDescription(offer);
+      if(partyRoomRef!==roomRef||partyPeers[uid]!==entry)return;
       await sessionRef.set({offer:{type:offer.type,sdp:offer.sdp},sessionId:sessionId},{merge:true});
     }
   }catch(err){
