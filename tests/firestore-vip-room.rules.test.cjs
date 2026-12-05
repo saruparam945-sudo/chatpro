@@ -1,0 +1,14 @@
+const fs=require("node:fs"),path=require("node:path");
+const {initializeTestEnvironment,assertSucceeds,assertFails}=require("@firebase/rules-unit-testing");
+const {doc,setDoc,getDoc,addDoc,collection,serverTimestamp}=require("firebase/firestore");
+let env;const room="vip-test";
+async function seed(){await env.withSecurityRulesDisabled(async c=>setDoc(doc(c.firestore(),"party_rooms",room),{roomType:"vip_voice_2",hostUid:"host",hostName:"Host",seats:[{uid:"host",name:"Host"},{uid:"guest",name:"Guest"}],status:"live",createdAt:new Date(),pk:{a:0,b:0,enabled:false,winner:null}}));}
+describe("VIP room isolated Rules candidate",function(){this.timeout(15000);
+ before(async()=>{env=await initializeTestEnvironment({projectId:"demo-chatpro-vip-tests",firestore:{host:process.env.FIRESTORE_EMULATOR_HOST?.split(":")[0]||"127.0.0.1",port:Number(process.env.FIRESTORE_EMULATOR_HOST?.split(":")[1]||8080),rules:fs.readFileSync(path.join(__dirname,"firestore-vip-room.rules"),"utf8")}})});
+ beforeEach(async()=>env.clearFirestore());after(async()=>env&&env.cleanup());
+ it("allows host to create a two-seat VIP room",async()=>{const db=env.authenticatedContext("host").firestore();await assertSucceeds(setDoc(doc(db,"party_rooms",room),{roomType:"vip_voice_2",hostUid:"host",hostName:"Host",seats:[null,null],status:"live",createdAt:serverTimestamp(),pk:{a:0,b:0,enabled:false,winner:null}}));});
+ it("denies forged host and non-two-seat room",async()=>{const db=env.authenticatedContext("host").firestore();await assertFails(setDoc(doc(db,"party_rooms",room),{roomType:"vip_voice_2",hostUid:"other",hostName:"Host",seats:[null,null],status:"live",createdAt:serverTimestamp(),pk:{}}));await assertFails(setDoc(doc(db,"party_rooms",room),{roomType:"vip_voice_2",hostUid:"host",hostName:"Host",seats:[null,null,null],status:"live",createdAt:serverTimestamp(),pk:{}}));});
+ it("allows host and seated member to read but denies outsider",async()=>{await seed();await assertSucceeds(getDoc(doc(env.authenticatedContext("host").firestore(),"party_rooms",room)));await assertSucceeds(getDoc(doc(env.authenticatedContext("guest").firestore(),"party_rooms",room)));await assertFails(getDoc(doc(env.authenticatedContext("outsider").firestore(),"party_rooms",room)));});
+ it("allows seated member chat with own uid and denies forged uid",async()=>{await seed();const db=env.authenticatedContext("guest").firestore();await assertSucceeds(addDoc(collection(db,"party_rooms",room,"messages"),{uid:"guest",name:"Guest",text:"Hello",createdAt:serverTimestamp()}));await assertFails(addDoc(collection(db,"party_rooms",room,"messages"),{uid:"host",name:"Fake",text:"Hello",createdAt:serverTimestamp()}));});
+ it("denies unauthenticated room reads",async()=>{await seed();await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(),"party_rooms",room)));});
+});
