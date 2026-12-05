@@ -106,6 +106,49 @@ describe("ChatPro isolated private-chat Rules candidate", function () {
     }));
   });
 
+  it("allows a status owner and an explicitly visible viewer to read", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "statuses", "s1"), {
+        uid: "userA", visibleTo: ["userB"], name: "A", text: "Hello",
+        mediaUrl: "", mediaType: "text", createdAt: new Date()
+      });
+    });
+    await assertSucceeds(getDoc(doc(env.authenticatedContext("userA").firestore(), "statuses", "s1")));
+    await assertSucceeds(getDoc(doc(env.authenticatedContext("userB").firestore(), "statuses", "s1")));
+    await assertFails(getDoc(doc(env.authenticatedContext("userC").firestore(), "statuses", "s1")));
+    await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), "statuses", "s1")));
+  });
+
+  it("allows own status creation with at most 100 visible UIDs", async () => {
+    const db = env.authenticatedContext("userA").firestore();
+    await assertSucceeds(setDoc(doc(db, "statuses", "own"), {
+      uid: "userA", visibleTo: ["userB"], name: "A", text: "Hello",
+      mediaUrl: "", mediaType: "text", createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(db, "statuses", "too-many"), {
+      uid: "userA", visibleTo: Array.from({length: 101}, (_, i) => "u" + i),
+      name: "A", text: "Hello", mediaUrl: "", mediaType: "text",
+      createdAt: serverTimestamp()
+    }));
+  });
+
+  it("denies forged status ownership and status edits/deletes", async () => {
+    const db = env.authenticatedContext("userA").firestore();
+    await assertFails(setDoc(doc(db, "statuses", "forged"), {
+      uid: "userB", visibleTo: [], name: "A", text: "Hello",
+      mediaUrl: "", mediaType: "text", createdAt: serverTimestamp()
+    }));
+    await env.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), "statuses", "fixed"), {
+        uid: "userA", visibleTo: [], name: "A", text: "Hello",
+        mediaUrl: "", mediaType: "text", createdAt: new Date()
+      });
+    });
+    await assertFails(updateDoc(doc(db, "statuses", "fixed"), {text: "Edited"}));
+    const { deleteDoc } = require("firebase/firestore");
+    await assertFails(deleteDoc(doc(db, "statuses", "fixed")));
+  });
+
   it("denies forged sender IDs, oversized text, and outsider messages", async () => {
     await seedAcceptedPair();
     await createRoomAs("userA");
