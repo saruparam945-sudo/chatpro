@@ -81,3 +81,33 @@ Firestore Rules grants are additive (OR): a broad matching `allow read, write: i
 - No edit to `index.html`.
 - No edit/deployment of production `firestore.rules`.
 - No live Firebase data or app deployment touched.
+
+
+## Emulator candidates added (2026-12-05)
+
+Added isolated candidates and tests:
+- `tests/firestore-antakshari.rules`
+- `tests/firestore-antakshari.rules.test.cjs`
+- `tests/firestore-ludo.rules`
+- `tests/firestore-ludo.rules.test.cjs`
+
+The CI workflow now includes both new suites. Latest verified run: **59 passing, 0 failing** (GitHub Actions run 47545954218).
+
+### Antakshari candidate scope
+- Public discovery/read of live room documents to support code-based joining.
+- Participant documents are user-owned; active presence and mic toggles are owner-only.
+- Chat/song message identity must match the authenticated user.
+- Voice signaling is scoped to two active participants and sorted UID-pair document IDs; caller creates offer and callee adds answer; ICE writes are side-specific.
+- AI Tara messages use `uid: "ai_tara"` in the current client. The isolated candidate intentionally does not authorize that impersonation path; it needs a trusted server-mediated design or a carefully designed authenticated AI-host marker before it can be compatible.
+- The current root update rule expects `lastBy == uid()`; this is compatible with user song submissions but needs further review for any other room-state update path.
+
+### Ludo candidate scope
+- Room creation binds host to the authenticated user and constrains room code/player count.
+- Existing members can read and sync game state; member identities are kept unchanged during game-state sync.
+- Joining is modeled as a one-member append while the room is waiting.
+- Chat identity is bound to auth UID.
+- Voice signaling is scoped to a sorted pair of current members, with side-specific ICE writes.
+- Current Ludo client updates the game state from any member and client-side turn logic is not a trusted anti-cheat boundary. The candidate checks membership and field scope, but does not prove a legal dice roll or legal pawn move. Server-side game validation would be needed for tamper-resistant competitive play.
+- The Ludo client also has legacy membership objects; this candidate intentionally does not permit arbitrary member replacement or removal through game sync.
+
+These are isolated emulator candidates only. The live repository's complete production Rules file was not found at `firestore.rules` on this branch, so no claim is made that the live Rules were audited or that these candidates are production-ready.
