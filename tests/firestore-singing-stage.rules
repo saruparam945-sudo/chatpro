@@ -12,14 +12,14 @@ service cloud.firestore {
     && request.resource.data.hostUid==uid()
     && request.resource.data.members is list && request.resource.data.members.hasAny([uid()])
     && request.resource.data.members.size()<=6
-    && request.resource.data.seats is list && request.resource.data.seats.size()==6
+    && request.resource.data.seats is list && request.resource.data.seats.size()==2
     && request.resource.data.status=="live"
     && request.resource.data.keys().hasOnly(["roomType","hostUid","hostName","seats","members","queue","createdAt","status"]);
    allow update: if member(resource.data)
     && request.resource.data.roomType=="singing_stage"
     && request.resource.data.members is list && request.resource.data.members.hasAny([uid()])
     && request.resource.data.members.size()<=6
-    && request.resource.data.seats is list && request.resource.data.seats.size()==6
+    && request.resource.data.seats is list && request.resource.data.seats.size()==2
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["hostUid","hostName","seats","members","queue","status","tuneVideoId","tuneTitle","lyricsText"])
     && request.resource.data.status=="live";
    allow delete: if false;
