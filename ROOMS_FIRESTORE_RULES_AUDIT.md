@@ -111,3 +111,26 @@ The CI workflow now includes both new suites. Latest verified run: **59 passing,
 - The Ludo client also has legacy membership objects; this candidate intentionally does not permit arbitrary member replacement or removal through game sync.
 
 These are isolated emulator candidates only. The live repository's complete production Rules file was not found at `firestore.rules` on this branch, so no claim is made that the live Rules were audited or that these candidates are production-ready.
+
+
+## VIP and Singing Stage emulator candidates (2026-12-05)
+
+Added:
+- `tests/firestore-vip-room.rules` and `tests/firestore-vip-room.rules.test.cjs`
+- `tests/firestore-singing-stage.rules` and `tests/firestore-singing-stage.rules.test.cjs`
+
+Latest CI run **47546306809** completed successfully: **69 passing, 0 failing**.
+
+### VIP candidate limitations
+- Tests cover VIP room creation, host identity, two-seat shape, host/seat-member read access, outsider denial, and chat UID binding.
+- Host/seat mutation flows, seat requests, kicked-user documents, gifts/coin balance, and VIP voice session signaling are not yet fully covered by this candidate. Do not use this candidate as a production replacement.
+
+### Singing Stage candidate limitations
+- Tests cover stage initialization, member read access, outsider denial, chat UID binding, and karaoke metadata updates.
+- Seat assignment/leave, queue requests and host promotion, host mute, gifts, lyrics synchronization, and full voice signaling lifecycle still need operation-by-operation tests.
+- The candidate intentionally restricts updates to a narrow field allowlist but does not yet enforce every host/member role transition.
+
+### Quick Match
+- Quick Match is not covered by the VIP candidate. It writes `party_rooms/{roomId}` plus `public_profiles/{uid}.quickMatchInvite` and relies on two-sided block checks and invite acceptance. It needs a separate candidate and tests, including transaction invariants and profile field permissions.
+
+These are development-only emulator candidates. Their passing tests demonstrate only the assertions listed in each test suite, not complete room compatibility or production security.
