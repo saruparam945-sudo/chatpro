@@ -159,3 +159,30 @@ Limitations:
 - It does not establish complete production security or guarantee the current production Rules permit Quick Match.
 
 Development-only emulator candidate. Do not replace or deploy production Rules from this file.
+
+
+## VIP room operation-level audit (2026-12-05, read-only)
+
+Inspected the current VIP client flow in `index.html`. The client contract is now clearer:
+
+- Root: `party_rooms/{roomId}`, with `roomType:"vip_voice_2"`, `hostUid`, `seats` (exactly two slots), `status`, `createdAt`, and `pk`.
+- Initial create is performed with `seats:[null,null]`; a separate host transaction then assigns seat 0. A compatible candidate must permit these as two distinct operations without allowing a forged host or arbitrary seat takeover.
+- Seat join is a transaction that reads `kickedUsers/{uid}`, checks the ban marker, and updates the two-seat array. A seated user can move their own seat; a non-host cannot occupy another user's seat.
+- Seat requests: `seatRequests/{requesterUid}`, fields `uid,name,seat,status:"pending",createdAt`. The requester creates/merges their own request. Host acceptance first updates the room seats, then changes the request status to `accepted`; host rejection changes it to `rejected`. A non-host must not accept/reject another user's request.
+- Host moderation: host may toggle a participant's `micOn`, remove a participant from `seats`, create `kickedUsers/{targetUid}` with `uid,by,createdAt`, and update root `muteAll:true` while setting seated members' `micOn:false`.
+- Chat: `messages/{messageId}`, with `uid,name,text,createdAt`; optional `gift` field. Existing candidate covers ordinary chat identity, but gift/coin accounting is not covered.
+- Audience presence: `activeViewers/{uid}` with `uid,name,joinedAt,lastSeen`; the client writes/merges the caller's own document and deletes their own document on cleanup.
+- Voice signaling: `voice/{sortedUidPair}/sessions/{sessionId}`; session ID embeds both sorted UIDs and each seat's join/session token. Session fields are `sessionId,callerUid,calleeUid,createdAt`, followed by caller `offer` and callee `answer`. ICE is stored in the session's `callerCandidates` and `calleeCandidates` subcollections. Each side writes only its own candidate collection. Current client chooses the lower UID as initiator and checks the current seat pair before creating a peer.
+
+### VIP candidate blockers found
+
+- The current `tests/firestore-vip-room.rules` root update expression ends with `&& request.resource.data.seats[0] is map || false`. Because of operator precedence, this is not a sound seat-update authorization rule; it can also reject legitimate transitions such as the host's initial seat assignment when seat 0 is still null.
+- The current candidate has no match blocks for `seatRequests`, `kickedUsers`, `activeViewers`, or `voice/.../sessions/.../callerCandidates|calleeCandidates`; the client operations above therefore are not represented by the candidate.
+- The candidate does not validate that a seat-array change is limited to the caller's own seat, or that host-only moderation is actually host-only.
+- Voice session IDs contain dynamic seat tokens. A secure rule must bind caller/callee to the two current seats and avoid trusting a caller-supplied token or arbitrary session ID.
+- The client sets `muteAll:true` but the mic toggle path updates individual seat `micOn`; candidate rules must distinguish host-wide moderation from a member toggling only their own seat.
+- The client currently has no explicit VIP room leave transaction shown in this audited flow; cleanup closes local media and removes audience presence, but does not necessarily clear the user's seat. Do not assume seat release is implemented.
+
+### VIP next implementation step
+
+Replace the flawed isolated candidate only after adding a dedicated operation matrix and emulator assertions for: host initial seat assignment; member own-seat join/move/leave and mic toggle; host mute/remove/kick; requester-owned seat request creation; host accept/reject; outsider denial; active-viewer self-presence; caller/callee offer-answer and side-specific ICE. Include negative tests for cross-user seat edits, forged kick markers, request spoofing, and cross-side ICE writes. Keep all of this in the isolated test candidate; do not touch production Rules or `index.html`.
