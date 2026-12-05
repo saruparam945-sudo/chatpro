@@ -33,18 +33,18 @@ describe("WebRTC client signaling path contract (static checks only)", function 
     assert.match(indexHtml, /ref\.collection\(initiator\?"calleeCandidates":"callerCandidates"\)\.onSnapshot/);
   });
   it("keeps Ludo to exactly two mic seats and listeners beyond them", function () {
-    assert.match(indexHtml, /class="liveLudoSeats"><button id="liveLudoSeat1"[\\s\\S]*?<button id="liveLudoSeat2"/);
-    assert.match(indexHtml, /members\\.slice\\(0,2\\)/);
-    assert.match(indexHtml, /micMembers=members\\.slice\\(0,2\\)/);
+    assert.match(indexHtml, /class="liveLudoSeats"><button id="liveLudoSeat1"[\s\S]*?<button id="liveLudoSeat2"/);
+    assert.match(indexHtml, /members\.slice\(0,2\)/);
+    assert.match(indexHtml, /micMembers=members\.slice\(0,2\)/);
   });
 
   it("shows Ludo online room controls and receives room chat messages", function () {
     assert.doesNotMatch(indexHtml, /#liveLudoGameMount \\.ludoIntro,#liveLudoGameMount \\.ludoRoomBar/);
-    assert.match(indexHtml, /collection\\("messages"\\)\\.orderBy\\("createdAt","asc"\\)\\.limit\\(50\\)\\.onSnapshot/);
+    assert.match(indexHtml, /collection\("messages"\)\.orderBy\("createdAt","asc"\)\.limit\(50\)\.onSnapshot/);
   });
 
   it("restricts online Ludo actions to the player whose turn is active", function () {
-    assert.match(indexHtml, /function canLudoAct\\(\\)[\\s\\S]*?ludoRoomMembers\\[ludo\\.turn\\]/);
-    assert.match(indexHtml, /if\\(!canLudoAct\\(\\)\\)/);
+    assert.match(indexHtml, /function canLudoAct\(\)[\s\S]*?ludoRoomMembers\[ludo\.turn\]/);
+    assert.match(indexHtml, /if\(!canLudoAct\(\)\)/);
   });
 });
