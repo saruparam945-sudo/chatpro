@@ -912,12 +912,14 @@ async function communitySetupPeer(uid,sessionId){
   var audioTrack=communityLocalStream.getAudioTracks().find(function(t){return t.readyState==="live"})||null;
   var audioTransceiver=pcv.addTransceiver("audio",{direction:"sendrecv",streams:audioTrack?[communityLocalStream]:[]});
   await audioTransceiver.sender.replaceTrack(audioTrack);
+  if(communityRoomRef!==roomRef||communityPeers[uid]!==entry){try{pcv.close()}catch(e){}if(entry.tile&&entry.tile.root)entry.tile.root.remove();return}
   communityLocalStream.getVideoTracks().forEach(function(t){pcv.addTrack(t,communityLocalStream)});
   pcv.ontrack=function(e){
    if(communityPeers[uid]!==entry||!e.track)return;
    if(e.track.kind==="audio"){e.track.enabled=true;entry.remoteAudioTrack=e.track;attachCallRemoteTrack(e,false,entry);return}
    if(e.track.kind==="video"){var st=e.streams&&e.streams[0];if(!st){st=new MediaStream();st.addTrack(e.track)}entry.tile.media.srcObject=st;entry.tile.media.muted=true;entry.tile.media.volume=1;entry.tile.media.playsInline=true;entry.tile.media.setAttribute("playsinline","");entry.tile.media.play().catch(function(){communitySetStatus("वीडियो चलाने के लिए स्क्रीन पर टैप करें।")})}
   };
+  pcv.onicecandidateerror=function(e){console.warn("Community ICE candidate error:",uid,e.errorCode,e.errorText,e.url)};
   pcv.onicecandidate=function(e){if(e.candidate&&communityPeers[uid]===entry)ref.collection(initiator?"callerCandidates":"calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Community ICE:",err)})};
   pcv.onconnectionstatechange=function(){if(communityPeers[uid]!==entry)return;if(pcv.connectionState==="connected")communitySetStatus("Couple Chat जैसा ऑडियो कनेक्शन सक्रिय • "+(Object.keys(communityPeers).length+1)+" सदस्य");else if(pcv.connectionState==="failed")communitySetStatus("किसी सदस्य का नेटवर्क कनेक्शन विफल हुआ। नेटवर्क/TURN जाँचें।")};
   async function flush(){if(!entry.remoteDescriptionReady||!pcv.remoteDescription)return;while(entry.queued.length){var c=entry.queued.shift();try{await pcv.addIceCandidate(new RTCIceCandidate(c))}catch(err){console.warn("Community queued ICE:",err)}}}
