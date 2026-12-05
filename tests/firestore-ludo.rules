@@ -1,0 +1,66 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function uid(){return request.auth.uid;}
+  function roomExists(r){return exists(/databases/$(database)/documents/ludo_rooms/$(r));}
+  function room(r){return get(/databases/$(database)/documents/ludo_rooms/$(r)).data;}
+  function member(r){return signedIn() && roomExists(r) && room(r).members is list && room(r).members.size() <= 4 && room(r).members.map(m, m.uid).hasAny([uid()]);}
+  function validMembers(m){return m is list && m.size() >= 1 && m.size() <= 4 && m[0].uid is string;}
+  match /ludo_rooms/{roomId} {
+   allow get: if member(roomId);
+   allow list: if signedIn() && resource.data.status in ["waiting","playing"];
+   allow create: if signedIn()
+    && request.resource.data.keys().hasOnly(["code","hostUid","players","members","tokens","game","status","createdAt"])
+    && request.resource.data.code == roomId && roomId.matches("^[A-Z0-9]{5}$")
+    && request.resource.data.hostUid == uid()
+    && request.resource.data.players in [2,4]
+    && validMembers(request.resource.data.members)
+    && request.resource.data.members.size() == 1
+    && request.resource.data.members[0].uid == uid()
+    && request.resource.data.status == "waiting"
+    && request.resource.data.createdAt == request.time;
+   allow update: if member(roomId)
+    && request.resource.data.hostUid == resource.data.hostUid
+    && request.resource.data.code == resource.data.code
+    && request.resource.data.players == resource.data.players
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["members","status","game","tokens","updatedBy","updatedAt"])
+    && validMembers(request.resource.data.members)
+    && request.resource.data.members.size() <= resource.data.players
+    && request.resource.data.members.map(m,m.uid).hasAll(resource.data.members.map(m,m.uid))
+    && request.resource.data.updatedBy == uid();
+   allow delete: if signedIn() && resource.data.hostUid == uid();
+   match /messages/{messageId} {
+    allow get, list: if member(roomId);
+    allow create: if member(roomId)
+     && request.resource.data.keys().hasOnly(["uid","name","text","createdAt"])
+     && request.resource.data.uid == uid()
+     && request.resource.data.text is string
+     && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+     && request.resource.data.createdAt == request.time;
+    allow update, delete: if false;
+   }
+   match /voice/{pairId} {
+    function pairMembers(){return member(roomId) && pairId.split("__").size() == 2 && pairId.split("__")[0] < pairId.split("__")[1] && pairId.split("__").hasAny([uid()]) && room(roomId).members.map(m,m.uid).hasAll(pairId.split("__"));}
+    allow get: if pairMembers();
+    allow create: if pairMembers() && uid() == pairId.split("__")[0]
+     && request.resource.data.keys().hasOnly(["callerUid","calleeUid","offer","createdAt"])
+     && request.resource.data.callerUid == uid()
+     && request.resource.data.calleeUid == pairId.split("__")[1]
+     && request.resource.data.offer is map && request.resource.data.createdAt == request.time;
+    allow update: if pairMembers() && uid() == pairId.split("__")[1]
+     && request.resource.data.callerUid == resource.data.callerUid
+     && request.resource.data.calleeUid == uid()
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["answer"])
+     && request.resource.data.answer is map;
+    allow delete: if false;
+    match /{side}/{candidateId} {
+     allow get, list: if pairMembers() && side in ["callerCandidates","calleeCandidates"];
+     allow create: if pairMembers() && side in ["callerCandidates","calleeCandidates"]
+      && ((side == "callerCandidates" && uid() == pairId.split("__")[0]) || (side == "calleeCandidates" && uid() == pairId.split("__")[1]));
+     allow update, delete: if false;
+    }
+   }
+  }
+ }
+}
