@@ -80,7 +80,7 @@ service cloud.firestore {
    }
    match /voice/{pairId}/sessions/{sessionId} {
     function parentRoom(){ return get(roomPath(roomId)).data; }
-    function pairMember(){ return signedIn() && parentRoom().roomType=="vip_voice_2" && (parentRoom().hostUid==uid() || seated(parentRoom(),uid())); }
+    function pairMember(){ return signedIn() && parentRoom().roomType=="vip_voice_2" && seated(parentRoom(),uid()) && otherSeat()!=null && pairId==(uid()<otherSeat()?uid()+"__"+otherSeat():otherSeat()+"__"+uid()); }
     function otherSeat(){ return seatAt(parentRoom(),0)==uid() ? seatAt(parentRoom(),1) : seatAt(parentRoom(),0); }
     allow get,list: if pairMember() && (resource.data.callerUid==uid() || resource.data.calleeUid==uid());
     allow create: if pairMember() && pairId==(uid()+"__"+otherSeat())
