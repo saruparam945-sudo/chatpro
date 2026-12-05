@@ -88,6 +88,29 @@ The same `calls` collection is used by Friend Call and room voice signaling. A b
 - Stale session ID after room/session closure: DENY.
 - Couple/Watch Party peer must be an active member of the corresponding session.
 
-## 6. Explicit non-actions
+## 6. Additional client-call-site verification (2026-12-05)
+
+### Friend Call document fields observed in `index.html`
+- Caller creates an auto-ID document in `calls` with `callerUid`, `calleeUid`, `offer`, `status: "ringing"`, `video`, and server `createdAt`.
+- Caller ICE is appended to `calls/{callId}/callerCandidates`.
+- Callee ICE is appended to `calls/{callId}/calleeCandidates`.
+- Callee answer path updates `answer` and `status: "answered"`.
+- Incoming-call decline updates `status: "declined"`; a blocked incoming call attempts `status: "blocked"`.
+- Hang-up updates `status: "ended"`.
+- Caller and callee subscribe to the opposite side's ICE subcollection.
+- Incoming calls are queried by `calleeUid == current UID` and `status == "ringing"`; call history queries both callerUid and calleeUid.
+
+### Security findings
+1. The client performs call-history queries across `calls`; Rules must ensure each query can return only documents where the authenticated user is caller or callee. A broad authenticated list grant would expose call metadata and SDP.
+2. The client-side block check is not a security boundary. The observed call document schema does not include a trusted block-state proof; Rules cannot safely rely on the UI check.
+3. Friend Call and room voice signaling share `calls`. Room call IDs use `couple_` and `watch_` prefixes, so a Friend Call rule must not accidentally authorize those documents.
+4. The exact room membership/session fields and lifecycle for Couple/Watch Party must be checked before authorizing those call documents.
+5. Candidate subcollections inherit no automatic participant restriction from the parent document. Each side's collection needs its own parent-participant and side-owner checks.
+6. Client writes observed for terminal statuses include `declined`, `blocked`, and `ended`. These must be explicit allowed transitions; do not permit arbitrary status strings or participant identity changes.
+
+### Test readiness decision
+The current emulator suite's Rules file covers only private chat and statuses. It has no `calls` or candidate-subcollection matches. Adding call tests against that file now would only prove that all call operations are denied by the absence of a match; it would not validate the intended Friend Call lifecycle. A safe isolated call candidate needs a documented separation strategy for Friend Call versus Couple/Watch Party signaling, plus exact allowed status transitions and candidate field shape. No speculative `calls` Rules were added.
+
+## 7. Explicit non-actions
 
 No production Rules were authored or deployed. No call documents, ICE candidates, or user data were changed. The app's audio behavior was not runtime-tested on Android or in Firebase Emulator.
