@@ -76,5 +76,24 @@ service cloud.firestore {
         allow update, delete: if false;
       }
     }
+
+    match /statuses/{statusId} {
+      allow get, list: if signedIn()
+        && (
+          resource.data.uid == uid()
+          || resource.data.get('visibleTo', []).hasAny([uid()])
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.uid == uid()
+        && request.resource.data.visibleTo is list
+        && request.resource.data.visibleTo.size() <= 100
+        && request.resource.data.keys().hasOnly([
+          'uid', 'visibleTo', 'name', 'text', 'mediaUrl', 'mediaType', 'createdAt'
+        ]);
+
+      allow update, delete: if false;
+    }
+
   }
 }
