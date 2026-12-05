@@ -39,7 +39,7 @@ describe("WebRTC client signaling path contract (static checks only)", function 
   });
 
   it("shows Ludo online room controls and receives room chat messages", function () {
-    assert.doesNotMatch(indexHtml, /#liveLudoGameMount \\.ludoIntro,#liveLudoGameMount \\.ludoRoomBar/);
+    assert.doesNotMatch(indexHtml, /#liveLudoGameMount \.ludoIntro,#liveLudoGameMount \.ludoRoomBar/);
     assert.match(indexHtml, /collection\("messages"\)\.orderBy\("createdAt","asc"\)\.limit\(50\)\.onSnapshot/);
   });
 
