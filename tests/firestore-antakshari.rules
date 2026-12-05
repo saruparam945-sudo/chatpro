@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function uid(){return request.auth.uid;}
+  function roomExists(r){return exists(/databases/$(database)/documents/antakshari_rooms/$(r));}
+  function room(r){return get(/databases/$(database)/documents/antakshari_rooms/$(r)).data;}
+  function active(r,u){return roomExists(r) && exists(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)) && get(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.active == true;}
+  match /antakshari_rooms/{roomId} {
+   allow get: if signedIn() && resource.data.status == "live";
+   allow list: if signedIn() && resource.data.status == "live";
+   allow create: if signedIn()
+    && request.resource.data.keys().hasOnly(["code","title","status","letter","deadline","round","createdBy","createdAt","points"])
+    && request.resource.data.code is string && request.resource.data.code.matches("^[A-Z0-9]{5}$")
+    && request.resource.data.status == "live"
+    && request.resource.data.createdBy == uid()
+    && request.resource.data.round == 1
+    && request.resource.data.createdAt == request.time;
+   allow update: if signedIn() && active(roomId,uid())
+    && request.resource.data.createdBy == resource.data.createdBy
+    && request.resource.data.code == resource.data.code
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["letter","deadline","round","lastSong","lastBy","points"])
+    && request.resource.data.lastBy == uid();
+   allow delete: if signedIn() && resource.data.createdBy == uid();
+   match /participants/{participantUid} {
+    allow get, list: if signedIn() && active(roomId,uid());
+    allow create: if signedIn() && participantUid == uid() && roomExists(roomId) && room(roomId).status == "live"
+     && request.resource.data.uid == uid()
+     && request.resource.data.keys().hasOnly(["uid","name","active","micOn","score","joinedAt"])
+     && request.resource.data.active == true && request.resource.data.micOn == false
+     && request.resource.data.score == 0 && request.resource.data.joinedAt == request.time;
+    allow update: if signedIn() && participantUid == uid()
+     && request.resource.data.uid == resource.data.uid
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active","micOn","leftAt","score","lastSong"])
+     && (!("active" in request.resource.data) || request.resource.data.active is bool)
+     && (!("micOn" in request.resource.data) || request.resource.data.micOn is bool);
+    allow delete: if false;
+   }
+   match /messages/{messageId} {
+    allow get, list: if signedIn() && active(roomId,uid());
+    allow create: if signedIn() && active(roomId,uid())
+     && request.resource.data.keys().hasOnly(["uid","name","kind","text","createdAt"])
+     && request.resource.data.uid == uid()
+     && request.resource.data.kind in ["chat","song"]
+     && request.resource.data.text is string
+     && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+     && request.resource.data.createdAt == request.time;
+    allow update, delete: if false;
+   }
+   match /voice/{pairId} {
+    function pairMembers() {
+     return signedIn() && pairId.matches("^[A-Za-z0-9_-]+__[A-Za-z0-9_-]+$")
+      && pairId.split("__").size() == 2
+      && pairId.split("__")[0] < pairId.split("__")[1]
+      && active(roomId,pairId.split("__")[0]) && active(roomId,pairId.split("__")[1])
+      && uid() in pairId.split("__");
+    }
+    allow get: if pairMembers();
+    allow create: if pairMembers()
+     && uid() == pairId.split("__")[0]
+     && request.resource.data.keys().hasOnly(["callerUid","calleeUid","offer","createdAt"])
+     && request.resource.data.callerUid == uid()
+     && request.resource.data.calleeUid == pairId.split("__")[1]
+     && request.resource.data.offer is map
+     && request.resource.data.createdAt == request.time;
+    allow update: if pairMembers()
+     && uid() == pairId.split("__")[1]
+     && request.resource.data.callerUid == resource.data.callerUid
+     && request.resource.data.calleeUid == uid()
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["answer"])
+     && request.resource.data.answer is map;
+    allow delete: if false;
+    match /{side}/{candidateId} {
+     allow get, list: if pairMembers() && side in ["callerCandidates","calleeCandidates"];
+     allow create: if pairMembers()
+      && side in ["callerCandidates","calleeCandidates"]
+      && ((side == "callerCandidates" && uid() == pairId.split("__")[0]) || (side == "calleeCandidates" && uid() == pairId.split("__")[1]));
+     allow update, delete: if false;
+    }
+   }
+  }
+ }
+}
