@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function watchRoomPath() {
+      return /databases/$(database)/documents/rooms/watch_party;
+    }
+    function seatedPair(a, b) {
+      let p = watchRoomPath();
+      let seats = get(p).data.get("seats", []);
+      return exists(p) &&
+        seats is list && seats.size() == 2 &&
+        seats[0] is map && seats[1] is map &&
+        seats[0].uid in [a, b] &&
+        seats[1].uid in [a, b] &&
+        seats[0].uid != seats[1].uid;
+    }
+    function validSession(data, callId) {
+      return signedIn() &&
+        data.keys().hasOnly(["roomMode", "sessionId", "callerUid", "calleeUid", "status", "video", "createdAt"]) &&
+        data.roomMode == "watch" &&
+        data.sessionId is string && data.sessionId.size() > 0 &&
+        callId == "watch_" + data.sessionId &&
+        data.callerUid is string && data.calleeUid is string &&
+        data.callerUid < data.calleeUid &&
+        data.callerUid == uid() &&
+        data.status == "connecting" && data.video == false &&
+        data.createdAt == request.time &&
+        seatedPair(data.callerUid, data.calleeUid);
+    }
+    function participant(data) {
+      return signedIn() &&
+        (data.callerUid == uid() || data.calleeUid == uid()) &&
+        data.roomMode == "watch" &&
+        data.sessionId is string &&
+        seatedPair(data.callerUid, data.calleeUid);
+    }
+    function validDescription(value, expectedType) {
+      return value is map &&
+        value.type == expectedType &&
+        value.sdp is string && value.sdp.size() > 0;
+    }
+    function validCandidate(data) {
+      return data.keys().hasOnly(["candidate", "sdpMid", "sdpMLineIndex", "usernameFragment"]) &&
+        data.candidate is string && data.candidate.size() > 0 &&
+        (!("sdpMid" in data) || data.sdpMid == null || data.sdpMid is string) &&
+        (!("sdpMLineIndex" in data) || data.sdpMLineIndex == null || data.sdpMLineIndex is int) &&
+        (!("usernameFragment" in data) || data.usernameFragment == null || data.usernameFragment is string);
+    }
+
+    match /calls/{callId} {
+      allow create: if validSession(request.resource.data, callId);
+      allow get, list: if participant(resource.data);
+      allow update: if participant(resource.data) &&
+        request.resource.data.roomMode == resource.data.roomMode &&
+        request.resource.data.sessionId == resource.data.sessionId &&
+        request.resource.data.callerUid == resource.data.callerUid &&
+        request.resource.data.calleeUid == resource.data.calleeUid &&
+        request.resource.data.video == false &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (uid() == resource.data.callerUid &&
+            resource.data.status == "connecting" &&
+            !resource.data.keys().hasAny(["offer"]) &&
+            validDescription(request.resource.data.offer, "offer") &&
+            request.resource.data.status == "connecting" &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["offer", "status"])) ||
+          (uid() == resource.data.calleeUid &&
+            resource.data.status == "connecting" &&
+            resource.data.offer is map &&
+            !resource.data.keys().hasAny(["answer"]) &&
+            validDescription(request.resource.data.answer, "answer") &&
+            request.resource.data.status == "connected" &&
+            request.resource.data.calleeUid == uid() &&
+            request.resource.data.answeredAt == request.time &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["answer", "status", "answeredAt"])) ||
+          (uid() == resource.data.callerUid &&
+            resource.data.status == "connecting" &&
+            resource.data.answer is map &&
+            request.resource.data.status == "connected" &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])) ||
+          (request.resource.data.status == "ended" &&
+            resource.data.status in ["connecting", "connected"] &&
+            request.resource.data.endedAt == request.time &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "endedAt"]))
+        );
+      allow delete: if false;
+
+      match /callerCandidates/{candidateId} {
+        allow get, list: if exists(/databases/$(database)/documents/calls/$(callId)) &&
+          participant(get(/databases/$(database)/documents/calls/$(callId)).data);
+        allow create: if exists(/databases/$(database)/documents/calls/$(callId)) &&
+          participant(get(/databases/$(database)/documents/calls/$(callId)).data) &&
+          get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == uid() &&
+          validCandidate(request.resource.data);
+        allow update, delete: if false;
+      }
+      match /calleeCandidates/{candidateId} {
+        allow get, list: if exists(/databases/$(database)/documents/calls/$(callId)) &&
+          participant(get(/databases/$(database)/documents/calls/$(callId)).data);
+        allow create: if exists(/databases/$(database)/documents/calls/$(callId)) &&
+          participant(get(/databases/$(database)/documents/calls/$(callId)).data) &&
+          get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == uid() &&
+          validCandidate(request.resource.data);
+        allow update, delete: if false;
+      }
+    }
+  }
+}
