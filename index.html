@@ -794,6 +794,33 @@ function initGlobalChat(){
  document.querySelectorAll("[data-poll-option]").forEach(function(b){b.onclick=function(){votesRef.doc(me.uid+"_"+today).set({uid:me.uid,option:b.dataset.pollOption,date:today,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){notify("वोट सेव नहीं हुआ: "+e.message)})}});
 }
 var privateChatListToken=0;
+var chatproLiveMessageUnsubs=[];
+function chatproStopLiveMessageAlerts(){
+ chatproLiveMessageUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
+ chatproLiveMessageUnsubs=[];
+}
+function chatproStartLiveMessageAlerts(friendUids,ownerUid){
+ chatproStopLiveMessageAlerts();
+ if(!me||!db||me.uid!==ownerUid||!Array.isArray(friendUids))return;
+ // Keep the listener count bounded to avoid opening an unbounded number of Firestore streams.
+ friendUids.slice(0,20).forEach(function(friendUid){
+  var roomId=[ownerUid,friendUid].sort().join("_"),firstSnapshot=true,lastMessageId="";
+  var unsub=db.collection("rooms").doc(roomId).collection("messages")
+   .orderBy("createdAt","desc").limit(1).onSnapshot(function(snap){
+    if(!me||me.uid!==ownerUid)return;
+    if(snap.empty){firstSnapshot=false;lastMessageId="";return}
+    var latest=snap.docs[0];
+    if(firstSnapshot){firstSnapshot=false;lastMessageId=latest.id;return}
+    if(latest.id===lastMessageId)return;
+    lastMessageId=latest.id;
+    var message=latest.data()||{};
+    if(message.senderId!==friendUid||awaitBlockFilter(friendUid))return;
+    if(document.visibilityState==="visible"&&$("chatPage").classList.contains("active")&&currentChat===friendUid)return;
+    chatproMessageAlert(friendUid,message.text||(message.gift?"🎁 आपको Gift मिला":"नया संदेश"));
+   },function(err){console.warn("Live private message alert listener:",friendUid,err.message)});
+  chatproLiveMessageUnsubs.push(unsub);
+ });
+}
 async function loadChatList(){
  if(!me||!db)return;
  var listToken=++privateChatListToken,ownerUid=me.uid,ids=[],requestReads=0;
@@ -875,6 +902,7 @@ async function loadChatList(){
  $("chatList").querySelectorAll("[data-open]").forEach(function(b){
   b.onclick=function(){openChat(b.dataset.open)};
  });
+ chatproStartLiveMessageAlerts(docs.map(function(p){return p.uid}),ownerUid);
 }
 $("chatPage").addEventListener("click",function(){loadChatList()});
 var MOVIE_RSS_CHANNELS=[{"id":"UCeT3qfOyeMOgRcBhzF4xA7Q","name":"Drama Central - Hindi","trustedHindiDubbed":true},{"id":"UC2lLHs_L-bVRaJvaKLP7gXA","name":"Dyar Entertainment","trustedHindiDubbed":true},{"id":"UCPq5WYTfdvimNtliUDwNI3Q","name":"World Movies Local Hindi","trustedHindiDubbed":true},{"id":"UCWpl0xU2QoCilabHBfT0YBQ","name":"CCAP Hindi","trustedHindiDubbed":true},{"id":"UCqNZfgKhq6aQgyHX0G1rimA","name":"Divya Drishti TV Hindi","trustedHindiDubbed":true}];
