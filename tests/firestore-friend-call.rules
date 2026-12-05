@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function pairId(a, b) { return a < b ? a + "_" + b : b + "_" + a; }
+    function acceptedPair(a, b) {
+      let id = pairId(a, b);
+      let path = /databases/$(database)/documents/friend_requests/$(id);
+      return exists(path) &&
+        get(path).data.status == "accepted" &&
+        get(path).data.senderUid in [a, b] &&
+        get(path).data.receiverUid in [a, b] &&
+        get(path).data.senderUid != get(path).data.receiverUid;
+    }
+    function notBlocked(a, b) {
+      let aPath = /databases/$(database)/documents/public_profiles/$(a);
+      let bPath = /databases/$(database)/documents/public_profiles/$(b);
+      return (!exists(aPath) || !(get(aPath).data.get("blockedUsers", []) is list) ||
+          !(b in get(aPath).data.get("blockedUsers", []))) &&
+        (!exists(bPath) || !(get(bPath).data.get("blockedUsers", []) is list) ||
+          !(a in get(bPath).data.get("blockedUsers", [])));
+    }
+    function callParticipant(data) {
+      return signedIn() && (data.callerUid == uid() || data.calleeUid == uid());
+    }
+    function validFriendCallCreate(data) {
+      return signedIn() &&
+        data.keys().hasOnly(["callerUid", "calleeUid", "offer", "status", "video", "createdAt"]) &&
+        data.callerUid == uid() &&
+        data.calleeUid is string && data.calleeUid != uid() &&
+        data.offer is map && data.offer.type == "offer" &&
+        data.offer.sdp is string && data.offer.sdp.size() > 0 &&
+        data.status == "ringing" && data.video is bool &&
+        data.createdAt == request.time &&
+        acceptedPair(uid(), data.calleeUid) &&
+        notBlocked(uid(), data.calleeUid);
+    }
+
+    match /calls/{callId} {
+      allow create: if validFriendCallCreate(request.resource.data);
+      allow get, list: if callParticipant(resource.data);
+      allow update: if callParticipant(resource.data) &&
+        request.resource.data.callerUid == resource.data.callerUid &&
+        request.resource.data.calleeUid == resource.data.calleeUid &&
+        request.resource.data.offer == resource.data.offer &&
+        request.resource.data.video == resource.data.video &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (uid() == resource.data.calleeUid &&
+            resource.data.status == "ringing" &&
+            request.resource.data.status in ["answered", "declined"] &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(["answer", "status"]) &&
+            (request.resource.data.status != "answered" ||
+              (request.resource.data.answer is map &&
+               request.resource.data.answer.type == "answer" &&
+               request.resource.data.answer.sdp is string &&
+               request.resource.data.answer.sdp.size() > 0))) ||
+          (request.resource.data.status == "ended" &&
+            resource.data.status in ["ringing", "answered"] &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"]))
+        );
+      allow delete: if false;
+
+      match /callerCandidates/{candidateId} {
+        function parent() {
+          return exists(/databases/$(database)/documents/calls/$(callId)) &&
+            get(/databases/$(database)/documents/calls/$(callId)).data.callerUid is string;
+        }
+        allow get, list: if signedIn() && parent() &&
+          (get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == uid() ||
+           get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == uid());
+        allow create: if signedIn() && parent() &&
+          get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == uid() &&
+          request.resource.data.keys().hasOnly(["candidate", "sdpMid", "sdpMLineIndex", "usernameFragment"]) &&
+          request.resource.data.candidate is string &&
+          request.resource.data.sdpMid is string &&
+          request.resource.data.sdpMLineIndex is int;
+        allow update, delete: if false;
+      }
+      match /calleeCandidates/{candidateId} {
+        function parent() {
+          return exists(/databases/$(database)/documents/calls/$(callId)) &&
+            get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid is string;
+        }
+        allow get, list: if signedIn() && parent() &&
+          (get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == uid() ||
+           get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == uid());
+        allow create: if signedIn() && parent() &&
+          get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == uid() &&
+          request.resource.data.keys().hasOnly(["candidate", "sdpMid", "sdpMLineIndex", "usernameFragment"]) &&
+          request.resource.data.candidate is string &&
+          request.resource.data.sdpMid is string &&
+          request.resource.data.sdpMLineIndex is int;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
