@@ -762,7 +762,11 @@ async function loadChatList(){
   });
  }catch(e){console.warn("Private chat history:",e)}
  if(listToken!==privateChatListToken||!me||me.uid!==ownerUid)return;
- ids=[...new Set(ids)].filter(function(uid){return uid&&!isBlockedByMe(uid)});
+ ids=[...new Set(ids)].filter(function(uid){return !!uid&&uid!==ownerUid});
+ // Respect blocks made by either participant, not only the local block cache.
+ ids=await Promise.all(ids.map(async function(uid){return await isBlockedEitherWay(uid)?null:uid}));
+ ids=ids.filter(Boolean);
+ if(listToken!==privateChatListToken||!me||me.uid!==ownerUid)return;
  if(!ids.length){
   $("chatList").innerHTML=(!requestReads&&!historyRead)
    ?'<div class="empty">आपकी चैट लिस्ट पढ़ी नहीं जा सकी। Firestore Rules की read अनुमति जाँचें।</div>'
