@@ -73,7 +73,23 @@ service cloud.firestore {
           request.resource.data.text.size() > 0 &&
           request.resource.data.text.size() <= 2000 &&
           request.resource.data.createdAt == request.time;
-        allow update, delete: if false;
+        allow update: if parentAllowed() &&
+          resource.data.senderId is string &&
+          resource.data.senderId != uid() &&
+          request.resource.data.senderId == resource.data.senderId &&
+          request.resource.data.text == resource.data.text &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(["deliveredAt", "readAt"]) &&
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(["deliveredAt", "readAt"]) &&
+          (!request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(["deliveredAt"]) ||
+            request.resource.data.deliveredAt == request.time) &&
+          (!request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(["readAt"]) ||
+            request.resource.data.readAt == request.time);
+        allow delete: if false;
       }
     }
 
