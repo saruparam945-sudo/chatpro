@@ -143,6 +143,31 @@ describe("ChatPro isolated private-chat Rules candidate", function () {
     }));
   });
 
+  it("allows only the message recipient to add delivery and read timestamps", async () => {
+    await seedAcceptedPair();
+    await createRoomAs("userA");
+    const aDb = env.authenticatedContext("userA").firestore();
+    const bDb = env.authenticatedContext("userB").firestore();
+    const cDb = env.authenticatedContext("userC").firestore();
+    const messageA = doc(aDb, "rooms", roomId, "messages", "receipt");
+    const messageB = doc(bDb, "rooms", roomId, "messages", "receipt");
+
+    await assertSucceeds(setDoc(messageA, {
+      senderId: "userA", text: "Hello", createdAt: serverTimestamp()
+    }));
+    await assertSucceeds(updateDoc(messageB, {deliveredAt: serverTimestamp()}));
+    await assertSucceeds(updateDoc(messageB, {readAt: serverTimestamp()}));
+
+    await assertFails(updateDoc(messageA, {readAt: serverTimestamp()}));
+    await assertFails(updateDoc(doc(cDb, "rooms", roomId, "messages", "receipt"), {
+      readAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(messageB, {text: "Tampered"}));
+    await assertFails(updateDoc(messageB, {senderId: "userB"}));
+    const { deleteDoc } = require("firebase/firestore");
+    await assertFails(deleteDoc(messageB));
+  });
+
   it("allows a status owner and an explicitly visible viewer to read", async () => {
     await env.withSecurityRulesDisabled(async (context) => {
       await setDoc(doc(context.firestore(), "statuses", "s1"), {
