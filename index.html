@@ -704,7 +704,9 @@ async function sendMessage(){
  if(text.length>2000){notify("मैसेज 2000 अक्षरों तक रखें।");return}
  privateChatSending=true;$("sendMessage").disabled=true;
  try{
+  if(!me||!db){notify("कृपया पहले Login करें।");return}
   if(await isBlockedEitherWay(uid)){if(currentChat===uid)notify("यह यूज़र Blocked है; मैसेज नहीं भेजा जा सकता।");return}
+  if(!(await friendAccepted(uid))){if(currentChat===uid)notify("Friend Request Accepted नहीं है; मैसेज नहीं भेजा जा सकता।");return}
   if(currentChat!==uid)return;
   var roomRef=db.collection("rooms").doc([me.uid,uid].sort().join("_"));
   var messageRef=roomRef.collection("messages").doc(),batch=db.batch();
