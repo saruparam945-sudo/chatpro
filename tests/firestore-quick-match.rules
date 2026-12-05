@@ -1,0 +1,76 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth!=null;}
+  function uid(){return request.auth.uid;}
+  function pairRoom(d){return d.roomType=="quick_match" && d.status=="live" && d.members is list && d.members.size()==2 && d.members.hasAny([uid()]);}
+  function quickRoom(roomId){return get(/databases/$(database)/documents/party_rooms/$(roomId)).data;}
+  function validQuickRoom(d){
+   return d.roomType=="quick_match" && d.hostUid is string
+    && d.members is list && d.members.size()==2
+    && d.members[0]==d.hostUid && d.members[1] is string
+    && d.members[0]!=d.members[1]
+    && d.seats is list && d.seats.size()==2
+    && d.seats[0] is map && d.seats[0].uid==d.members[0]
+    && d.seats[1] is map && d.seats[1].uid==d.members[1]
+    && d.status=="live";
+  }
+  match /party_rooms/{roomId} {
+   allow get: if signedIn() && (resource.data.hostUid==uid() || (resource.data.roomType=="quick_match" && resource.data.members is list && resource.data.members.hasAny([uid()])));
+   allow list: if signedIn() && resource.data.roomType=="quick_match" && resource.data.status=="live";
+   allow create: if signedIn() && validQuickRoom(request.resource.data)
+    && request.resource.data.hostUid==uid()
+    && request.resource.data.createdAt==request.time
+    && request.resource.data.keys().hasOnly(["roomType","hostUid","hostName","members","seats","status","createdAt","pk"]);
+   allow update: if signedIn() && resource.data.roomType=="quick_match"
+    && resource.data.members is list && resource.data.members.hasAny([uid()])
+    && request.resource.data.hostUid==resource.data.hostUid
+    && request.resource.data.roomType=="quick_match"
+    && (
+      (request.resource.data.diff(resource.data).affectedKeys().hasOnly(["quickMatchAcceptedBy"])
+       && uid()==resource.data.members[1]
+       && request.resource.data.quickMatchAcceptedBy==uid()
+       && validQuickRoom(request.resource.data))
+      ||
+      (request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status","members","seats","closedBy","closedAt","quickMatchEnded"])
+       && request.resource.data.status=="closed"
+       && request.resource.data.closedBy==uid()
+       && request.resource.data.quickMatchEnded==true
+       && request.resource.data.members is list
+       && request.resource.data.members.size()==1
+       && resource.data.members.hasAny(request.resource.data.members)
+       && request.resource.data.seats is list
+       && request.resource.data.seats.size()==2)
+    );
+   allow delete: if false;
+   match /messages/{messageId} {
+    function member(){return signedIn() && get(/databases/$(database)/documents/party_rooms/$(roomId)).data.roomType=="quick_match" && get(/databases/$(database)/documents/party_rooms/$(roomId)).data.status=="live" && get(/databases/$(database)/documents/party_rooms/$(roomId)).data.members.hasAny([uid()]);}
+    allow get,list: if member();
+    allow create: if member() && request.resource.data.uid==uid()
+     && request.resource.data.name is string
+     && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000
+     && request.resource.data.createdAt==request.time
+     && request.resource.data.keys().hasOnly(["uid","name","text","createdAt","gift"]);
+    allow update,delete: if false;
+   }
+  }
+  match /public_profiles/{profileUid} {
+   allow get: if signedIn() && (profileUid==uid() || resource.data.discoverable==true);
+   allow list: if signedIn() && resource.data.discoverable==true;
+   allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["quickMatchInvite"])
+    && (
+      (profileUid!=uid()
+       && request.resource.data.quickMatchInvite is map
+       && request.resource.data.quickMatchInvite.fromUid==uid()
+       && request.resource.data.quickMatchInvite.status=="pending"
+       && request.resource.data.quickMatchInvite.roomId is string
+       && getAfter(/databases/$(database)/documents/party_rooms/$(request.resource.data.quickMatchInvite.roomId)).data.roomType=="quick_match"
+       && getAfter(/databases/$(database)/documents/party_rooms/$(request.resource.data.quickMatchInvite.roomId)).data.hostUid==uid()
+       && getAfter(/databases/$(database)/documents/party_rooms/$(request.resource.data.quickMatchInvite.roomId)).data.members.hasAny([profileUid]))
+      ||
+      (profileUid==uid() && !request.resource.data.keys().hasAny(["quickMatchInvite"]))
+    );
+   allow create,delete: if false;
+  }
+ }
+}
