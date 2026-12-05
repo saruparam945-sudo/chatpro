@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth != null;}
+  function uid(){return request.auth.uid;}
+  function seatHas(d,u){return d.seats is list && ((d.seats.size()>0 && d.seats[0] is map && d.seats[0].uid==u)||(d.seats.size()>1 && d.seats[1] is map && d.seats[1].uid==u));}
+  function roomMember(){return signedIn() && (resource.data.hostUid==uid() || seatHas(resource.data,uid()));}
+  match /party_rooms/{roomId} {
+   allow get: if roomMember();
+   allow list: if signedIn() && resource.data.status=="live";
+   allow create: if signedIn()
+    && request.resource.data.keys().hasOnly(["roomType","hostUid","hostName","seats","status","createdAt","pk"])
+    && request.resource.data.roomType=="vip_voice_2"
+    && request.resource.data.hostUid==uid()
+    && request.resource.data.seats is list && request.resource.data.seats.size()==2
+    && request.resource.data.seats[0]==null && request.resource.data.seats[1]==null
+    && request.resource.data.status=="live" && request.resource.data.createdAt==request.time
+    && request.resource.data.pk is map;
+   allow update: if roomMember()
+    && resource.data.roomType=="vip_voice_2"
+    && request.resource.data.hostUid==resource.data.hostUid
+    && request.resource.data.roomType==resource.data.roomType
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["seats","pk"])
+    && request.resource.data.seats is list && request.resource.data.seats.size()==2
+    && request.resource.data.seats[0] is map || false;
+   allow delete: if signedIn() && resource.data.hostUid==uid();
+   match /messages/{messageId} {
+    allow get,list: if signedIn() && (get(/databases/$(database)/documents/party_rooms/$(roomId)).data.hostUid==uid() || seatHas(get(/databases/$(database)/documents/party_rooms/$(roomId)).data,uid()));
+    allow create: if signedIn()
+     && (get(/databases/$(database)/documents/party_rooms/$(roomId)).data.hostUid==uid() || seatHas(get(/databases/$(database)/documents/party_rooms/$(roomId)).data,uid()))
+     && request.resource.data.uid==uid()
+     && request.resource.data.name is string
+     && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000
+     && request.resource.data.createdAt==request.time
+     && request.resource.data.keys().hasOnly(["uid","name","text","createdAt","gift"]);
+    allow update,delete: if false;
+   }
+  }
+ }
+}
