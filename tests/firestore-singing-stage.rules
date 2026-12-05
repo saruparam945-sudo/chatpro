@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){return request.auth!=null;}
+  function uid(){return request.auth.uid;}
+  function member(d){return signedIn() && d.members is list && d.members.hasAny([uid()]);}
+  match /rooms/singing_stage {
+   allow get: if member(resource.data);
+   allow list: if false;
+   allow create: if signedIn()
+    && request.resource.data.roomType=="singing_stage"
+    && request.resource.data.hostUid==uid()
+    && request.resource.data.members is list && request.resource.data.members.hasAny([uid()])
+    && request.resource.data.members.size()<=6
+    && request.resource.data.seats is list && request.resource.data.seats.size()==6
+    && request.resource.data.status=="live"
+    && request.resource.data.keys().hasOnly(["roomType","hostUid","hostName","seats","members","queue","createdAt","status"]);
+   allow update: if member(resource.data)
+    && request.resource.data.roomType=="singing_stage"
+    && request.resource.data.members is list && request.resource.data.members.hasAny([uid()])
+    && request.resource.data.members.size()<=6
+    && request.resource.data.seats is list && request.resource.data.seats.size()==6
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["hostUid","hostName","seats","members","queue","status","tuneVideoId","tuneTitle","lyricsText"])
+    && request.resource.data.status=="live";
+   allow delete: if false;
+   match /messages/{messageId} {
+    allow get,list: if signedIn() && member(get(/databases/$(database)/documents/rooms/singing_stage).data);
+    allow create: if signedIn()
+     && member(get(/databases/$(database)/documents/rooms/singing_stage).data)
+     && request.resource.data.uid==uid()
+     && request.resource.data.name is string
+     && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000
+     && request.resource.data.createdAt==request.time
+     && request.resource.data.keys().hasOnly(["uid","name","text","createdAt"]);
+    allow update,delete: if false;
+   }
+   match /voice/{pairId} {
+    function pairMember(){return signedIn() && member(get(/databases/$(database)/documents/rooms/singing_stage).data) && pairId.split("__").size()==2 && pairId.split("__")[0]<pairId.split("__")[1] && pairId.split("__").hasAny([uid()]);}
+    allow get: if pairMember();
+    allow create: if pairMember() && uid()==pairId.split("__")[0]
+     && request.resource.data.callerUid==uid() && request.resource.data.calleeUid==pairId.split("__")[1]
+     && request.resource.data.offer is map;
+    allow update: if pairMember() && uid()==pairId.split("__")[1]
+     && request.resource.data.callerUid==resource.data.callerUid
+     && request.resource.data.calleeUid==uid()
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["answer","calleeUid"])
+     && request.resource.data.answer is map;
+    allow delete: if false;
+    match /{side}/{candidateId} {
+     allow get,list: if pairMember() && side in ["callerCandidates","calleeCandidates"];
+     allow create: if pairMember() && side in ["callerCandidates","calleeCandidates"]
+      && ((side=="callerCandidates" && uid()==pairId.split("__")[0]) || (side=="calleeCandidates" && uid()==pairId.split("__")[1]));
+     allow update,delete: if false;
+    }
+   }
+  }
+ }
+}
