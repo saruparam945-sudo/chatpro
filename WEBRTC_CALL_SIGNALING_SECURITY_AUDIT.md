@@ -111,6 +111,36 @@ The same `calls` collection is used by Friend Call and room voice signaling. A b
 ### Test readiness decision
 The current emulator suite's Rules file covers only private chat and statuses. It has no `calls` or candidate-subcollection matches. Adding call tests against that file now would only prove that all call operations are denied by the absence of a match; it would not validate the intended Friend Call lifecycle. A safe isolated call candidate needs a documented separation strategy for Friend Call versus Couple/Watch Party signaling, plus exact allowed status transitions and candidate field shape. No speculative `calls` Rules were added.
 
-## 7. Explicit non-actions
+## 7. Exact Couple / Watch Party call-path verification (2026-12-05)
+
+### Couple & Bestie Lounge
+- Parent room: `rooms/couple_chat_room`.
+- Seat state is stored at `rooms/couple_chat_room/messages/seats`, in a `seats` array.
+- Voice signaling document: `calls/couple_<sessionId>`.
+- `sessionId` is built from the two sorted UIDs plus each seat's `joinedAt` or `seatSessionId` (fallback UID), normalized and truncated by the client.
+- Signaling document carries `roomMode: "couple"`, `sessionId`, `callerUid`, `calleeUid`, `status`, `video: false`, `createdAt`; offer/answer and answer timestamp are merged later.
+- ICE paths are `calls/{callId}/callerCandidates` and `calleeCandidates`.
+
+### Watch Party
+- Parent room: `rooms/watch_party`.
+- Seat state is stored directly in the parent room's `seats` array (two seats).
+- Voice signaling document: `calls/watch_<sessionId>`.
+- `sessionId` is built from the two sorted UIDs plus each seat's `joinedAt` or `seatSessionId` (fallback UID), using the same normalization.
+- Signaling document carries `roomMode: "watch"`, `sessionId`, `callerUid`, `calleeUid`, `status`, `video: false`, `createdAt`; offer/answer and answer timestamp are merged later.
+- ICE paths are the same caller/callee candidate subcollections as Friend Call.
+
+### Consequence for Rules and emulator coverage
+- A prefix check (`couple_` / `watch_`) alone is not authorization.
+- The Rules must read the correct parent room and verify that both call participants are currently in the correct two-seat array.
+- Couple seat verification requires reading the nested `messages/seats` document, not just `rooms/couple_chat_room`.
+- Watch Party verification reads the parent room's `seats` array.
+- The client-derived session ID includes normalized timestamp/session tokens. Rules cannot safely reproduce arbitrary client normalization from every possible Firestore timestamp/value without a strict canonical schema. Before writing allow rules, the seat token fields and types need a canonical, Rules-computable representation (for example, immutable string seat-session IDs). Do not silently approximate this.
+- The current bridge writes use merge updates for offer, answer, status, and cleanup. Candidate Rules need state-aware field diffs so one participant cannot overwrite the other side's SDP or identity.
+- Friend Call remains separate by requiring no room mode/prefix and accepted friendship; Couple/Watch Party require their respective parent room membership checks. Candidate tests must include cross-mode denial (Friend Call user cannot access a Couple/Watch call just by guessing its ID, and vice versa).
+
+### Decision
+Exact parent paths and client fields are now documented. A secure executable Rules candidate is still blocked on a canonical seat-session token contract and the full allowed status-transition map. No call Rules were added to the emulator candidate yet, because an unverified approximation could falsely pass while failing to protect real room sessions.
+
+## 8. Explicit non-actions
 
 No production Rules were authored or deployed. No call documents, ICE candidates, or user data were changed. The app's audio behavior was not runtime-tested on Android or in Firebase Emulator.
