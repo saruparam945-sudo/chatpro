@@ -630,7 +630,7 @@ async function openOrRequestChat(uid){
 }
 $("userSearch").addEventListener("input",renderSearchResults);
 var privateChatOpenToken=0,privateChatSending=false;
-async async function openChat(uid){
+async function openChat(uid){
  if(!me||!uid||uid===me.uid)return;
  var token=++privateChatOpenToken;
  try{if(await isBlockedEitherWay(uid)){if(token===privateChatOpenToken)notify("यह यूज़र Blocked है; चैट उपलब्ध नहीं।");return}}catch(e){notify("Block status जाँच नहीं हो सकी: "+e.message);return}
