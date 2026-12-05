@@ -69,6 +69,43 @@ describe("ChatPro isolated private-chat Rules candidate", function () {
     }));
   });
 
+  it("denies unauthenticated, misaddressed, and extra-field friend requests", async () => {
+    const unauthDb = env.unauthenticatedContext().firestore();
+    const aDb = env.authenticatedContext("userA").firestore();
+    const payload = {
+      senderUid: "userA", receiverUid: "userB", status: "pending",
+      updatedAt: serverTimestamp()
+    };
+    await assertFails(setDoc(doc(unauthDb, requestPath), payload));
+    await assertFails(getDoc(doc(unauthDb, requestPath)));
+    await assertFails(setDoc(doc(aDb, "friend_requests", "wrong_pair_id"), payload));
+    await assertFails(setDoc(doc(aDb, requestPath), {...payload, admin: true}));
+  });
+
+  it("denies changing request identities, deleting, and accepting twice", async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), requestPath), {
+        senderUid: "userA", receiverUid: "userB", status: "pending", updatedAt: new Date()
+      });
+    });
+    const bDb = env.authenticatedContext("userB").firestore();
+    const ref = doc(bDb, requestPath);
+    await assertFails(updateDoc(ref, {
+      senderUid: "userC", status: "accepted", updatedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "accepted", updatedAt: serverTimestamp(), unexpected: "field"
+    }));
+    await assertSucceeds(updateDoc(ref, {
+      status: "accepted", updatedAt: serverTimestamp(), acceptedAt: serverTimestamp()
+    }));
+    await assertFails(updateDoc(ref, {
+      status: "rejected", updatedAt: serverTimestamp()
+    }));
+    const { deleteDoc } = require("firebase/firestore");
+    await assertFails(deleteDoc(ref));
+  });
+
   it("allows only the receiver to accept a pending request", async () => {
     await env.withSecurityRulesDisabled(async (context) => {
       await setDoc(doc(context.firestore(), requestPath), {
