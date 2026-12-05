@@ -625,7 +625,7 @@ async function openChat(uid){
  chatUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt").limit(100).onSnapshot(function(snap){
   if(token!==privateChatOpenToken||currentChat!==uid)return;
   $("chatMessages").innerHTML="";
-  snap.forEach(function(d){var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");div.textContent=m.text||"";$("chatMessages").appendChild(div)});
+  snap.forEach(function(d){var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");var body=document.createElement("div");body.textContent=m.text||"";div.appendChild(body);var meta=document.createElement("small");meta.style.cssText="display:block;margin-top:4px;font-size:10px;opacity:.7;text-align:right";meta.textContent=(m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"")+(m.senderId===me.uid?"  ✓ Sent":"");div.appendChild(meta);$("chatMessages").appendChild(div)});
   if(snap.empty)$("chatMessages").innerHTML='<div class="empty">यहाँ से बातचीत शुरू करें।</div>';
   $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
  },function(err){if(token!==privateChatOpenToken||currentChat!==uid)return;$("chatMessages").innerHTML='<div class="empty">मैसेज लोड नहीं हुए। Firestore Rules की अनुमति जाँचें।</div>';console.warn("Private chat listener:",err)});
