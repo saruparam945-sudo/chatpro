@@ -1,39 +1,111 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  function signedIn(){return request.auth != null;}
-  function uid(){return request.auth.uid;}
-  function seatHas(d,u){return d.seats is list && ((d.seats.size()>0 && d.seats[0] is map && d.seats[0].uid==u)||(d.seats.size()>1 && d.seats[1] is map && d.seats[1].uid==u));}
-  function roomMember(){return signedIn() && (resource.data.hostUid==uid() || seatHas(resource.data,uid()));}
+  function signedIn(){ return request.auth != null; }
+  function uid(){ return request.auth.uid; }
+  function seatAt(d,n){ return d.seats is list && d.seats.size()==2 && d.seats[n] is map ? d.seats[n].uid : null; }
+  function seated(d,u){ return seatAt(d,0)==u || seatAt(d,1)==u; }
+  function roomPath(r){ return /databases/$(database)/documents/party_rooms/$(r); }
+  function roomExists(r){ return exists(roomPath(r)); }
+  function roomData(r){ return get(roomPath(r)).data; }
+  function isVip(r){ return roomExists(r) && roomData(r).roomType=="vip_voice_2"; }
+  function member(r){ return signedIn() && isVip(r) && (roomData(r).hostUid==uid() || seated(roomData(r),uid())); }
+  function validSeats(d){ return d.seats is list && d.seats.size()==2; }
+  function seatEntry(d,n){ return d.seats[n]; }
+  function ownSeatChange(oldD,newD){
+   return validSeats(oldD) && validSeats(newD)
+    && ((seatEntry(oldD,0)==seatEntry(newD,0)) || (seatAt(newD,0)==uid() || seatAt(oldD,0)==uid()))
+    && ((seatEntry(oldD,1)==seatEntry(newD,1)) || (seatAt(newD,1)==uid() || seatAt(oldD,1)==uid()))
+    && (seatEntry(oldD,0)==seatEntry(newD,0) || seatEntry(oldD,1)==seatEntry(newD,1));
+  }
   match /party_rooms/{roomId} {
-   allow get: if roomMember();
-   allow list: if signedIn() && resource.data.status=="live";
+   allow get: if member(roomId);
+   allow list: if signedIn() && resource.data.roomType=="vip_voice_2" && resource.data.status=="live";
    allow create: if signedIn()
     && request.resource.data.keys().hasOnly(["roomType","hostUid","hostName","seats","status","createdAt","pk"])
-    && request.resource.data.roomType=="vip_voice_2"
-    && request.resource.data.hostUid==uid()
-    && request.resource.data.seats is list && request.resource.data.seats.size()==2
-    && request.resource.data.seats[0]==null && request.resource.data.seats[1]==null
-    && request.resource.data.status=="live" && request.resource.data.createdAt==request.time
-    && request.resource.data.pk is map;
-   allow update: if roomMember()
-    && resource.data.roomType=="vip_voice_2"
-    && request.resource.data.hostUid==resource.data.hostUid
-    && request.resource.data.roomType==resource.data.roomType
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["seats","pk"])
-    && request.resource.data.seats is list && request.resource.data.seats.size()==2
-    && request.resource.data.seats[0] is map || false;
-   allow delete: if signedIn() && resource.data.hostUid==uid();
+    && request.resource.data.roomType=="vip_voice_2" && request.resource.data.hostUid==uid()
+    && validSeats(request.resource.data) && request.resource.data.seats[0]==null && request.resource.data.seats[1]==null
+    && request.resource.data.status=="live" && request.resource.data.createdAt==request.time && request.resource.data.pk is map;
+   allow update: if member(roomId) && resource.data.roomType=="vip_voice_2"
+    && request.resource.data.roomType==resource.data.roomType && request.resource.data.hostUid==resource.data.hostUid
+    && validSeats(request.resource.data)
+    && ((resource.data.hostUid==uid()
+       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["seats","pk","muteAll"])
+       && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["muteAll"]) || request.resource.data.muteAll==true))
+      || (resource.data.hostUid!=uid()
+       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["seats"])
+       && ownSeatChange(resource.data,request.resource.data)));
+   allow delete: if signedIn() && resource.data.roomType=="vip_voice_2" && resource.data.hostUid==uid();
+
    match /messages/{messageId} {
-    allow get,list: if signedIn() && (get(/databases/$(database)/documents/party_rooms/$(roomId)).data.hostUid==uid() || seatHas(get(/databases/$(database)/documents/party_rooms/$(roomId)).data,uid()));
-    allow create: if signedIn()
-     && (get(/databases/$(database)/documents/party_rooms/$(roomId)).data.hostUid==uid() || seatHas(get(/databases/$(database)/documents/party_rooms/$(roomId)).data,uid()))
-     && request.resource.data.uid==uid()
-     && request.resource.data.name is string
-     && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000
+    allow get,list: if member(roomId);
+    allow create: if member(roomId) && request.resource.data.uid==uid()
+     && request.resource.data.name is string && request.resource.data.text is string
+     && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1000
      && request.resource.data.createdAt==request.time
      && request.resource.data.keys().hasOnly(["uid","name","text","createdAt","gift"]);
     allow update,delete: if false;
+   }
+   match /seatRequests/{requestUid} {
+    allow get,list: if member(roomId);
+    allow create: if signedIn() && requestUid==uid() && isVip(roomId)
+     && uid()!=roomData(roomId).hostUid && !seated(roomData(roomId),uid())
+     && request.resource.data.keys().hasOnly(["uid","name","seat","status","createdAt"])
+     && request.resource.data.uid==uid() && request.resource.data.name is string
+     && request.resource.data.seat is int && request.resource.data.seat>=0 && request.resource.data.seat<2
+     && request.resource.data.status=="pending" && request.resource.data.createdAt==request.time;
+    allow update: if signedIn() && isVip(roomId) && roomData(roomId).hostUid==uid()
+     && resource.data.uid==requestUid && resource.data.status=="pending"
+     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status"])
+     && request.resource.data.status in ["accepted","rejected"];
+    allow delete: if signedIn() && (requestUid==uid() || (isVip(roomId) && roomData(roomId).hostUid==uid()));
+   }
+   match /kickedUsers/{targetUid} {
+    allow get: if signedIn() && (uid()==targetUid || (isVip(roomId) && roomData(roomId).hostUid==uid()));
+    allow list: if signedIn() && isVip(roomId) && roomData(roomId).hostUid==uid();
+    allow create: if signedIn() && isVip(roomId) && roomData(roomId).hostUid==uid()
+     && targetUid!=uid() && seated(roomData(roomId),targetUid)
+     && request.resource.data.keys().hasOnly(["uid","by","createdAt"])
+     && request.resource.data.uid==targetUid && request.resource.data.by==uid()
+     && request.resource.data.createdAt==request.time;
+    allow update,delete: if false;
+   }
+   match /activeViewers/{viewerUid} {
+    allow get,list: if member(roomId) || (signedIn() && viewerUid==uid());
+    allow create,update: if signedIn() && viewerUid==uid()
+     && request.resource.data.uid==uid()
+     && request.resource.data.keys().hasOnly(["uid","name","joinedAt","lastSeen"])
+     && request.resource.data.name is string;
+    allow delete: if signedIn() && viewerUid==uid();
+   }
+   match /voice/{pairId}/sessions/{sessionId} {
+    function parentRoom(){ return get(roomPath(roomId)).data; }
+    function pairMember(){ return signedIn() && parentRoom().roomType=="vip_voice_2" && (parentRoom().hostUid==uid() || seated(parentRoom(),uid())); }
+    function otherSeat(){ return seatAt(parentRoom(),0)==uid() ? seatAt(parentRoom(),1) : seatAt(parentRoom(),0); }
+    allow get,list: if pairMember() && (resource.data.callerUid==uid() || resource.data.calleeUid==uid());
+    allow create: if pairMember() && pairId==([uid(),otherSeat()].sort().join("__"))
+     && otherSeat()!=null && uid()<otherSeat()
+     && request.resource.data.keys().hasOnly(["sessionId","callerUid","calleeUid","createdAt"])
+     && request.resource.data.sessionId==sessionId && request.resource.data.callerUid==uid()
+     && request.resource.data.calleeUid==otherSeat() && request.resource.data.createdAt==request.time;
+    allow update: if pairMember() && resource.data.sessionId==sessionId
+     && ((resource.data.callerUid==uid()
+       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["offer"])
+       && request.resource.data.offer.type=="offer")
+      || (resource.data.calleeUid==uid()
+       && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["answer"])
+       && request.resource.data.answer.type=="answer"));
+    allow delete: if false;
+    match /{candidateSide}/{candidateId} {
+     function sessionData(){ return get(/databases/$(database)/documents/party_rooms/$(roomId)/voice/$(pairId)/sessions/$(sessionId)).data; }
+     allow get,list: if signedIn() && (sessionData().callerUid==uid() || sessionData().calleeUid==uid());
+     allow create: if signedIn() && candidateSide in ["callerCandidates","calleeCandidates"]
+      && (candidateSide=="callerCandidates" && sessionData().callerUid==uid()
+       || candidateSide=="calleeCandidates" && sessionData().calleeUid==uid())
+      && request.resource.data.keys().hasOnly(["candidate","sdpMid","sdpMLineIndex","usernameFragment"])
+      && request.resource.data.candidate is string;
+     allow update,delete: if false;
+    }
    }
   }
  }
