@@ -172,3 +172,31 @@ The screenshot's create condition checks `callerId` and `receiverId`; its read/u
 Do not create a positive Friend Call Rules candidate by silently choosing either field naming scheme. Doing so could test a schema that is not deployed and produce misleading green results. The safe executable test must first use the complete exported Rules source and an explicit decision on the canonical call schema. The isolated static path tests remain useful but do not establish Firestore authorization.
 
 No production Rules, app code, call documents, or user data were changed in this review.
+
+## 10. Accepted-friend and block schema cross-check (2026-12-05)
+
+Further inspection of the current `index.html` shows:
+
+### Accepted-friend lookup used by Friend Call
+- Primary collection: `friend_requests`.
+- Document ID: sorted UIDs joined with `_`.
+- Accepted state: `status == "accepted"`.
+- The client also falls back to `friendRequests` and scans accepted documents using `senderUid/receiverUid` or `fromUid/toUid`.
+
+### Block lookup used by the current client
+- The current client checks `public_profiles/{otherUid}.blockedUsers` for the current user's UID.
+- The current client writes the blocker's own list to `public_profiles/{currentUid}.blockedUsers`.
+- It also uses a local `blockedUsersCache` for users blocked by the current user.
+
+### Screenshot Rules helper mismatch
+The partial screenshot transcription describes `userHasBlocked(blocker, target)` as reading `blockedUsers` from `users/{blocker}`, not `public_profiles/{blocker}`. This differs from the current client block storage path. The screenshots also show `isFriend` based on `friend_requests/{sortedPairId}`, which aligns with the client's primary accepted-friend path, but does not cover the client's legacy fallback collections.
+
+### Consequence for executable Rules tests
+The exact production authorization behavior cannot be faithfully reconstructed from the partial screenshots:
+1. Calls screenshot fields (`callerId/receiverId`) differ from current client call fields (`callerUid/calleeUid`).
+2. Screenshot block helper path (`users`) differs from current client block path (`public_profiles`).
+3. The client has a legacy `friendRequests` fallback, while the screenshot helper appears to use only `friend_requests`.
+
+A candidate can be written only after choosing and documenting one canonical schema. The safest eventual design is to align client and Rules on a single accepted-friend document and a single block source, then test that contract in the Emulator. Do not treat a test against an assumed schema as proof that production calls are authorized.
+
+No app code, production Rules, Firebase data, or user records were changed.
