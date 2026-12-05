@@ -132,6 +132,24 @@ describe("ChatPro isolated private-chat Rules candidate", function () {
     }));
   });
 
+  it("denies unauthenticated status creation, non-list visibility, and unexpected fields", async () => {
+    const unauthDb = env.unauthenticatedContext().firestore();
+    const ownDb = env.authenticatedContext("userA").firestore();
+    await assertFails(setDoc(doc(unauthDb, "statuses", "unauth"), {
+      uid: "userA", visibleTo: [], name: "A", text: "Hello",
+      mediaUrl: "", mediaType: "text", createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(ownDb, "statuses", "not-list"), {
+      uid: "userA", visibleTo: "userB", name: "A", text: "Hello",
+      mediaUrl: "", mediaType: "text", createdAt: serverTimestamp()
+    }));
+    await assertFails(setDoc(doc(ownDb, "statuses", "extra-field"), {
+      uid: "userA", visibleTo: [], name: "A", text: "Hello",
+      mediaUrl: "", mediaType: "text", createdAt: serverTimestamp(),
+      admin: true
+    }));
+  });
+
   it("denies forged status ownership and status edits/deletes", async () => {
     const db = env.authenticatedContext("userA").firestore();
     await assertFails(setDoc(doc(db, "statuses", "forged"), {
