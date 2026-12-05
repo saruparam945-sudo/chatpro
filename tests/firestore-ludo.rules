@@ -35,7 +35,7 @@ service cloud.firestore {
     && ((request.resource.data.members.size()==resource.data.players && request.resource.data.status=="playing") || (request.resource.data.members.size()<resource.data.players && request.resource.data.status=="waiting"))
     && sameMemberIds(resource.data.members,request.resource.data.members)
     && request.resource.data.updatedBy == uid()
-    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["game","tokens"]) || resource.data.hostUid==uid() || (validTurn(resource.data) && resource.data.members[resource.data.game.turn].uid==uid()))
+    && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["game","tokens"]) || (validTurn(resource.data) && resource.data.members[resource.data.game.turn].uid==uid()))
     && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["game"]) || (validTurn(request.resource.data) && request.resource.data.game.players==request.resource.data.players)))
      || (signedIn() && resource.data.status == "waiting"
       && request.resource.data.hostUid == resource.data.hostUid
