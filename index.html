@@ -679,7 +679,10 @@ var privateChatOpenToken=0,privateChatSending=false;
 async function openChat(uid){
  if(!me||!uid||uid===me.uid)return;
  var token=++privateChatOpenToken;
- try{if(await isBlockedEitherWay(uid)){if(token===privateChatOpenToken)notify("यह यूज़र Blocked है; चैट उपलब्ध नहीं।");return}}catch(e){notify("Block status जाँच नहीं हो सकी: "+e.message);return}
+ try{
+  if(await isBlockedEitherWay(uid)){if(token===privateChatOpenToken)notify("यह यूज़र Blocked है; चैट उपलब्ध नहीं।");return}
+  if(!(await friendAccepted(uid))){if(token===privateChatOpenToken)notify("Private Chat खोलने के लिए Friend Request Accepted होना ज़रूरी है।");return}
+ }catch(e){notify("Friend या Block status जाँची नहीं जा सकी: "+e.message);return}
  if(token!==privateChatOpenToken)return;
  currentChat=uid;if(chatUnsub){chatUnsub();chatUnsub=null}
  var roomId=[me.uid,uid].sort().join("_");
