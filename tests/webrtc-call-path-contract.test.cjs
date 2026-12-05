@@ -46,5 +46,6 @@ describe("WebRTC client signaling path contract (static checks only)", function 
   it("restricts online Ludo actions to the player whose turn is active", function () {
     assert.match(indexHtml, /function canLudoAct\(\)[\s\S]*?ludoRoomMembers\[ludo\.turn\]/);
     assert.match(indexHtml, /if\(!canLudoAct\(\)\)/);
+    assert.match(indexHtml, /resetLudo.*canLudoAct/);
   });
 });
