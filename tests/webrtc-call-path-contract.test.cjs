@@ -1,12 +1,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { expect } = require("chai");
+const assert = require("node:assert/strict");
 
 const indexHtml = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 
 describe("WebRTC client signaling path contract (static checks only)", function () {
   it("keeps Friend Call on auto-ID calls with caller/callee identity", function () {
-    expect(indexHtml).to.match(/var ref=db\.collection\("calls"\)\.doc\(\);activeCallRef=ref/);
+    assert.match(indexHtml, /var ref=db\.collection\("calls"\)\.doc\(\);activeCallRef=ref/);
     expect(indexHtml).to.match(/callerUid:me\.uid,calleeUid:uid,offer:/);
   });
 
