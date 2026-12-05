@@ -8,8 +8,6 @@ service cloud.firestore {
   function active(r,u){return roomExists(r) && exists(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)) && get(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.active == true;}
   function micSeatAfter(r,u){return getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)).data.get("micSeatUids",[]).hasAny([u]);}
   function participantAfterMic(r,u){return getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.micOn == true && getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.active == true;}
-  function validSeatsAfter(r,seats){return seats is list && seats.size() <= 2 && seats.toSet().size() == seats.size() && seats.hasOnly([uid(), resourceSeatOther(r)]) ;}
-  function resourceSeatOther(r){return "";}
   match /antakshari_rooms/{roomId} {
    allow get: if signedIn() && resource.data.status == "live";
    allow list: if signedIn() && resource.data.status == "live";
