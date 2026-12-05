@@ -390,6 +390,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 /* Adsterra placements load in a separate same-site document with scripts only.
@@ -695,13 +696,41 @@ async function privateChatMarkReceipts(docs,uid,token){
  });
  if(updates.length)await Promise.all(updates);
 }
-function chatproEnableNotifications(){
- if(!("Notification" in window)){notify("इस ब्राउज़र में नोटिफिकेशन सपोर्ट उपलब्ध नहीं है।");return}
- if(Notification.permission==="granted"){notify("ChatPro नोटिफिकेशन पहले से चालू हैं।");return}
+var chatproFcmMessaging=null;
+async function chatproEnableNotifications(){
+ if(!("Notification" in window)||!("serviceWorker" in navigator)){notify("इस डिवाइस/ब्राउज़र में Push Notification सपोर्ट उपलब्ध नहीं है।");return}
  if(Notification.permission==="denied"){notify("नोटिफिकेशन ब्लॉक हैं। Android की App Info या Chrome Site Settings में ChatPro की अनुमति चालू करें।");return}
- Notification.requestPermission().then(function(permission){
-  notify(permission==="granted"?"ChatPro नोटिफिकेशन चालू हो गए।":"नोटिफिकेशन अनुमति नहीं मिली।");
- }).catch(function(e){notify("अनुमति नहीं माँगी जा सकी: "+e.message)});
+ try{
+  var permission=Notification.permission;
+  if(permission!=="granted")permission=await Notification.requestPermission();
+  if(permission!=="granted"){notify("नोटिफिकेशन अनुमति नहीं मिली।");return}
+  if(!window.firebase||!firebase.messaging){throw new Error("Firebase Messaging SDK लोड नहीं हुआ।")}
+  var registration=await navigator.serviceWorker.ready;
+  chatproFcmMessaging=chatproFcmMessaging||firebase.messaging();
+  var token=await chatproFcmMessaging.getToken({
+   vapidKey:"BCAZKxbLPxSexBEdNqBLuieUq5r0h83Z5sUTX22Uu80M_wWzzOkPduKZ8rNw8cQO1h0QtW62kKqLG0CHELDFxxg",
+   serviceWorkerRegistration:registration
+  });
+  if(!token)throw new Error("FCM Push Token प्राप्त नहीं हुआ।");
+  if(!me||!me.uid)throw new Error("पहले ChatPro में लॉगिन करें।");
+  localStorage.setItem("chatpro_fcm_token_"+me.uid,token);
+  if(!chatproFcmMessaging.__chatproForegroundHandler){
+   chatproFcmMessaging.onMessage(function(payload){
+    var data=payload&&payload.data||{},title=data.title||"ChatPro";
+    var body=data.body||"आपके लिए नया नोटिफिकेशन है।";
+    if(typeof chatproMessageAlert==="function"&&data.type==="message"&&data.senderUid){
+     chatproMessageAlert(data.senderUid,body);
+    }else if(document.visibilityState==="visible"){
+     var old=document.getElementById("chatproPushToast");if(old)old.remove();
+     var el=document.createElement("div");el.id="chatproPushToast";el.textContent="🔔 "+title+": "+body;
+     el.style.cssText="position:fixed;left:14px;right:14px;bottom:86px;z-index:121;background:#fff;color:#29202a;border:1px solid #ff8ab5;border-radius:14px;padding:12px 15px;box-shadow:0 5px 22px #0002;font-size:13px;font-weight:650";
+     document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.remove()},4500);
+    }
+   });
+   chatproFcmMessaging.__chatproForegroundHandler=true;
+  }
+  notify("इस डिवाइस पर FCM Push Token तैयार है। सुरक्षित सर्वर से जोड़ना और वास्तविक कॉल/मैसेज Push भेजना अगला चरण है।");
+ }catch(e){console.warn("ChatPro FCM registration failed:",e);notify("Push सेटअप पूरा नहीं हुआ: "+e.message)}
 }
 var enableChatNotificationsButton=$("enableChatNotifications");
 if(enableChatNotificationsButton)enableChatNotificationsButton.addEventListener("click",chatproEnableNotifications);
