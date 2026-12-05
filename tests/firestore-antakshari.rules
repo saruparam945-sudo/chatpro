@@ -6,11 +6,16 @@ service cloud.firestore {
   function roomExists(r){return exists(/databases/$(database)/documents/antakshari_rooms/$(r));}
   function room(r){return get(/databases/$(database)/documents/antakshari_rooms/$(r)).data;}
   function active(r,u){return roomExists(r) && exists(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)) && get(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.active == true;}
+  function micSeatAfter(r,u){return getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)).data.get("micSeatUids",[]).hasAny([u]);}
+  function participantAfterMic(r,u){return getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.micOn == true && getAfter(/databases/$(database)/documents/antakshari_rooms/$(r)/participants/$(u)).data.active == true;}
+  function validSeatsAfter(r,seats){return seats is list && seats.size() <= 2 && seats.toSet().size() == seats.size() && seats.hasOnly([uid(), resourceSeatOther(r)]) ;}
+  function resourceSeatOther(r){return "";}
   match /antakshari_rooms/{roomId} {
    allow get: if signedIn() && resource.data.status == "live";
    allow list: if signedIn() && resource.data.status == "live";
    allow create: if signedIn()
-    && request.resource.data.keys().hasOnly(["code","title","status","letter","deadline","round","createdBy","createdAt","points"])
+    && request.resource.data.keys().hasOnly(["code","title","status","letter","deadline","round","createdBy","createdAt","points","micSeatUids"])
+    && request.resource.data.micSeatUids is list && request.resource.data.micSeatUids.size() == 0
     && request.resource.data.code is string && request.resource.data.code.matches("^[A-Z0-9]{5}$")
     && request.resource.data.status == "live"
     && request.resource.data.createdBy == uid()
@@ -19,8 +24,18 @@ service cloud.firestore {
    allow update: if signedIn() && active(roomId,uid())
     && request.resource.data.createdBy == resource.data.createdBy
     && request.resource.data.code == resource.data.code
-    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["letter","deadline","round","lastSong","lastBy","points"])
-    && request.resource.data.lastBy == uid();
+    && ((request.resource.data.diff(resource.data).affectedKeys().hasOnly(["letter","deadline","round","lastSong","lastBy","points"]) && request.resource.data.lastBy == uid())
+      || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(["micSeatUids"])
+       && request.resource.data.micSeatUids is list
+       && request.resource.data.micSeatUids.size() <= 2
+       && request.resource.data.micSeatUids.toSet().size() == request.resource.data.micSeatUids.size()
+       && (request.resource.data.micSeatUids.hasAny([uid()]) || resource.data.get("micSeatUids",[]).hasAny([uid()]))
+       && ((!request.resource.data.micSeatUids.hasAny([uid()]) && getAfter(/databases/$(database)/documents/antakshari_rooms/$(roomId)/participants/$(uid())).data.micOn == false)
+        || (request.resource.data.micSeatUids.hasAny([uid()]) && participantAfterMic(roomId,uid())))
+       && request.resource.data.micSeatUids.hasOnly(resource.data.get("micSeatUids",[]).concat([uid()]))
+       && resource.data.get("micSeatUids",[]).hasOnly(request.resource.data.micSeatUids.concat([uid()]))
+       && request.resource.data.micSeatUids.toSet().difference(resource.data.get("micSeatUids",[]).toSet()).hasOnly([uid()])
+       && resource.data.get("micSeatUids",[]).toSet().difference(request.resource.data.micSeatUids.toSet()).hasOnly([uid()])));
    allow delete: if signedIn() && resource.data.createdBy == uid();
    match /participants/{participantUid} {
     allow get, list: if signedIn() && active(roomId,uid());
@@ -33,7 +48,10 @@ service cloud.firestore {
      && request.resource.data.uid == resource.data.uid
      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["active","micOn","leftAt","score","lastSong"])
      && (!("active" in request.resource.data) || request.resource.data.active is bool)
-     && (!("micOn" in request.resource.data) || request.resource.data.micOn is bool);
+     && (!("micOn" in request.resource.data) || request.resource.data.micOn is bool)
+     && (request.resource.data.micOn == resource.data.micOn
+       || (request.resource.data.micOn == true && micSeatAfter(roomId,uid()))
+       || (request.resource.data.micOn == false && !micSeatAfter(roomId,uid())));
     allow delete: if false;
    }
    match /messages/{messageId} {
@@ -53,6 +71,9 @@ service cloud.firestore {
       && pairId.split("__").size() == 2
       && pairId.split("__")[0] < pairId.split("__")[1]
       && active(roomId,pairId.split("__")[0]) && active(roomId,pairId.split("__")[1])
+      && get(/databases/$(database)/documents/antakshari_rooms/$(roomId)).data.get("micSeatUids",[]).hasAll(pairId.split("__"))
+      && get(/databases/$(database)/documents/antakshari_rooms/$(roomId)/participants/$(pairId.split("__")[0])).data.micOn == true
+      && get(/databases/$(database)/documents/antakshari_rooms/$(roomId)/participants/$(pairId.split("__")[1])).data.micOn == true
       && uid() in pairId.split("__");
     }
     allow get: if pairMembers();
