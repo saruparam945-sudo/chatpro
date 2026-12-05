@@ -822,7 +822,8 @@ function chatproStartLiveMessageAlerts(friendUids,ownerUid){
  });
 }
 async function loadChatList(){
- if(!me||!db)return;
+ if(!me||!db){chatproStopLiveMessageAlerts();return}
+ chatproStopLiveMessageAlerts();
  var listToken=++privateChatListToken,ownerUid=me.uid,ids=[],requestReads=0;
  // Read both supported friend-request collections independently: a permission
  // error in one legacy collection must not hide accepted friends in the other.
@@ -1381,7 +1382,7 @@ try{if(!window.firebase||!firebase.initializeApp)throw new Error("Firebase SDK à
 // Safe ad placement controls: no third-party scripts, pop-ups, redirects or tracking.
 
 
-var presenceHeartbeat=null;auth.onAuthStateChanged(function(user){if(user){if(presenceHeartbeat)clearInterval(presenceHeartbeat);var presenceRef=db.collection("public_profiles").doc(user.uid);var updatePresence=function(){presenceRef.set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){console.warn("Presence update:",e.message)})};startApp(user);updatePresence();presenceHeartbeat=setInterval(updatePresence,60000)}else{if(presenceHeartbeat)clearInterval(presenceHeartbeat);presenceHeartbeat=null;if(me&&me.uid)db.collection("public_profiles").doc(me.uid).set({online:false,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){console.warn("Offline presence update:",e.message)});me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
+var presenceHeartbeat=null;auth.onAuthStateChanged(function(user){if(user){if(presenceHeartbeat)clearInterval(presenceHeartbeat);var presenceRef=db.collection("public_profiles").doc(user.uid);var updatePresence=function(){presenceRef.set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){console.warn("Presence update:",e.message)})};startApp(user);updatePresence();presenceHeartbeat=setInterval(updatePresence,60000)}else{if(presenceHeartbeat)clearInterval(presenceHeartbeat);presenceHeartbeat=null;if(me&&me.uid)db.collection("public_profiles").doc(me.uid).set({online:false,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){console.warn("Offline presence update:",e.message)});me=null;chatproStopLiveMessageAlerts();chatproStopIncomingRing();showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
 
 /* Party & VIP Hub: Firestore-backed room, WebRTC voice, PK and matching. */
 (function(){
