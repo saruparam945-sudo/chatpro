@@ -308,7 +308,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
     display:block!important;max-width:100%!important;border:0!important;
   }
 }
-</style>
+.chatItem{gap:9px}.chatRowCalls,.chatHeadingCalls{display:flex;align-items:center;gap:5px;flex:none}.chatCallBtn{width:34px;height:34px;border:1px solid #f3d7e3;border-radius:11px;background:#fff5f9;color:#b91c60;font-size:17px;display:inline-grid;place-items:center;padding:0;cursor:pointer}.chatCallBtn:active{transform:scale(.96)}#chatHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.chatHeadingName{font-weight:850;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chatPhotoButton{min-width:42px;padding:9px 10px;font-size:18px}.chatPhotoButton:disabled{opacity:.45;cursor:not-allowed}.chatPanel .sendRow{display:flex;align-items:center;gap:7px}.chatPanel .sendRow #messageInput{min-width:0;flex:1}</style>
 </head>
 <body>
 <div id="splash"><div class="splashBrand"><img src="./icon-512-1.png?v=20261201-hq512" alt="ChatPro logo" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto 12px">ChatPro<small>Talk • Share • Play</small></div></div>
@@ -357,7 +357,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
   <div id="onlineFriends" class="onlineFriendsRow"><div class="empty">ऑनलाइन दोस्त लोड हो रहे हैं…</div></div>
   <div class="myChatsHeader"><div class="sectionTitle">My Chats</div><button id="enableChatNotifications" class="secondary" type="button" style="font-size:11px;padding:7px 10px">🔔 Notifications</button></div>
   <div class="chatLayout"><div id="chatList" class="chatList"><div class="empty">अभी कोई चैट नहीं।</div></div>
-   <div class="chatPanel"><div id="chatHeading" style="padding:12px;font-weight:800;border-bottom:1px solid var(--line)">चैट चुनें</div><div id="chatMessages" class="chatMessages"><div class="empty">स्वीकृत मित्र चुनें।</div></div><div class="sendRow"><input id="messageInput" placeholder="मैसेज लिखें..." disabled><button id="sendMessage" class="primary" disabled>Send</button></div></div>
+   <div class="chatPanel"><div id="chatHeading" style="padding:12px;font-weight:800;border-bottom:1px solid var(--line)">चैट चुनें</div><div id="chatMessages" class="chatMessages"><div class="empty">स्वीकृत मित्र चुनें।</div></div><div class="sendRow"><button id="chooseChatPhoto" class="secondary chatPhotoButton" type="button" title="फोटो भेजें" aria-label="फोटो भेजें" disabled>📷</button><input id="chatPhotoInput" type="file" accept="image/*" hidden><input id="messageInput" placeholder="मैसेज लिखें..." disabled><button id="sendMessage" class="primary" disabled>Send</button></div></div>
   </div>
   <div class="chatCallHistory"><div class="sectionTitle">📞 Calls &amp; Recents</div><div id="callRecents" class="transactionList"><div class="empty">लॉगिन के बाद आपकी निजी कॉल हिस्ट्री यहाँ दिखेगी।</div></div></div>
  </section>
@@ -903,8 +903,8 @@ async function openChat(uid){
  if(token!==privateChatOpenToken)return;
  currentChat=uid;if(chatUnsub){chatUnsub();chatUnsub=null}
  var roomId=[me.uid,uid].sort().join("_");
- $("chatHeading").textContent="Chat • "+((userMap[uid]&&userMap[uid].name)||uid.slice(0,8));
- $("messageInput").disabled=false;$("sendMessage").disabled=false;$("chatMessages").innerHTML="";
+ var chatFriendName=(userMap[uid]&&userMap[uid].name)||uid.slice(0,8);$("chatHeading").innerHTML='<span class="chatHeadingName">'+esc(chatFriendName)+'</span><span class="chatHeadingCalls"><button type="button" class="chatCallBtn" id="chatAudioCall" aria-label="Audio Call" title="Audio Call">📞</button><button type="button" class="chatCallBtn" id="chatVideoCall" aria-label="Video Call" title="Video Call">📹</button></span>';$("chatAudioCall").onclick=function(){if(currentChat===uid)startCall(uid,false)};$("chatVideoCall").onclick=function(){if(currentChat===uid)startCall(uid,true)};
+ $("messageInput").disabled=false;$("sendMessage").disabled=false;if($("chooseChatPhoto"))$("chooseChatPhoto").disabled=false;$("chatMessages").innerHTML="";
  var chatSnapshotReady=false;
  chatUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt","desc").limit(100).onSnapshot(function(snap){
   if(token!==privateChatOpenToken||currentChat!==uid)return;
@@ -922,7 +922,7 @@ async function openChat(uid){
   snap.docs.slice().reverse().forEach(function(d){
    var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;
    var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");
-   var body=document.createElement("div");body.textContent=m.text||"";div.appendChild(body);
+   var body=document.createElement("div");if(m.text)body.textContent=m.text;if(m.imageData&&/^data:image\\/(jpeg|png|webp|gif);base64,/i.test(m.imageData)){var photo=document.createElement("img");photo.src=m.imageData;photo.alt="送ी गई फोटो";photo.loading="lazy";photo.style.cssText="display:block;max-width:min(100%,260px);max-height:320px;object-fit:contain;border-radius:12px;margin:3px 0";body.appendChild(photo)}div.appendChild(body);
    var meta=document.createElement("small");meta.style.cssText="display:block;margin-top:4px;font-size:10px;opacity:.7;text-align:right";
    meta.textContent=(m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"")+(m.senderId===me.uid?privateChatReceiptLabel(m):"");
    div.appendChild(meta);$("chatMessages").appendChild(div);
@@ -934,6 +934,8 @@ async function openChat(uid){
  setPage("chat");
 }
 $("sendMessage").addEventListener("click",sendMessage);$("messageInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendMessage()});
+if($("chooseChatPhoto"))$("chooseChatPhoto").addEventListener("click",function(){if(currentChat&&!$("chooseChatPhoto").disabled)$("chatPhotoInput").click()});
+if($("chatPhotoInput"))$("chatPhotoInput").addEventListener("change",sendChatPhoto);
 
 /* ChatPro FCM: register this signed-in device for background push notifications. */
 var chatproFcmMessaging=null;
@@ -1016,6 +1018,32 @@ async function sendMessage(){
 }
 
 
+async function sendChatPhoto(){
+ var input=$("chatPhotoInput"),file=input&&input.files&&input.files[0],uid=currentChat;
+ if(!file||!uid)return;
+ input.value="";
+ if(!file.type||!file.type.startsWith("image/")){notify("कृपया फोटो फ़ाइल चुनें।");return}
+ if(file.size>12*1024*1024){notify("फोटो 12 MB से छोटी चुनें।");return}
+ var button=$("chooseChatPhoto");if(button)button.disabled=true;
+ try{
+  if(!me||!db)throw new Error("कृपया पहले Login करें।");
+  if(await isBlockedEitherWay(uid))throw new Error("यह यूज़र Blocked है; फोटो नहीं भेजी जा सकती।");
+  if(!(await friendAccepted(uid)))throw new Error("Friend Request Accepted नहीं है; फोटो नहीं भेजी जा सकती।");
+  if(currentChat!==uid)return;
+  var imageData=await compressImage(file);
+  if(imageData.length>850000)throw new Error("यह फोटो Firestore के लिए बड़ी है। दूसरी फोटो चुनें।");
+  if(currentChat!==uid)return;
+  var roomId=[me.uid,uid].sort().join("_"),roomRef=db.collection("rooms").doc(roomId);
+  var messageRef=roomRef.collection("messages").doc(),batch=db.batch();
+  batch.set(roomRef,{members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  batch.set(messageRef,{senderId:me.uid,text:"",imageData:imageData,messageType:"image",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await batch.commit();
+  chatproSendPush("/fcm/send-message",{roomId:roomId,messageId:messageRef.id});
+ }catch(e){notify("फोटो नहीं भेजी गई: "+e.message)}
+ finally{if(button)button.disabled=!currentChat}
+}
+
+
 // Public global lounge: messages are limited to the latest 30; private chat remains friend-request gated.
 var globalChatUnsub=null,globalPollUnsub=null;
 function initGlobalChat(){
@@ -1069,9 +1097,9 @@ async function loadChatList(){
   onlineBox.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){openChat(b.dataset.open)}});
  }
  $("chatList").innerHTML=docs.map(function(p){
-  return '<div class="chatItem" data-open="'+esc(p.uid)+'"><img src="'+esc(avatar(p))+'" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><span style="min-width:0;flex:1"><b>'+esc(p.name)+'</b><small style="display:block;color:#87909d">'+esc(p.city||"")+' • '+esc(p.language||"")+'</small></span>'+(p.online===true?'<i class="chatOnlineDot" aria-label="Online"></i>':'')+'</div>';
+  return '<div class="chatItem" data-open="'+esc(p.uid)+'"><img src="'+esc(avatar(p))+'" alt="" style="width:42px;height:42px;border-radius:50%;object-fit:cover"><span style="min-width:0;flex:1"><b>'+esc(p.name)+'</b><small style="display:block;color:#87909d">'+esc(p.city||"")+' • '+esc(p.language||"")+(p.online===true?' • 🟢 Online':'')+'</small></span><span class="chatRowCalls"><button type="button" class="chatCallBtn" data-call-audio="'+esc(p.uid)+'" aria-label="Audio Call" title="Audio Call">📞</button><button type="button" class="chatCallBtn" data-call-video="'+esc(p.uid)+'" aria-label="Video Call" title="Video Call">📹</button></span></div>';
  }).join("");
- $("chatList").querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){openChat(b.dataset.open)}});
+ $("chatList").querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(e){if(e.target.closest("[data-call-audio],[data-call-video]"))return;openChat(b.dataset.open)}});$("chatList").querySelectorAll("[data-call-audio]").forEach(function(b){b.onclick=function(e){e.stopPropagation();startCall(b.dataset.callAudio,false)}});$("chatList").querySelectorAll("[data-call-video]").forEach(function(b){b.onclick=function(e){e.stopPropagation();startCall(b.dataset.callVideo,true)}});
 }
 $("chatPage").addEventListener("click",function(){loadChatList()});
 var MOVIE_RSS_CHANNELS=[{"id":"UCeT3qfOyeMOgRcBhzF4xA7Q","name":"Drama Central - Hindi","trustedHindiDubbed":true},{"id":"UC2lLHs_L-bVRaJvaKLP7gXA","name":"Dyar Entertainment","trustedHindiDubbed":true},{"id":"UCPq5WYTfdvimNtliUDwNI3Q","name":"World Movies Local Hindi","trustedHindiDubbed":true},{"id":"UCWpl0xU2QoCilabHBfT0YBQ","name":"CCAP Hindi","trustedHindiDubbed":true},{"id":"UCqNZfgKhq6aQgyHX0G1rimA","name":"Divya Drishti TV Hindi","trustedHindiDubbed":true}];
