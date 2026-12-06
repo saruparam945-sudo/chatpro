@@ -1756,8 +1756,9 @@ async function sendUniversalGift(key){
  var item=universalGiftItems[key];if(!item)return;var target=getUniversalGiftTarget();
  if(!target){notify("गिफ्ट भेजने के लिए पहले किसी रूम या चैट में जाएँ।");return}
  var sender=(myProfile&&myProfile.name)||me.displayName||"ChatPro सदस्य";
- var message="✨🎁 "+item.emoji+" "+item.label+" भेजा! ✨";closeUniversalGiftPanel();
+ var message="✨🎁 "+item.emoji+" "+item.label+" भेजा! ✨";
  try{
+  var coinSnap=await db.collection("public_profiles").doc(me.uid).get().catch(function(e){notify("वॉलेट बैलेंस नहीं पढ़ा जा सका: "+e.message);return null});if(!coinSnap)return;var currentBalance=Number((coinSnap.exists&&coinSnap.data()||{}).coinBalance);if(!Number.isFinite(currentBalance))currentBalance=0;var remainingBalance=Math.max(0,currentBalance-item.cost);var giftExtra='<div style="margin-top:12px;padding:12px;border:1px solid #f3c4d7;border-radius:14px;background:#fff7fa;text-align:left"><div style="display:flex;justify-content:space-between;gap:10px"><span>मौजूदा बैलेंस</span><b>'+currentBalance+' Coins</b></div><div style="display:flex;justify-content:space-between;gap:10px;margin-top:7px"><span>'+item.emoji+' '+item.label+' की कीमत</span><b>−'+item.cost+' Coins</b></div><div style="height:1px;background:#f0d6e2;margin:9px 0"></div><div style="display:flex;justify-content:space-between;gap:10px;color:#a51f59"><b>गिफ्ट के बाद बचेंगे</b><b>'+remainingBalance+' Coins</b></div></div>';var yes=await showAppDialog("🎁 Gift Confirmation",currentBalance<item.cost?"आपके वॉलेट में इस गिफ्ट के लिए पर्याप्त Coins नहीं हैं।":"क्या आप यह गिफ्ट भेजना चाहते हैं?",giftExtra,true);if(!yes)return;closeUniversalGiftPanel();if(currentBalance<item.cost)return;
   await spend(item.cost,"Gift: "+item.label);
   var common={text:message,gift:item.label,giftEmoji:item.emoji,giftCost:item.cost,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   if(target.kind==="couple"){common.type="chat";common.uid=me.uid;common.name=sender;common.photo=couplePhoto();common.level=Number(myProfile&&myProfile.level)||1}
