@@ -766,8 +766,52 @@ async function disableNearbyLocation(){
 
 function renderSearchResults(){var input=$("userSearch");if(!input)return;var q=input.value.trim().toLowerCase();if(q.length<2){$("searchResults").innerHTML="";return}var matches=allUsers.filter(function(p){return [p.name,p.username,p.city,p.state,p.language].join(" ").toLowerCase().includes(q)});$("searchResults").innerHTML=matches.map(function(p){return '<article class="userCard"><div class="userHead"><img src="'+esc(avatar(p))+'" alt=""><div><div class="userName">'+esc(p.name)+'</div><div class="userMeta">'+esc(p.city)+' • '+esc(p.language)+'</div></div></div><div class="cardActions"><button class="secondary" data-request="'+esc(p.uid)+'">Friend Request</button><button class="primary" data-open-chat="'+esc(p.uid)+'">Chat</button></div></article>'}).join("")||'<div class="empty">कोई सार्वजनिक यूज़र नहीं मिला।</div>';document.querySelectorAll("#searchResults [data-request]").forEach(function(b){b.onclick=function(){sendFriendRequest(b.dataset.request)}});document.querySelectorAll("#searchResults [data-open-chat]").forEach(function(b){b.onclick=function(){openOrRequestChat(b.dataset.openChat)}})}
 document.querySelectorAll("#languagePills .pill").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#languagePills .pill").forEach(function(x){x.classList.remove("active")});b.classList.add("active");selectedLanguage=b.textContent;renderUsers(allUsers)})});
-async function sendFriendRequest(uid){try{if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; Friend Request नहीं भेजी जा सकती।");return}var id=[me.uid,uid].sort().join("_"),ref=db.collection("friend_requests").doc(id),d=await ref.get();if(d.exists&&d.data().status==="accepted"){notify("आप पहले से मित्र हैं।");return}await ref.set({senderUid:me.uid,receiverUid:uid,status:"pending",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});notify("Friend request भेज दी गई।")}catch(e){notify("Request नहीं भेजी जा सकी: "+e.message)}}
-async function openOrRequestChat(uid){try{if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; चैट नहीं खोली जा सकती।");return}var id=[me.uid,uid].sort().join("_"),req=await db.collection("friend_requests").doc(id).get();if(!req.exists||req.data().status!=="accepted"){await sendFriendRequest(uid);return}openChat(uid)}catch(e){notify(e.message)}}
+async function sendFriendRequest(uid){
+ try{
+  if(!me||!uid||uid===me.uid)return;
+  if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; Friend Request नहीं भेजी जा सकती।");return}
+  var id=[me.uid,uid].sort().join("_"),readable=0,lastError=null;
+  // Check both supported collections before writing, so legacy requests are
+  // not accidentally overwritten or duplicated in the primary collection.
+  for(var col of ["friend_requests","friendRequests"]){
+   try{
+    var snap=await db.collection(col).doc(id).get();readable++;
+    if(snap.exists){
+     var row=snap.data()||{},from=row.senderUid||row.fromUid,to=row.receiverUid||row.toUid;
+     if(row.status==="accepted"){notify("आप पहले से मित्र हैं।");return}
+     if(row.status==="pending"){
+      if(from===me.uid){notify("Friend Request पहले ही भेजी जा चुकी है।");return}
+      if(to===me.uid){notify("आपको इस यूज़र की Friend Request मिली है। Friends सेक्शन में जाकर Accept करें।");return}
+     }
+    }
+   }catch(e){lastError=e;console.warn("Friend request duplicate check ("+col+"):",e)}
+  }
+  if(!readable)throw lastError||new Error("Friend Request की स्थिति पढ़ी नहीं जा सकी।");
+  await db.collection("friend_requests").doc(id).set({
+   senderUid:me.uid,receiverUid:uid,status:"pending",
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  notify("Friend request भेज दी गई।");
+ }catch(e){notify("Request नहीं भेजी जा सकी: "+e.message)}
+}
+async function openOrRequestChat(uid){
+ try{
+  if(!me||!uid||uid===me.uid)return;
+  if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; चैट नहीं खोली जा सकती।");return}
+  var accepted=false,readable=0,lastError=null;
+  // Match the dual-collection compatibility used by Friends and Chat List.
+  for(var col of ["friend_requests","friendRequests"]){
+   try{
+    var id=[me.uid,uid].sort().join("_"),req=await db.collection(col).doc(id).get();
+    readable++;
+    if(req.exists&&req.data().status==="accepted")accepted=true;
+   }catch(e){lastError=e;console.warn("Friend status lookup ("+col+"):",e)}
+  }
+  if(accepted){openChat(uid);return}
+  if(!readable)throw lastError||new Error("Friend status पढ़ा नहीं जा सका।");
+  await sendFriendRequest(uid);
+ }catch(e){notify(e.message||"चैट नहीं खुल सकी।")}
+}
 $("userSearch").addEventListener("input",renderSearchResults);
 function chatproMessageAlert(uid,message){
  var profile=userMap[uid]||{},name=profile.name||"आपके मित्र",body=String(message||"नया संदेश").slice(0,100);
