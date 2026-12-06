@@ -211,7 +211,22 @@
 
 /* Live Music Search & Shayari Mehfil */
 .shayariPanel{max-width:680px}.shayariPanel>.partyPanelHead{position:sticky;top:0;background:#fff;z-index:50;padding:10px 0;margin-top:-10px}.shayariPanel .partyPanelHead h2{font-size:clamp(16px,4.5vw,20px);line-height:1.3}.partyClose.shayariClose{width:44px;height:44px;min-width:44px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;font-size:22px;font-weight:900;line-height:1;background:#fff0f6;color:#d51c69;box-shadow:0 3px 12px #c72a6a20}.shayariClose small{font-size:9px;line-height:1.1}.shayariSearchRow{display:flex;gap:8px;margin-top:9px}.shayariSearchRow input{flex:1;min-width:0}.shayariPlayerWrap{width:100%;aspect-ratio:16/9;margin-top:12px;border-radius:14px;overflow:hidden;background:#17101b}.shayariPlayerWrap iframe{width:100%;height:100%;border:0}.shayariQuoteText{min-height:66px;margin:12px 0 0;padding:15px;border-radius:14px;background:#fff3f8;color:#9e2458;text-align:center;font-size:16px;font-weight:800;line-height:1.8;white-space:pre-wrap}.shayariChatLog{max-height:240px;overflow:auto;padding:10px;margin:10px 0;border:1px solid #f1d1df;border-radius:13px;background:#fffafd;color:#553449;font-size:13px}.shayariChatLog p{margin:5px 0;overflow-wrap:anywhere}.shayariChatSend{display:flex;gap:8px}.shayariChatSend input{flex:1;min-width:0}@media(max-width:360px){.shayariSearchRow{flex-wrap:wrap}.shayariSearchRow button{width:100%}}
-.friendRequestsNotice{margin:10px 0 14px;padding:12px;border:1px solid #e3b84f;border-radius:16px;background:linear-gradient(135deg,#fff8df,#fff);color:#29233a;box-shadow:0 5px 16px #d7a52a22}.friendRequestsNotice .frHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:15px;margin-bottom:9px}.friendRequestsNotice .frCount{background:#e9a928;color:#211500;border-radius:20px;padding:3px 9px;font-size:12px}.friendRequestsNotice .frRow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ecdcae}.friendRequestsNotice .frRow img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f0c65e}.friendRequestsNotice .frInfo{min-width:0;flex:1;font-weight:800}.friendRequestsNotice .frActions{display:flex;gap:6px;flex-wrap:wrap}.friendRequestsNotice .frActions button{padding:7px 10px;font-size:12px;border-radius:10px}.friendRequestsNotice .frEmpty{font-size:13px;color:#766b52}</style>
+.friendRequestsNotice{margin:10px 0 14px;padding:12px;border:1px solid #e3b84f;border-radius:16px;background:linear-gradient(135deg,#fff8df,#fff);color:#29233a;box-shadow:0 5px 16px #d7a52a22}.friendRequestsNotice .frHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:15px;margin-bottom:9px}.friendRequestsNotice .frCount{background:#e9a928;color:#211500;border-radius:20px;padding:3px 9px;font-size:12px}.friendRequestsNotice .frRow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ecdcae}.friendRequestsNotice .frRow img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #f0c65e}.friendRequestsNotice .frInfo{min-width:0;flex:1;font-weight:800}.friendRequestsNotice .frActions{display:flex;gap:6px;flex-wrap:wrap}.friendRequestsNotice .frActions button{padding:7px 10px;font-size:12px;border-radius:10px}.friendRequestsNotice .frEmpty{font-size:13px;color:#766b52}
+/* ChatPro mobile viewport and width recovery */
+html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#app{display:none;width:100%;max-width:760px;min-width:0;margin-left:auto;margin-right:auto}
+#app .page{width:100%;min-width:0;max-width:100%}
+#app img,#app video,#app iframe{max-width:100%}
+#app .bottom{left:0;right:0;transform:none;width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+  #app{width:100%;max-width:100%;min-width:0}
+  #app .topbar,#app .page{width:100%;max-width:100%;min-width:0}
+  #app .page{padding-left:14px;padding-right:14px}
+  #app .bottom{width:100%;max-width:100%;left:0;right:0;transform:none}
+  #app .chatproAdFrame{max-width:100%}
+  #app input,#app select,#app textarea{font-size:16px}
+}
+</style>
 </head>
 <body>
 <div id="splash"><div class="splashBrand"><img src="./icon-512-1.png?v=20261201-hq512" alt="ChatPro logo" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto 12px">ChatPro<small>Talk • Share • Play</small></div></div>
