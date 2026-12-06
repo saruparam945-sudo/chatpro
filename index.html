@@ -243,6 +243,28 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
   #app .story{font-size:12px}
   #app .movieTitle{font-size:14px!important}
 }
+/* Touchscreen mobile sizing override: works even when WebView reports a wide layout viewport. */
+@media (pointer:coarse) and (hover:none){
+  html,body{width:100%!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
+  #app{width:100%!important;max-width:100%!important;min-width:0!important;font-size:16px}
+  #app .topbar,#app .page{width:100%!important;max-width:100%!important;min-width:0!important}
+  #app .page{padding:18px 14px 25px!important}
+  #app .grid,#app .movieGrid,#app .liveGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  #app .topTitle{font-size:20px!important}
+  #app .heading{font-size:25px!important;line-height:1.25}
+  #app .sub{font-size:14px!important}
+  #app .sectionTitle{font-size:17px!important}
+  #app .userName{font-size:15px!important}
+  #app .userMeta,.viewerBadge{font-size:12px!important}
+  #app .cardActions button{font-size:13px!important;padding:10px 6px!important}
+  #app .movieTitle{font-size:15px!important}
+  #app .bottom{width:100%!important;max-width:100%!important;left:0!important;right:0!important;transform:none!important;height:80px!important}
+  #app .bottom button{font-size:12px!important;gap:4px}
+  #app .bottom button strong{font-size:25px!important}
+  #app .iconBtn,#app .connectIcon{width:46px!important;height:46px!important;font-size:24px!important}
+  #app .story{font-size:13px!important;flex-basis:72px}
+  #app .storyCircle{width:64px!important;height:64px!important}
+}
 </style>
 </head>
 <body>
