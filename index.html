@@ -562,6 +562,26 @@ function ensureFirebaseReady(){
  return true;
 }
 var $=function(id){return document.getElementById(id)};
+var signupMode=false;
+var authSubmitButton=$("authSubmit"),switchAuthButton=$("switchAuth");
+if(switchAuthButton)switchAuthButton.addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
+if(authSubmitButton)authSubmitButton.addEventListener("click",async function(){
+ msg("authError","");
+ var email=$("email").value.trim(),password=$("password").value;
+ if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}
+ authSubmitButton.disabled=true;
+ try{
+  ensureFirebaseReady();
+  if(signupMode){
+   var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;
+   if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}
+   var cred=await auth.createUserWithEmailAndPassword(email,password);
+   await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  }else{await auth.signInWithEmailAndPassword(email,password)}
+ }catch(e){msg("authError",e.message||"Login में समस्या हुई。")}
+ finally{authSubmitButton.disabled=false}
+});
+
 var chatproMissedCallIds={};
 var chatproSeenMissedCallIds={};
 function updateChatCallBadge(count){var badge=$("chatCallBadge");if(!badge)return;badge.textContent=count>99?"99+":String(count);badge.style.display=count>0?"inline-flex":"none";}
