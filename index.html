@@ -598,9 +598,11 @@ var signupMode=false;
 $("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
 $("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
 var callRecentsUnsubs=[];
+var callHistoryTimer=null;
 var callHistoryProfileCache={};
 var callHistoryRenderSeq=0;
 function loadCallRecents(){
+  if(callHistoryTimer){clearInterval(callHistoryTimer);callHistoryTimer=null;}
   callRecentsUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
   callRecentsUnsubs=[];
   var host=$("callRecents");
@@ -667,6 +669,10 @@ function loadCallRecents(){
   }
   subscribe("callerUid","caller");
   subscribe("calleeUid","callee");
+  callHistoryTimer=setInterval(function(){
+    var hasPendingMissed=Object.keys(records).some(function(id){var x=records[id];return x.status==="ringing"&&x.calleeUid===me.uid&&x.sortTime&&Date.now()-x.sortTime>30000;});
+    if(hasPendingMissed)render();
+  },5000);
 }
 var blockedUsersCache=[];
 function isBlockedByMe(uid){return !!(uid&&blockedUsersCache.indexOf(uid)>=0)}
