@@ -359,7 +359,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
 <div class="partyLiveRooms"><button class="partyLiveCard" data-party-room="vip"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=720&amp;q=80" alt="Live music room"><span class="partyLiveTag">● LIVE</span><span class="partyLiveMeta"><b>🌹 Rose Family • VIP Lounge</b><small>👥 52.2K · Host is welcoming guests</small></span></button><button class="partyLiveCard" data-party-room="karaoke"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=720&amp;q=80" alt="Karaoke room"><span class="partyLiveTag karaokeTag">♪ KARAOKE</span><span class="partyLiveMeta"><b>🎶 Hindi Karaoke Night</b><small>👥 44.9K · Sing together</small></span></button></div><div class="partyHubNote">✨ लोकप्रिय लाइव रूम • गाएं, जुड़ें और साथ खेलें</div></section>
 
  
- <nav class="bottom"><button class="active" data-page="home"><strong>⌂</strong>Home</button><button data-page="connect"><strong>◎</strong>Connect</button><button data-page="movies"><strong>▣</strong>Live & Movies</button><button data-page="chat"><strong>▤</strong>Chat</button><button data-page="ludo"><strong><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.2 4L12 4l4.8 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14M6 21h12"/></svg></strong>Party &amp; VIP</button></nav>
+ <nav class="bottom"><button class="active" data-page="home"><strong>⌂</strong>Home</button><button data-page="connect"><strong>◎</strong>Connect</button><button data-page="movies"><strong>▣</strong>Live & Movies</button><button data-page="chat" style="position:relative"><strong>▤</strong>Chat<span id="chatCallBadge" style="display:none;position:absolute;top:2px;right:18%;min-width:17px;height:17px;padding:0 4px;align-items:center;justify-content:center;border-radius:12px;background:#d12b58;color:#fff;font-size:10px;font-weight:800;line-height:17px">0</span></button><button data-page="ludo"><strong><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4.2 4L12 4l4.8 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14M6 21h12"/></svg></strong>Party &amp; VIP</button></nav>
 <div id="legacyLudoEngine" hidden><div style="display:flex;align-items:center;justify-content:space-between"><h1 class="heading">Ludo</h1><button id="openLudoGame" class="secondary">🎮 गेम खोलें</button></div><div class="ludoIntro"><div><b>🏆 ChatPro Classic Ludo</b><small>ऑफलाइन 2/4 खिलाड़ी या दोस्तों के साथ ऑनलाइन</small></div><button id="ludoSoundToggle" class="ludoSound" aria-pressed="true">🔊 Sound ON</button></div>
 <div class="ludoRoomBar"><div class="ludoRoomBtns"><button id="ludoCreateRoom" class="ludoOnlineBtn">🌐 Create Room</button><button id="ludoJoinRoom" class="secondary">Join Room</button></div><div class="ludoRoomCode">Room: <b id="ludoRoomCode">ऑफलाइन</b><button id="ludoCopyRoom" class="secondary">Copy</button></div><div id="ludoRoomPlayers" class="ludoRoomPlayers">ऑफलाइन गेम</div></div>
 <div class="ludoVoiceBar"><div id="ludoVoiceAvatars" class="ludoVoiceAvatars"><span class="ludoVoiceAvatar">👑</span><span class="ludoVoiceAvatar">🎤</span><span class="ludoVoiceAvatar">🎧</span><span class="ludoVoiceAvatar">🎮</span><span class="ludoVoiceAvatar">🌟</span><span class="ludoVoiceAvatar">＋</span></div><div class="ludoVoiceText"><b>🎤 6 Live Mic Seats</b><small id="ludoVoiceStatus">दोस्तों के साथ खेलते समय बात करें</small></div><button id="ludoVoiceToggle" class="ludoVoiceBtn">🎤 माइक OFF</button></div>
@@ -572,7 +572,7 @@ function mountChatRectangleAd(){
   frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script></body></html>';
 }
 
-function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){mountChatRectangleAd();initGlobalChat();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
+function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){markChatCallHistoryRead();mountChatRectangleAd();initGlobalChat();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
 document.querySelectorAll(".bottom button").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.page)})});
 function ensureWelcomeBonus(){if(!me||!db)return Promise.resolve();var ref=db.collection("public_profiles").doc(me.uid);return db.runTransaction(async function(tx){var snap=await tx.get(ref),d=snap.exists?(snap.data()||{}):{};if(d.welcomeBonusGranted===true)return;var balance=Number(d.coinBalance);if(!Number.isFinite(balance))balance=0;tx.set(ref,{uid:me.uid,coinBalance:balance+250,welcomeBonusGranted:true,welcomeBonusAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})})}
 var friendRequestLiveUnsubs=[],friendRequestRenderSeq=0,friendRequestLiveRows={};
@@ -597,6 +597,10 @@ function switchMode(signup){$("signupFields").style.display=signup?"block":"none
 var signupMode=false;
 $("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
 $("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
+var chatproMissedCallIds={};
+var chatproSeenMissedCallIds={};
+function updateChatCallBadge(count){var badge=$("chatCallBadge");if(!badge)return;badge.textContent=count>99?"99+":String(count);badge.style.display=count>0?"inline-flex":"none";}
+function markChatCallHistoryRead(){Object.keys(chatproMissedCallIds).forEach(function(id){chatproSeenMissedCallIds[id]=true;});try{if(me)localStorage.setItem("chatpro_seen_missed_calls_"+me.uid,JSON.stringify(Object.keys(chatproSeenMissedCallIds)));}catch(e){}updateChatCallBadge(0);}
 var callRecentsUnsubs=[];
 var callHistoryTimer=null;
 var callHistoryProfileCache={};
@@ -609,11 +613,17 @@ function loadCallRecents(){
   if(!host||!me||!db)return;
   host.innerHTML='<div class="empty">कॉल हिस्ट्री लोड हो रही है...</div>';
   var records={},settled={caller:false,callee:false},activeCallFilter="all";
+  chatproSeenMissedCallIds={};
+  try{var seenIds=JSON.parse(localStorage.getItem("chatpro_seen_missed_calls_"+me.uid)||"[]");seenIds.forEach(function(id){chatproSeenMissedCallIds[id]=true;});}catch(e){}
   async function render(){
     var seq=++callHistoryRenderSeq;
     var rows=Object.keys(records).map(function(id){return records[id]});
     rows.sort(function(a,b){return (b.sortTime||0)-(a.sortTime||0)});
     rows=rows.slice(0,40);
+    chatproMissedCallIds={};
+    var unreadMissed=0;
+    rows.forEach(function(x){var incoming=x.calleeUid===me.uid,missed=x.status==="missed"||(x.status==="ringing"&&incoming&&x.sortTime&&Date.now()-x.sortTime>30000);if(incoming&&missed&&x.id){chatproMissedCallIds[x.id]=true;if(!chatproSeenMissedCallIds[x.id])unreadMissed++;}});
+    updateChatCallBadge(unreadMissed);
     rows=rows.filter(function(x){
       var incoming=x.calleeUid===me.uid,missed=x.status==="missed"||(x.status==="ringing"&&incoming&&x.sortTime&&Date.now()-x.sortTime>30000);
       if(activeCallFilter==="missed")return missed;
@@ -663,7 +673,7 @@ function loadCallRecents(){
           var x=doc.data()||{};
           if(x.roomMode==="couple")return;
           var date=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
-          records[doc.id]={callerUid:x.callerUid||"",calleeUid:x.calleeUid||"",video:x.video===true,status:x.status||"कॉल",when:date?date.toLocaleString():"",sortTime:date?date.getTime():0};
+          records[doc.id]={id:doc.id,callerUid:x.callerUid||"",calleeUid:x.calleeUid||"",video:x.video===true,status:x.status||"कॉल",when:date?date.toLocaleString():"",sortTime:date?date.getTime():0};
         });
         render();
       },function(err){
