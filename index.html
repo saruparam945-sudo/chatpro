@@ -588,7 +588,25 @@ async function renderFriendRequestNotices(){
  for(var i=0;i<rows.length;i++){var p=await db.collection("public_profiles").doc(rows[i].uid).get(),profile=p.exists?p.data()||{}:{};if(seq!==friendRequestRenderSeq)return;html+='<div class="frRow"><img src="'+esc(avatar(profile))+'" alt=""><div class="frInfo">'+esc(profile.name||"ChatPro सदस्य")+'</div><div class="frActions"><button class="primary" data-fr-accept="'+esc(rows[i].collection)+"|"+esc(rows[i].id)+"|"+esc(rows[i].uid)+'">✅ Accept</button><button class="secondary" data-fr-reject="'+esc(rows[i].collection)+"|"+esc(rows[i].id)+'">❌ Reject</button></div></div>'}
  targets.forEach(function(box){box.innerHTML=html;box.style.display="block";box.querySelectorAll("[data-fr-accept]").forEach(function(b){b.onclick=function(){handleFriendRequestAction(b.dataset.frAccept,true,b)}});box.querySelectorAll("[data-fr-reject]").forEach(function(b){b.onclick=function(){handleFriendRequestAction(b.dataset.frReject,false,b)}})});
 }
-async function handleFriendRequestAction(payload,accept,button){var parts=payload.split("|"),col=parts[0],id=parts[1],uid=parts[2];button.disabled=true;try{await db.collection(col).doc(id).update({status:accept?"accepted":"rejected",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});if(accept){var roomId=[me.uid,uid].sort().join("_");await db.collection("rooms").doc(roomId).set({members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});notify("Friend Request स्वीकार हो गई। अब Chat और Call उपलब्ध हैं。")}else notify("Friend Request Reject कर दी गई।");delete friendRequestLiveRows[col+"_"+id];renderFriendRequestNotices();loadChatList()}catch(e){button.disabled=false;notify("Request अपडेट नहीं हुई: "+e.message)}}
+async function handleFriendRequestAction(payload,accept,button){
+ var parts=String(payload||"").split("|"),col=parts[0],id=parts[1],uid=parts[2];
+ if(!me||!["friend_requests","friendRequests"].includes(col)||!id||!uid||uid===me.uid){notify("Friend Request की जानकारी सही नहीं है।");return}
+ button.disabled=true;
+ try{
+  if(accept&&await isBlockedEitherWay(uid)){
+   button.disabled=false;
+   notify("Blocked यूज़र की Friend Request स्वीकार नहीं की जा सकती। पहले Block स्थिति जाँचें।");
+   return;
+  }
+  await db.collection(col).doc(id).update({status:accept?"accepted":"rejected",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  if(accept){
+   var roomId=[me.uid,uid].sort().join("_");
+   await db.collection("rooms").doc(roomId).set({members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+   notify("Friend Request स्वीकार हो गई। अब Chat और Call उपलब्ध हैं।");
+  }else notify("Friend Request Reject कर दी गई।");
+  delete friendRequestLiveRows[col+"_"+id];renderFriendRequestNotices();loadChatList();
+ }catch(e){button.disabled=false;notify("Request अपडेट नहीं हुई: "+e.message)}
+}
 function startApp(user){me=user;window.me=me;window.db=db;window.auth=auth;window.myProfile=myProfile; $("auth").style.display="none";$("app").style.display="block";mountChatproAdFrame("ad-bottom-320","320",320,50);mountChatproSmallBanner("homeSmallAdSlot");mountChatproSmallBanner("connectSmallAdSlot");mountChatproSmallBanner("partySmallAdSlot");resetLudo();ensureWelcomeBonus().catch(function(e){console.warn("Welcome bonus:",e)});loadProfile();refreshAcceptedFriendCache().then(function(){renderUsers(allUsers)});loadOnline();loadMovies();listenFriendRequestsLive();listenIncomingCalls();loadCallRecents();loadChatList();window.dispatchEvent(new Event("chatpro-user-ready"))}
 function showAuth(){ window.db=db;window.auth=auth;window.me=me;$("app").style.display="none";$("auth").style.display="flex" }
 function switchMode(signup){$("signupFields").style.display=signup?"block":"none";$("authSubmit").textContent=signup?"Create account":"Login";$("switchText").textContent=signup?"Already have an account?":"नया अकाउंट बनाना है?";$("switchAuth").textContent=signup?"Login":"Sign Up";$("password").autocomplete=signup?"new-password":"current-password"}
