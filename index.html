@@ -1221,7 +1221,7 @@ auth.onAuthStateChanged(function(user){if(user){startApp(user);db.collection("pu
 (function(){
  var el=function(id){return document.getElementById(id)},micStream=null,lyricTimer=null,lyricIndex=0,partyRoomRef=null,seatUnsub=null,msgUnsub=null,profileInviteUnsub=null,matchTimer=null,partyPeers={},partyPeerUnsubs=[],mySeat=-1,pkTeam="a",roomClosing=false; let viewerUnsub=null,requestUnsub=null,viewerRef=null,roomRequestCache=[];
  function open(id){var x=el(id);if(x){x.classList.add("show");if(x.classList.contains("partyOverlay")&&!window.__chatproRoomHistory){history.pushState({chatproRoom:id},"","#"+id);window.__chatproRoomHistory=id}}}
- function close(id){var x=el(id);if(x)x.classList.remove("show");if(id==="partyVip")cleanupPartyRoom();if(x&&x.classList.contains("partyOverlay")){window.__chatproRoomHistory=null;if(location.hash==="#"+id)history.replaceState({},"",location.pathname+location.search)}}
+ function close(id){var x=el(id);if(x)x.classList.remove("show");if(id==="partyVip")cleanupPartyRoom();if(id==="partyKaraoke"){if(lyricTimer){clearInterval(lyricTimer);lyricTimer=null}var kf=el("karaokeYouTubeFrame");if(kf)kf.src="about:blank";var kp=el("karaokeTunePlayer");if(kp)kp.style.display="none"}if(id==="partyQuickMatch"){if(matchTimer){clearTimeout(matchTimer);matchTimer=null}}if(x&&x.classList.contains("partyOverlay")){window.__chatproRoomHistory=null;if(location.hash==="#"+id)history.replaceState({},"",location.pathname+location.search)}}
  document.querySelectorAll("[data-party-close]").forEach(function(b){b.addEventListener("click",function(){close(b.dataset.partyClose)})});
  var tracks=[["म्हारी धरती री खुशबू, मन में रंग सजाए","ढोलक री थाप पे, सपनां पंख लगाए","आओ मिल गाएं, सुर में सुर मिलाएं","रेत के धोरों में, चंदा मुस्काए"],["चाँदनी रात में, सपनों की बात है","धीमे से गुनगुनाए, दिल के जज़्बात हैं","चल साथ चलें, नई राह बनाएं","तारों के नीचे, गीत सजाएं"],["पधारो सा म्हारे आंगणे, खुशियों के दीप जलें","मोरपंखी इन राहों में, अपनेपन के रंग खिलें","केसरिया सी शाम है, ढोल की मीठी तान","मिलकर आज मनाएं, अपना प्यारा राजस्थान"]];
  function lyrics(){var box=el("rollingLyrics");if(!box)return;box.innerHTML=tracks[Number(el("karaokeTrack").value)||0].map(function(line,i){return '<div class="lyricLine '+(i===lyricIndex?'active':'')+'">'+line+'</div>'}).join("")}
@@ -1809,50 +1809,7 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 
 })();
 </script>
-<script>
-(function(){
-  function exitOverlay(){
-    document.querySelectorAll('.partyOverlay').forEach(function(el){
-      el.querySelectorAll('iframe').forEach(function(ifr){ ifr.src = ''; });
-      el.style.display = 'none';
-      el.classList.remove('active','open','show');
-    });
-    var stage = document.getElementById('watchPartyStage');
-    if(stage) stage.style.display = 'none';
-    var sp = document.getElementById('screenParty');
-    if(sp) sp.style.display = 'block';
-  }
 
-  // Keep the Firestore-backed Watch Party seat handler defined in the main room logic.
-
-  document.addEventListener('click', function(e){
-    if(e.target.closest('#watchPartyClose') || e.target.closest('.partyClose')){
-      e.preventDefault(); e.stopImmediatePropagation();
-      exitOverlay();
-    }
-    if(e.target.closest('#watchPartySend')){
-      e.preventDefault(); e.stopImmediatePropagation();
-      var inp = document.getElementById('watchPartyChatInput');
-      var log = document.getElementById('watchPartyChatLog');
-      if(inp && log && inp.value.trim() !== ''){
-        var uname = (window.auth && auth.currentUser) ? (auth.currentUser.displayName || auth.currentUser.email.split('@')) : 'आप (Host)';
-        var msg = document.createElement('p');
-        msg.style.margin = '4px 0';
-        msg.innerHTML = '<b style="color:#d61f69">' + uname + ':</b> ' + inp.value.trim();
-        log.appendChild(msg);
-        log.scrollTop = log.scrollHeight;
-        inp.value = '';
-      }
-    }
-  }, true);
-
-  history.pushState({cpRoot:1}, '');
-  window.addEventListener('popstate', function(){
-    exitOverlay();
-    history.pushState({cpRoot:1}, '');
-  });
-})();
-      </script>
   
   
   
