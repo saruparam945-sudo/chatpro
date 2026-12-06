@@ -935,7 +935,30 @@ document.querySelectorAll("[data-share-chatpro]").forEach(function(button){
 });
 async function claimCoins(amount,reason){if(!me||!db)return;try{var ref=db.collection("public_profiles").doc(me.uid);await db.runTransaction(async function(tx){var snap=await tx.get(ref),d=snap.exists?(snap.data()||{}):{},balance=Number(d.coinBalance);if(!Number.isFinite(balance))balance=0;tx.set(ref,{coinBalance:balance+amount,coinUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})});if(myProfile)myProfile.coinBalance=Number(myProfile.coinBalance||0)+amount;var logSaved=true;await db.collection("transactions").add({userUid:me.uid,type:"coin_demo_credit",title:"Demo Pack",amount:"+"+amount+" Coins",coinAmount:amount,reason:reason||"demo-pack",createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(e){logSaved=false;console.warn("Coin history save failed:",e)});msg("coinScreenBalance",Number(myProfile&&myProfile.coinBalance||0));msg("coinCount",Number(myProfile&&myProfile.coinBalance||0));msg("profileCoins",Number(myProfile&&myProfile.coinBalance||0));loadTransactions();notify(logSaved?amount+" डेमो कॉइन्स जोड़े गए।":amount+" डेमो कॉइन्स जुड़े, लेकिन हिस्ट्री सेव नहीं हुई।")}catch(e){notify("कॉइन्स अपडेट नहीं हुए: "+e.message)}}
 $("headerCoinWallet").onclick=openCoins;
-document.querySelectorAll("[data-demo-coins]").forEach(function(b){b.onclick=function(){claimCoins(Number(b.dataset.demoCoins),"demo-pack")}});
+document.querySelectorAll("[data-demo-coins]").forEach(function(b){
+  b.onclick=async function(){
+    if(b.disabled||!me||!db)return;
+    var amount=Number(b.dataset.demoCoins);
+    if([50,100,250,500,1000].indexOf(amount)<0)return;
+    b.disabled=true;
+    var oldText=b.innerHTML;
+    try{
+      var snap=await db.collection("public_profiles").doc(me.uid).get();
+      var data=snap.exists?(snap.data()||{}):{};
+      var current=Number(data.coinBalance);
+      if(!Number.isFinite(current))current=0;
+      var next=current+amount;
+      var message="डेमो कॉइन पैक की पुष्टि\\n\\nमौजूदा बैलेंस: "+current+" Coins\\nडेमो पैक: +"+amount+" Coins\\nपैक जोड़ने के बाद बैलेंस: "+next+" Coins\\n\\nयह केवल DEMO है। कोई असली भुगतान या खरीद नहीं होगी। क्या आप डेमो कॉइन्स जोड़ना चाहते हैं?";
+      if(window.confirm(message))await claimCoins(amount,"demo-pack");
+    }catch(e){
+      console.warn("Demo pack confirmation:",e);
+      notify("मौजूदा कॉइन बैलेंस नहीं पढ़ सके। कृपया दोबारा कोशिश करें।");
+    }finally{
+      b.disabled=false;
+      b.innerHTML=oldText;
+    }
+  };
+});
 $("openWallet").onclick=openWallet;$("openCoins").onclick=openCoins;
 $("profileDrawerOpen").onclick=function(){openOverlay("drawer")};
 $("roomCreateOpen").onclick=function(){msg("onlineCount",document.querySelectorAll("#connectUsers .userCard").length);openOverlay("roomCreatePanel")};
