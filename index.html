@@ -922,7 +922,7 @@ async function openChat(uid){
   snap.docs.slice().reverse().forEach(function(d){
    var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;
    var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");
-   var body=document.createElement("div");if(m.text)body.textContent=m.text;if(m.imageData&&/^data:image\\/(jpeg|png|webp|gif);base64,/i.test(m.imageData)){var photo=document.createElement("img");photo.src=m.imageData;photo.alt="送ी गई फोटो";photo.loading="lazy";photo.style.cssText="display:block;max-width:min(100%,260px);max-height:320px;object-fit:contain;border-radius:12px;margin:3px 0";body.appendChild(photo)}div.appendChild(body);
+   var body=document.createElement("div");if(m.text)body.textContent=m.text;if(m.imageData&&/^data:image\/(jpeg|png|webp|gif);base64,/i.test(m.imageData)){var photo=document.createElement("img");photo.src=m.imageData;photo.alt="送ी गई फोटो";photo.loading="lazy";photo.style.cssText="display:block;max-width:min(100%,260px);max-height:320px;object-fit:contain;border-radius:12px;margin:3px 0";body.appendChild(photo)}div.appendChild(body);
    var meta=document.createElement("small");meta.style.cssText="display:block;margin-top:4px;font-size:10px;opacity:.7;text-align:right";
    meta.textContent=(m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleTimeString("hi-IN",{hour:"2-digit",minute:"2-digit"}):"")+(m.senderId===me.uid?privateChatReceiptLabel(m):"");
    div.appendChild(meta);$("chatMessages").appendChild(div);
