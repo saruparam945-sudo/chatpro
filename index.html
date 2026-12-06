@@ -856,9 +856,11 @@ async function closeWatchParty(){chatproStopAllLocalMedia();var leavingRef=watch
 $("watchPartyClose").onclick=closeWatchParty;
 /* Mobile Back: close the active room before navigating away. */
 window.addEventListener("popstate",function(){
- var wp=document.getElementById("watchPartyRoom"),tod=document.getElementById("partyTod");
+ var wp=document.getElementById("watchPartyRoom"),tod=document.getElementById("partyTod"),couple=document.getElementById("coupleChatRoom"),shayari=document.getElementById("shayariMehfil");
  if(wp&&wp.classList.contains("show")){closeWatchParty();return}
  if(tod&&tod.classList.contains("show")){todLeave();return}
+ if(couple&&couple.classList.contains("show")){closeCoupleChat();return}
+ if(shayari&&shayari.classList.contains("show")){var shayariClose=document.getElementById("shayariClose");if(shayariClose)shayariClose.click();else close("shayariMehfil");return}
  var ludo=document.getElementById("liveLudoRoom");
  if(ludo&&ludo.classList.contains("show")){var x=document.getElementById("liveLudoClose");if(x)x.click();else ludo.classList.remove("show");return}
  var rooms=document.querySelectorAll(".partyOverlay.show");
