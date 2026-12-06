@@ -1472,7 +1472,7 @@ var pendingCallUid=null,pendingCallVideo=false;function showCallSheet(uid){pendi
  await scan("friend_requests");await scan("friendRequests");
  try{var f=await db.collection("friends").where("uid","==",me.uid).get();f.forEach(function(d){var x=d.data()||{};add(x.friendUid||x.otherUid||x.toUid||x.userId)})}catch(e){errors.push("friends")}
  try{var rooms=await db.collection("rooms").where("members","array-contains",me.uid).get();rooms.forEach(function(d){var x=d.data()||{};if(x.roomType==="private"&&Array.isArray(x.members))x.members.forEach(function(u){add(u)})})}catch(e){errors.push("rooms")}
- var uids=Object.keys(found).filter(function(u){return !pendingCallUid||pendingCallUid===u});
+ var uids=[];for(var candidateUid of Object.keys(found)){if((!pendingCallUid||pendingCallUid===candidateUid)&&!(await isBlockedEitherWay(candidateUid)))uids.push(candidateUid)}
  if(!uids.length){$("callFriendChoices").innerHTML='<div class="empty">'+(errors.length?'स्वीकृत दोस्तों की सूची पढ़ने की अनुमति नहीं है। Firestore Rules में friends/friend_requests/rooms read access जाँचें।':'कॉल के लिए पहले किसी दोस्त की Friend Request स्वीकार होनी चाहिए।')+'</div>';return}
  var html="";for(var i=0;i<uids.length;i++){var u=uids[i],p={};try{var d=await db.collection("public_profiles").doc(u).get();p=d.exists?d.data()||{}:{}}catch(e){}html+='<div class="friendChoice"><span>👤 '+esc(p.name||"मित्र")+'</span><button class="secondary" data-call-friend="'+esc(u)+'">चुनें</button></div>'}
  $("callFriendChoices").innerHTML='<div class="sectionTitle">किस दोस्त को कॉल करें?</div>'+html;
