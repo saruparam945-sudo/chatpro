@@ -1021,7 +1021,58 @@ function initGlobalChat(){
  globalPollUnsub=votesRef.where("date","==",today).onSnapshot(function(snap){var counts={song:0,movie:0,chat:0},total=0,myVote=null;snap.forEach(function(d){var v=d.data()||{};if(counts[v.option]!==undefined){counts[v.option]++;total++;if(d.id===me.uid)myVote=v.option}});var labels={song:"🎤 गाना गाना",movie:"🎬 मूवी देखना",chat:"💬 गपशप करना"};$("dailyPollResults").innerHTML=Object.keys(counts).map(function(k){var pct=total?Math.round(counts[k]*100/total):0;return '<div><b>'+labels[k]+'</b> · '+pct+'% ('+counts[k]+')</div><div class="pollBar"><span style="width:'+pct+'%"></span></div>'}).join("")+'<small>कुल वोट: '+total+(myVote?' · आपका वोट दर्ज है':'')+'</small>';document.querySelectorAll("[data-poll-option]").forEach(function(b){b.disabled=!!myVote;b.classList.toggle("active",b.dataset.pollOption===myVote)})},function(err){$("dailyPollResults").textContent="Poll लोड नहीं हुआ: Firestore Rules में poll votes की अनुमति जाँचें।";console.warn("Daily poll:",err)});
  document.querySelectorAll("[data-poll-option]").forEach(function(b){b.onclick=function(){votesRef.doc(me.uid+"_"+today).set({uid:me.uid,option:b.dataset.pollOption,date:today,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(e){notify("वोट सेव नहीं हुआ: "+e.message)})}});
 }
-async function loadChatList(){var ids=[];try{for(var col of ["friend_requests","friendRequests"]){var snap=await db.collection(col).where("status","==","accepted").get();snap.forEach(function(d){var x=d.data()||{},a=x.senderUid||x.fromUid,b=x.receiverUid||x.toUid;if(a===me.uid&&b)ids.push(b);else if(b===me.uid&&a)ids.push(a)})}}catch(e){console.warn("friend request list:",e);try{var rooms=await db.collection("rooms").where("members","array-contains",me.uid).get();rooms.forEach(function(d){var x=d.data()||{};if(x.roomType==="private"&&Array.isArray(x.members))x.members.forEach(function(u){if(u!==me.uid)ids.push(u)})})}catch(roomErr){console.warn("rooms fallback:",roomErr);$("chatList").innerHTML='<div class="empty">आपकी चैट लिस्ट पढ़ने की अनुमति नहीं है। Firestore Rules में friend_requests/friendRequests/rooms read access जाँचें।</div>';return}}ids=[...new Set(ids)];if(!ids.length){$("chatList").innerHTML='<div class="empty">अभी कोई स्वीकृत दोस्त नहीं। Find Friend से दोस्त खोजें।</div>';return}var docs=await Promise.all(ids.map(async function(uid){if(userMap[uid])return userMap[uid];try{var d=await db.collection("public_profiles").doc(uid).get();if(d.exists){var p=d.data()||{};return {uid:uid,name:p.name||"ChatPro सदस्य",city:p.city||"",language:p.language||"",photoURL:p.photoURL||""}}}catch(e){}return {uid:uid,name:"ChatPro सदस्य",photoURL:""}}));$("chatList").innerHTML=docs.map(function(p){return '<div class="chatItem" data-open="'+esc(p.uid)+'"><img src="'+esc(avatar(p))+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover"><span><b>'+esc(p.name)+'</b><small style="display:block;color:#87909d">'+esc(p.city)+' • '+esc(p.language)+'</small></span></div>'}).join("");document.querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){openChat(b.dataset.open)}})}
+var privateChatListToken=0;
+async function loadChatList(){
+ if(!me||!db)return;
+ var listToken=++privateChatListToken,ownerUid=me.uid,ids=[],requestReads=0,historyRead=false;
+ await Promise.all(["friend_requests","friendRequests"].map(async function(col){
+  try{
+   var snap=await db.collection(col).where("status","==","accepted").get();
+   requestReads++;
+   snap.forEach(function(d){
+    var x=d.data()||{},a=x.senderUid||x.fromUid,b=x.receiverUid||x.toUid;
+    if(a===ownerUid&&b&&b!==ownerUid)ids.push(b);
+    else if(b===ownerUid&&a&&a!==ownerUid)ids.push(a);
+   });
+  }catch(e){console.warn("Friend request list ("+col+"):",e)}
+ }));
+ try{
+  var rooms=await db.collection("rooms").where("members","array-contains",ownerUid).get();
+  historyRead=true;
+  rooms.forEach(function(d){
+   var x=d.data()||{};
+   if(x.roomType==="private"&&Array.isArray(x.members))
+    x.members.forEach(function(uid){if(uid&&uid!==ownerUid)ids.push(uid)});
+  });
+ }catch(e){console.warn("Private chat history:",e)}
+ if(listToken!==privateChatListToken||!me||me.uid!==ownerUid)return;
+ ids=[...new Set(ids)];
+ var allowed=await Promise.all(ids.map(async function(uid){try{return await isBlockedEitherWay(uid)?null:uid}catch(e){return null}}));
+ ids=allowed.filter(Boolean);
+ if(listToken!==privateChatListToken||!me||me.uid!==ownerUid)return;
+ if(!ids.length){
+  $("chatList").innerHTML=(!requestReads&&!historyRead)
+   ?'<div class="empty">आपकी चैट लिस्ट पढ़ी नहीं जा सकी। Firestore Rules की read अनुमति जाँचें।</div>'
+   :'<div class="empty">अभी कोई स्वीकृत दोस्त नहीं। Find Friend से दोस्त खोजें।</div>';
+  return;
+ }
+ var docs=await Promise.all(ids.map(async function(uid){
+  if(userMap[uid])return userMap[uid];
+  try{
+   var d=await db.collection("public_profiles").doc(uid).get();
+   if(d.exists){
+    var p=d.data()||{};
+    return {uid:uid,name:p.name||"ChatPro सदस्य",city:p.city||"",language:p.language||"",photoURL:p.photoURL||""};
+   }
+  }catch(e){console.warn("Chat profile unavailable:",uid,e)}
+  return {uid:uid,name:"ChatPro सदस्य",photoURL:""};
+ }));
+ if(listToken!==privateChatListToken||!me||me.uid!==ownerUid)return;
+ $("chatList").innerHTML=docs.map(function(p){
+  return '<div class="chatItem" data-open="'+esc(p.uid)+'"><img src="'+esc(avatar(p))+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover"><span><b>'+esc(p.name)+'</b><small style="display:block;color:#87909d">'+esc(p.city||"")+' • '+esc(p.language||"")+'</small></span></div>';
+ }).join("");
+ $("chatList").querySelectorAll("[data-open]").forEach(function(b){b.onclick=function(){openChat(b.dataset.open)}});
+}
 $("chatPage").addEventListener("click",function(){loadChatList()});
 var MOVIE_RSS_CHANNELS=[{"id":"UCeT3qfOyeMOgRcBhzF4xA7Q","name":"Drama Central - Hindi","trustedHindiDubbed":true},{"id":"UC2lLHs_L-bVRaJvaKLP7gXA","name":"Dyar Entertainment","trustedHindiDubbed":true},{"id":"UCPq5WYTfdvimNtliUDwNI3Q","name":"World Movies Local Hindi","trustedHindiDubbed":true},{"id":"UCWpl0xU2QoCilabHBfT0YBQ","name":"CCAP Hindi","trustedHindiDubbed":true},{"id":"UCqNZfgKhq6aQgyHX0G1rimA","name":"Divya Drishti TV Hindi","trustedHindiDubbed":true}];
 var movieLoadSequence=0,movieSearchTerm="";
