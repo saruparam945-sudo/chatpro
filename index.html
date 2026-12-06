@@ -341,7 +341,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
  <div class="authCard"><div class="brand"><img src="./icon-512-1.png?v=20261201-hq512" alt="ChatPro logo" style="width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 8px">ChatPro</div><p>अपने दोस्तों से सुरक्षित रूप से जुड़ें</p>
  <div id="signupFields" style="display:none"><input id="name" class="field" placeholder="आपका नाम"><input id="city" class="field" placeholder="शहर"><select id="state" class="field"><option value="">राज्य चुनें</option><option>Rajasthan</option><option>Gujarat</option><option>Delhi</option><option>Haryana</option><option>Punjab</option><option>Maharashtra</option><option>Uttar Pradesh</option><option>Other</option></select><select id="language" class="field"><option>हिन्दी</option><option>राजस्थानी</option><option>हरियाणवी</option><option>भोजपुरी</option><option>पंजाबी</option><option>मराठी</option><option>English</option></select></div>
  <input id="email" class="field" type="email" autocomplete="email" placeholder="Email"><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Password (कम से कम 6 अक्षर)">
- <button id="authSubmit" class="primary">Login</button><div class="switchLine"><span id="switchText">नया अकाउंट बनाना है?</span> <button id="switchAuth">Sign Up</button></div><div id="authError" class="status"></div></div>
+ <button type="button" id="authSubmit" class="primary">Login</button><div class="switchLine"><span id="switchText">नया अकाउंट बनाना है?</span> <button type="button" id="switchAuth">Sign Up</button></div><div id="authError" class="status"></div></div>
 </section>
 <main id="app">
  <header class="topbar"><div class="topLeft"><button class="iconBtn" id="openProfile" aria-label="Profile"><img id="topAvatar" class="avatar" alt="avatar" src=""></button><button type="button" class="coin" id="headerCoinWallet" style="border:0;background:transparent;cursor:pointer">🪙 <span id="coinCount">0</span></button><button type="button" id="headerDailyBonus" class="secondary" style="padding:6px 9px;font-size:11px">🪙 Wallet</button></div><div class="topTitle" id="topTitle">Home</div><button class="iconBtn" id="openDrawer" aria-label="Menu">≡</button></header>
@@ -562,78 +562,6 @@ function ensureFirebaseReady(){
  return true;
 }
 var $=function(id){return document.getElementById(id)};
-function msg(id,text){var el=$(id);if(el)el.textContent=text}
-function esc(v){return String(v||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function avatar(p){if(p&&p.photoURL&&/^https?:|^data:image\//i.test(p.photoURL))return p.photoURL;var seed=String(p&& (p.uid||p.username||p.name)||"chatpro"),n=0;for(var i=0;i<seed.length;i++)n=(n*31+seed.charCodeAt(i))>>>0;var colors=["#ff8eb7","#8c79ed","#4cb8ba","#f2b84b","#69a7e8","#e87c65"],bg=colors[n%colors.length];var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#fff0"/></linearGradient></defs><rect width="100" height="100" rx="50" fill="'+bg+'"/><circle cx="50" cy="43" r="23" fill="#ffd9bd"/><path d="M26 43Q22 12 51 14Q80 14 75 47L68 34Q51 23 32 37Z" fill="#30263d"/><path d="M15 100Q17 65 50 65Q83 65 85 100" fill="#fff"/><circle cx="42" cy="45" r="2.8" fill="#30263d"/><circle cx="59" cy="45" r="2.8" fill="#30263d"/><path d="M43 55Q50 61 58 55" fill="none" stroke="#c56c72" stroke-width="2.5" stroke-linecap="round"/></svg>';return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg)}
-var appDialogResolve=null;
-function showAppDialog(title,message,extra,confirmMode){$("appDialogTitle").textContent=title||"सूचना";$("appDialogMessage").textContent=message||"";$("appDialogExtra").innerHTML=extra||"";$("appDialogCancel").style.display=confirmMode?"block":"none";$("appDialog").style.display="flex";return new Promise(function(resolve){appDialogResolve=resolve})}
-function notify(text){showAppDialog("ChatPro सूचना",String(text||""))}
-function appConfirm(text,title){return showAppDialog(title||"पुष्टि करें",String(text||""),"",true)}
-$("appDialogOk").onclick=function(){var r=appDialogResolve;appDialogResolve=null;$("appDialog").style.display="none";if(r)r(true)};
-$("appDialogCancel").onclick=function(){var r=appDialogResolve;appDialogResolve=null;$("appDialog").style.display="none";if(r)r(false)};
-$("appDialog").addEventListener("click",function(e){if(e.target===$("appDialog"))$("appDialogCancel").click()});
-function chooseAppLanguage(){var opts=["हिन्दी","राजस्थानी","हरियाणवी","भोजपुरी","पंजाबी","मराठी"],extra='<select id="appDialogSelect" class="field">'+opts.map(function(x){return '<option>'+x+'</option>'}).join("")+'</select>';return showAppDialog("ऐप भाषा चुनें","अपनी पसंदीदा भाषा चुनें।",extra,true).then(function(ok){return ok?$("appDialogSelect").value:null})}
-
-function mountChatRectangleAd(){
-  var host=document.getElementById("chatRectangleAdFrame");
-  if(!host)return;
-  /* Rebuild Chat banner with the same Adsterra srcdoc payload used by DP and Watch Party. */
-  host.innerHTML="";
-  host.style.cssText="width:300px;height:250px;min-height:250px;margin:0 auto;display:flex;align-items:center;justify-content:center;overflow:hidden";
-  var frame=document.createElement("iframe");
-  frame.width="300";
-  frame.height="250";
-  frame.title="Sponsored Adsterra 300x250";
-  frame.style.cssText="width:300px;height:250px;max-width:100%;display:block;border:0";
-  frame.setAttribute("sandbox","allow-scripts allow-same-origin");
-  frame.setAttribute("scrolling","no");
-  host.appendChild(frame);
-  frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script></body></html>';
-}
-
-function setPage(name){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});$(name+"Page").classList.add("active");document.querySelectorAll(".bottom button").forEach(function(b){b.classList.toggle("active",b.dataset.page===name)});msg("topTitle",name==="movies"?"Movies & Drama":name==="ludo"?"Party & VIP":name.charAt(0).toUpperCase()+name.slice(1));if(name==="movies"){mountChatproAdFrame("movieAdFrames","300",300,250);loadMovies();}if(name==="chat"){markChatCallHistoryRead();mountChatRectangleAd();loadChatList();}if(name==="ludo"&&ludo&&ludo.done){$("ludoSponsoredSlot").style.display="block";mountChatproAdFrame("ludoAdFrames","300",300,250)}}
-document.querySelectorAll(".bottom button").forEach(function(b){b.addEventListener("click",function(){setPage(b.dataset.page)})});
-function ensureWelcomeBonus(){return Promise.resolve()}
-var friendRequestLiveUnsubs=[],friendRequestRenderSeq=0,friendRequestLiveRows={};
-function listenFriendRequestsLive(){
- friendRequestLiveUnsubs.forEach(function(u){try{u()}catch(e){}});friendRequestLiveUnsubs=[];friendRequestLiveRows={};if(!me||!db)return;
- ["friend_requests","friendRequests"].forEach(function(col){var unsub=db.collection(col).where("status","==","pending").onSnapshot(function(snap){
-  snap.forEach(function(doc){var d=doc.data()||{},to=d.receiverUid||d.toUid,from=d.senderUid||d.fromUid;if(to===me.uid&&from&&from!==me.uid)friendRequestLiveRows[col+"_"+doc.id]={id:doc.id,collection:col,uid:from,data:d}});
-  Object.keys(friendRequestLiveRows).forEach(function(k){if(k.indexOf(col+"_")===0&&!snap.docs.some(function(x){return x.id===friendRequestLiveRows[k].id}))delete friendRequestLiveRows[k]});renderFriendRequestNotices();
- },function(err){console.warn("Friend request listener ("+col+"):",err)});friendRequestLiveUnsubs.push(unsub)});
-}
-async function renderFriendRequestNotices(){
- var seq=++friendRequestRenderSeq,rows=Object.keys(friendRequestLiveRows).map(function(k){return friendRequestLiveRows[k]}),unique={};rows.forEach(function(r){unique[r.uid]=r});rows=Object.keys(unique).map(function(k){return unique[k]});
- var targets=[$("homeFriendRequests"),$("chatFriendRequests")].filter(Boolean);if(!rows.length){targets.forEach(function(box){box.style.display="none";box.innerHTML=""});return}
- var html='<div class="frHead"><span>🔔 Friend Requests</span><span class="frCount">'+rows.length+' नई</span></div>';
- for(var i=0;i<rows.length;i++){var p=await db.collection("public_profiles").doc(rows[i].uid).get(),profile=p.exists?p.data()||{}:{};if(seq!==friendRequestRenderSeq)return;html+='<div class="frRow"><img src="'+esc(avatar(profile))+'" alt=""><div class="frInfo">'+esc(profile.name||"ChatPro सदस्य")+'</div><div class="frActions"><button class="primary" data-fr-accept="'+esc(rows[i].collection)+"|"+esc(rows[i].id)+"|"+esc(rows[i].uid)+'">✅ Accept</button><button class="secondary" data-fr-reject="'+esc(rows[i].collection)+"|"+esc(rows[i].id)+'">❌ Reject</button></div></div>'}
- targets.forEach(function(box){box.innerHTML=html;box.style.display="block";box.querySelectorAll("[data-fr-accept]").forEach(function(b){b.onclick=function(){handleFriendRequestAction(b.dataset.frAccept,true,b)}});box.querySelectorAll("[data-fr-reject]").forEach(function(b){b.onclick=function(){handleFriendRequestAction(b.dataset.frReject,false,b)}})});
-}
-async function handleFriendRequestAction(payload,accept,button){
- var parts=String(payload||"").split("|"),col=parts[0],id=parts[1],uid=parts[2];
- if(!me||!["friend_requests","friendRequests"].includes(col)||!id||!uid||uid===me.uid){notify("Friend Request की जानकारी सही नहीं है।");return}
- button.disabled=true;
- try{
-  if(accept&&await isBlockedEitherWay(uid)){
-   button.disabled=false;
-   notify("Blocked यूज़र की Friend Request स्वीकार नहीं की जा सकती। पहले Block स्थिति जाँचें।");
-   return;
-  }
-  await db.collection(col).doc(id).update({status:accept?"accepted":"rejected",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  if(accept){
-   var roomId=[me.uid,uid].sort().join("_");
-   await db.collection("rooms").doc(roomId).set({members:[me.uid,uid],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-   notify("Friend Request स्वीकार हो गई। अब Chat और Call उपलब्ध हैं।");
-  }else notify("Friend Request Reject कर दी गई।");
-  delete friendRequestLiveRows[col+"_"+id];renderFriendRequestNotices();loadChatList();
- }catch(e){button.disabled=false;notify("Request अपडेट नहीं हुई: "+e.message)}
-}
-function startApp(user){me=user;window.me=me;window.db=db;window.auth=auth;window.myProfile=myProfile; $("auth").style.display="none";$("app").style.display="block";mountChatproAdFrame("ad-bottom-320","320",320,50);mountChatproSmallBanner("homeSmallAdSlot");mountChatproSmallBanner("connectSmallAdSlot");mountChatproSmallBanner("partySmallAdSlot");resetLudo();ensureWelcomeBonus().catch(function(e){console.warn("Welcome bonus:",e)});loadProfile();refreshAcceptedFriendCache().then(function(){renderUsers(allUsers)});loadOnline();loadMovies();listenFriendRequestsLive();listenIncomingCalls();loadCallRecents();loadChatList();window.dispatchEvent(new Event("chatpro-user-ready"))}
-function showAuth(){ window.db=db;window.auth=auth;window.me=me;$("app").style.display="none";$("auth").style.display="flex" }
-function switchMode(signup){$("signupFields").style.display=signup?"block":"none";$("authSubmit").textContent=signup?"Create account":"Login";$("switchText").textContent=signup?"Already have an account?":"नया अकाउंट बनाना है?";$("switchAuth").textContent=signup?"Login":"Sign Up";$("password").autocomplete=signup?"new-password":"current-password"}
-var signupMode=false;
-$("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
-$("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{ensureFirebaseReady();if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
 var chatproMissedCallIds={};
 var chatproSeenMissedCallIds={};
 function updateChatCallBadge(count){var badge=$("chatCallBadge");if(!badge)return;badge.textContent=count>99?"99+":String(count);badge.style.display=count>0?"inline-flex":"none";}
