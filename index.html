@@ -598,6 +598,8 @@ var signupMode=false;
 $("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
 $("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
 var callRecentsUnsubs=[];
+var callHistoryProfileCache={};
+var callHistoryRenderSeq=0;
 function loadCallRecents(){
   callRecentsUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
   callRecentsUnsubs=[];
@@ -605,22 +607,50 @@ function loadCallRecents(){
   if(!host||!me||!db)return;
   host.innerHTML='<div class="empty">कॉल हिस्ट्री लोड हो रही है...</div>';
   var records={},settled={caller:false,callee:false};
-  function render(){
+  async function render(){
+    var seq=++callHistoryRenderSeq;
     var rows=Object.keys(records).map(function(id){return records[id]});
     rows.sort(function(a,b){return (b.sortTime||0)-(a.sortTime||0)});
     rows=rows.slice(0,40);
-    host.innerHTML=rows.map(function(x){
-      return '<div class="recentRow">'+(x.video?"📹":"📞")+' कॉल • '+esc(x.status||"")+' <small>'+esc(x.when||"")+'</small></div>';
-    }).join("")||(settled.caller&&settled.callee?'<div class="empty">अभी कोई कॉल हिस्ट्री नहीं है।</div>':'<div class="empty">कॉल हिस्ट्री लोड हो रही है...</div>');
+    var cards=[];
+    for(var i=0;i<rows.length;i++){
+      var x=rows[i],otherUid=x.callerUid===me.uid?x.calleeUid:x.callerUid;
+      var profile=callHistoryProfileCache[otherUid];
+      if(!profile&&otherUid){
+        try{var ps=await db.collection("public_profiles").doc(otherUid).get();profile=ps.exists?ps.data()||{}:{}}
+        catch(e){profile={}}
+        callHistoryProfileCache[otherUid]=profile;
+      }
+      if(seq!==callHistoryRenderSeq)return;
+      var status=x.status||"कॉल",isIncoming=x.calleeUid===me.uid;
+      if(status==="ringing"&&isIncoming&&x.sortTime&&Date.now()-x.sortTime>30000)status="missed";
+      var statusText=status==="answered"?(isIncoming?"आने वाली कॉल • Received":"Outgoing • Connected"):
+        status==="missed"?(isIncoming?"Missed Call":"कॉल का जवाब नहीं मिला"):
+        status==="declined"?(isIncoming?"आपने कॉल अस्वीकार की":"कॉल अस्वीकार हुई"):
+        status==="blocked"?"Blocked":
+        status==="ended"?"कॉल समाप्त":
+        status==="ringing"?"कॉल जा रही है…":status;
+      var safeName=esc(profile.name||"ChatPro सदस्य");
+      var photo=esc(avatar(profile));
+      cards.push('<div class="recentRow" style="display:flex;align-items:center;gap:9px;padding:10px 2px;border-bottom:1px solid var(--line)"><img src="'+photo+'" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0"><div style="min-width:0;flex:1"><b style="display:block;overflow-wrap:anywhere">'+safeName+'</b><small style="display:block;color:'+(status==="missed"?"#d12b58":"#777")+'">'+(x.video?"📹 वीडियो":"📞 ऑडियो")+' · '+esc(statusText)+'</small><small style="display:block;color:#999">'+esc(x.when||"समय उपलब्ध नहीं")+'</small></div><button type="button" class="secondary" data-call-again="'+esc(otherUid||"")+'" data-call-video="'+(x.video?"1":"0")+'" style="padding:7px 9px;font-size:11px" '+(!otherUid?'disabled':'')+'>↗ वापस कॉल</button></div>');
+    }
+    if(seq!==callHistoryRenderSeq)return;
+    host.innerHTML=cards.join("")||(settled.caller&&settled.callee?'<div class="empty">अभी कोई कॉल हिस्ट्री नहीं है।</div>':'<div class="empty">कॉल हिस्ट्री लोड हो रही है...</div>');
   }
-  var historyFallbackTimer=setTimeout(function(){settled.caller=true;settled.callee=true;render()},7000);
+  host.onclick=function(e){
+    var btn=e.target.closest("[data-call-again]");
+    if(!btn||!btn.dataset.callAgain)return;
+    startCall(btn.dataset.callAgain,btn.dataset.callVideo==="1");
+  };
   function subscribe(field,key){
     try{
       var unsub=db.collection("calls").where(field,"==",me.uid).limit(40).onSnapshot(function(snap){
         settled[key]=true;
         snap.forEach(function(doc){
-          var x=doc.data()||{};if(x.roomMode==="couple")return;var date=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
-          records[doc.id]={video:x.video===true,status:x.status||"कॉल",when:date?date.toLocaleString():"",sortTime:date?date.getTime():0};
+          var x=doc.data()||{};
+          if(x.roomMode==="couple")return;
+          var date=x.createdAt&&x.createdAt.toDate?x.createdAt.toDate():null;
+          records[doc.id]={callerUid:x.callerUid||"",calleeUid:x.calleeUid||"",video:x.video===true,status:x.status||"कॉल",when:date?date.toLocaleString():"",sortTime:date?date.getTime():0};
         });
         render();
       },function(err){
