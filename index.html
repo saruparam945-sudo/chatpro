@@ -784,7 +784,7 @@ async function disableNearbyLocation(){
 ["homeNearbyStop","connectNearbyStop"].forEach(function(id){if($(id))$(id).addEventListener("click",disableNearbyLocation)});
 
 var connectSearchToken=0;
-async async function renderSearchResults(){
+async function renderSearchResults(){
  var input=$("userSearch");if(!input)return;
  var q=input.value.trim().toLowerCase(),token=++connectSearchToken,owner=me&&me.uid;
  if(q.length<2){$("searchResults").innerHTML="";return}
