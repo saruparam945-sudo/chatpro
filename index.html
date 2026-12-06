@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FF2E63">
 <link rel="manifest" href="./manifest.json?v=20261201">
 <link rel="icon" type="image/png" href="./icon-512-1.png?v=20261201-hq512">
@@ -2206,6 +2206,43 @@ if(el("ludoTalkSend"))el("ludoTalkSend").onclick=async function(){var i=el("ludo
 #partySingingStage .singMuted{font-size:11px;color:#d5c4db}
 @media(max-width:390px){#partySingingStage{padding:9px}#partySingingStage .singAudience{gap:4px}#partySingingStage .singAudience>div{padding:7px 2px}#partySingingStage .singAudience b{font-size:9px}}
 #singTunePlayer{width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;overflow:hidden!important;opacity:0!important;position:absolute!important;left:-9999px!important;top:0!important;pointer-events:none!important;background:transparent!important;border:0!important;margin:0!important;padding:0!important;aspect-ratio:auto!important}#singTuneFrame{width:1px!important;height:1px!important;min-width:1px!important;min-height:1px!important;opacity:0!important;position:absolute!important;pointer-events:none!important;border:0!important}
+
+/* Mobile layout recovery: keep every main screen within the device viewport */
+html,body{width:100%;min-width:0;max-width:100%;margin:0}
+body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:16px}
+#app{width:100%;max-width:760px;min-width:0;margin-left:auto;margin-right:auto}
+#app *,#auth *,#profilePanel *,#drawer *,#callPanel *,#partyVip *,#liveLudoRoom *{min-width:0}
+.page,.topbar,.bottom,.screenPanel,.panel,.callSheet,.partyPanel,.couplePanel,.shayariPanel,.singWrap{box-sizing:border-box;max-width:100%}
+img,video,iframe,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+.banner,.megaBanner,.nearbyBox,.aiHostsBlock,.ideaFeedbackCard,.friendRequestsNotice,.chatPanel,.chatList,.userCard,.movieCard,.liveTile{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){
+  #app{width:100%;max-width:100%;margin:0;box-shadow:none}
+  .page{width:100%;padding-left:14px;padding-right:14px}
+  .topbar{width:100%;padding-left:12px;padding-right:12px}
+  .bottom{left:0;right:0;transform:none;width:100%;max-width:100%;padding-left:5px;padding-right:5px}
+  .screenPanel,.panel,.callSheet,.partyOverlay>.partyPanel{width:100%;max-width:100%;margin-left:auto;margin-right:auto}
+  .banner,.megaBanner{width:100%;max-width:100%}
+  .primary,.secondary,.fullBtn,.callChoice,.wideFind,.findPill,.recentRandom{font-size:14px;line-height:1.35}
+  .field,.sendRow input,.watchPartyPick select,.shayariSearchRow input{width:100%;min-width:0;font-size:16px}
+  .heading{font-size:clamp(21px,5.5vw,25px)}
+  .sub,.status,.empty{font-size:14px}
+  .userName,.movieTitle,.bubble{font-size:14px}
+  .cardActions button{font-size:13px;min-height:40px}
+  .bottom button{font-size:11px}
+  .bottom button strong{font-size:22px}
+  .grid,.movieGrid,.liveGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chatLayout{grid-template-columns:minmax(0,1fr)}
+  .chatPanel,.chatMessages{min-width:0}
+}
+@media(max-width:360px){
+  .page{padding-left:10px;padding-right:10px}
+  .grid,.movieGrid,.liveGrid{gap:8px}
+  .cardActions{gap:5px}
+  .cardActions button{padding-left:3px;padding-right:3px;font-size:12px}
+  .bottom button{font-size:10px}
+}
+
 </style>
 <div id="partySingingStage" class="partyOverlay" role="dialog" aria-modal="true" aria-label="Live Singing Stage" style="display:none">
 <div class="singWrap">
