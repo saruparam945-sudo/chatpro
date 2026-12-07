@@ -868,12 +868,57 @@ document.querySelectorAll("#languagePills .pill").forEach(function(b){b.addEvent
 async function sendFriendRequest(uid){try{if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; Friend Request नहीं भेजी जा सकती।");return}var id=[me.uid,uid].sort().join("_"),ref=db.collection("friend_requests").doc(id),d=await ref.get();if(d.exists&&d.data().status==="accepted"){notify("आप पहले से मित्र हैं।");return}await ref.set({senderUid:me.uid,receiverUid:uid,status:"pending",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});notify("Friend request भेज दी गई।")}catch(e){notify("Request नहीं भेजी जा सकी: "+e.message)}}
 async function openOrRequestChat(uid){try{if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; चैट नहीं खोली जा सकती।");return}var id=[me.uid,uid].sort().join("_"),req=await db.collection("friend_requests").doc(id).get();if(!req.exists||req.data().status!=="accepted"){await sendFriendRequest(uid);return}openChat(uid)}catch(e){notify(e.message)}}
 $("userSearch").addEventListener("input",renderSearchResults);
-async function openChat(uid){if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; चैट उपलब्ध नहीं।");return}currentChat=uid;if(chatUnsub)chatUnsub();var roomId=[me.uid,uid].sort().join("_");$("chatHeading").textContent="Chat • "+uid.slice(0,8);$("messageInput").disabled=false;$("sendMessage").disabled=false;$("chatMessages").innerHTML="";chatUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt").limit(100).onSnapshot(function(snap){$("chatMessages").innerHTML="";snap.forEach(function(d){var m=d.data();if(m.senderId&&awaitBlockFilter(m.senderId))return;var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");div.textContent=m.text||"";$("chatMessages").appendChild(div)});$("chatMessages").scrollTop=$("chatMessages").scrollHeight});setPage("chat")}
+async function openChat(uid){
+ if(!me||!uid||uid===me.uid)return;
+ if(await isBlockedEitherWay(uid)){notify("यह यूज़र Blocked है; चैट उपलब्ध नहीं।");return}
+ currentChat=uid;if(chatUnsub)chatUnsub();
+ var roomId=[me.uid,uid].sort().join("_"),initialSnapshot=true;
+ $("chatHeading").textContent="Chat • "+((userMap[uid]&&userMap[uid].name)||uid.slice(0,8));
+ $("messageInput").disabled=false;$("sendMessage").disabled=false;$("chatMessages").innerHTML="";
+ chatUnsub=db.collection("rooms").doc(roomId).collection("messages").orderBy("createdAt").limit(100).onSnapshot(function(snap){
+  if(!initialSnapshot){
+   snap.docChanges().forEach(function(change){
+    if(change.type!=="added")return;
+    var incoming=change.doc.data()||{};
+    if(incoming.senderId&&incoming.senderId!==me.uid&&!awaitBlockFilter(incoming.senderId)){
+     var preview=incoming.text||(incoming.imageUrl||incoming.photoURL?"📷 फोटो संदेश":incoming.gift?"🎁 आपको Gift मिला":"नया संदेश");
+     chatproPlayMessageDing(incoming.senderId,change.doc.id,preview);
+    }
+   });
+  }
+  initialSnapshot=false;
+  $("chatMessages").innerHTML="";
+  snap.forEach(function(d){
+   var m=d.data()||{};if(m.senderId&&awaitBlockFilter(m.senderId))return;
+   var div=document.createElement("div");div.className="bubble"+(m.senderId===me.uid?" mine":"")+(m.gift?" universalGiftGlow":"");
+   div.textContent=m.text||(m.imageUrl||m.photoURL?"📷 फोटो संदेश":"");$("chatMessages").appendChild(div);
+  });
+  $("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+ });
+ setPage("chat");
+}
 $("sendMessage").addEventListener("click",sendMessage);$("messageInput").addEventListener("keydown",function(e){if(e.key==="Enter")sendMessage()});
 
 /* ChatPro FCM: register this signed-in device for background push notifications. */
 var chatproFcmMessaging=null;
 var chatproFcmForegroundHandlerAttached=false;
+var chatproLastMessageDingKey="",chatproLastMessageDingAt=0,chatproAudioContext=null;
+/* A short incoming-message ding; never runs for messages sent by this device. */
+function chatproPlayMessageDing(senderUid,messageId,preview){
+ if(!me||!senderUid||senderUid===me.uid||document.visibilityState!=="visible")return;
+ var key=String(messageId||senderUid+"|"+String(preview||"").slice(0,80)),now=Date.now();
+ if(key===chatproLastMessageDingKey&&now-chatproLastMessageDingAt<1500)return;
+ chatproLastMessageDingKey=key;chatproLastMessageDingAt=now;
+ try{
+  var AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
+  if(!chatproAudioContext)chatproAudioContext=new AudioCtx();
+  var ctx=chatproAudioContext;if(ctx.state==="suspended")ctx.resume().catch(function(){});
+  var osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime;
+  osc.type="sine";osc.frequency.setValueAtTime(880,t);osc.frequency.exponentialRampToValueAtTime(660,t+0.12);
+  gain.gain.setValueAtTime(0.0001,t);gain.gain.exponentialRampToValueAtTime(0.12,t+0.015);gain.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+0.21);
+ }catch(e){console.warn("Chat message ding unavailable:",e)}
+}
 async function chatproEnableNotifications(){
  if(!("Notification" in window)||!("serviceWorker" in navigator)){notify("इस डिवाइस/ब्राउज़र में Push Notification सपोर्ट उपलब्ध नहीं है।");return}
  if(Notification.permission==="denied"){notify("नोटिफिकेशन ब्लॉक हैं। Android App Info या Chrome Site Settings में ChatPro की अनुमति चालू करें।");return}
@@ -902,7 +947,10 @@ async function chatproEnableNotifications(){
   localStorage.setItem("chatpro_fcm_token_"+me.uid,token);
   if(!chatproFcmForegroundHandlerAttached){
    chatproFcmMessaging.onMessage(function(payload){
-    var data=payload&&payload.data||{},title=data.title||"ChatPro",body=data.body||"आपके लिए नया नोटिफिकेशन है।";
+    var data=payload&&payload.data||{},title=data.title||"ChatPro",body=data.messageText||data.body||"आपके लिए नया नोटिफिकेशन है。";
+    if((data.type==="chat_message"||data.type==="message")&&data.senderUid&&data.senderUid!==me.uid){
+     chatproPlayMessageDing(data.senderUid,data.messageId,body);
+    }
     var oldToast=document.getElementById("chatproPushToast");if(oldToast)oldToast.remove();
     var el=document.createElement("div");el.id="chatproPushToast";el.textContent="🔔 "+title+": "+body;
     el.style.cssText="position:fixed;left:14px;right:14px;bottom:86px;z-index:121;background:#fff;color:#29202a;border:1px solid #ff8ab5;border-radius:14px;padding:12px 15px;box-shadow:0 5px 22px #0002;font-size:13px;font-weight:650";
@@ -930,7 +978,7 @@ async function chatproSendPush(path,payload){
  }catch(e){console.warn("ChatPro push request error:",path,e)}
 }
 
-async function sendMessage(){var text=$("messageInput").value.trim();if(!text||!currentChat)return;if(await isBlockedEitherWay(currentChat)){notify("यह यूज़र Blocked है; मैसेज नहीं भेजा जा सकता।");return}var roomId=[me.uid,currentChat].sort().join("_");try{await db.collection("rooms").doc(roomId).set({members:[me.uid,currentChat],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});var messageRef=await db.collection("rooms").doc(roomId).collection("messages").add({senderId:me.uid,text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});chatproSendPush("/fcm/send-message",{roomId:roomId,messageId:messageRef.id});$("messageInput").value=""}catch(e){notify("मैसेज नहीं भेजा गया: "+e.message)}}
+async function sendMessage(){var text=$("messageInput").value.trim();if(!text||!currentChat)return;if(await isBlockedEitherWay(currentChat)){notify("यह यूज़र Blocked है; मैसेज नहीं भेजा जा सकता।");return}var roomId=[me.uid,currentChat].sort().join("_");try{await db.collection("rooms").doc(roomId).set({members:[me.uid,currentChat],roomType:"private",updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});var messageRef=await db.collection("rooms").doc(roomId).collection("messages").add({senderId:me.uid,text:text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});var senderProfile=userMap[me.uid]||{};chatproSendPush("/fcm/send-message",{roomId:roomId,messageId:messageRef.id,type:"chat_message",senderUid:me.uid,senderName:senderProfile.name||me.displayName||"ChatPro सदस्य",messageText:text});$("messageInput").value=""}catch(e){notify("मैसेज नहीं भेजा गया: "+e.message)}}
 
 
 // Public global lounge: messages are limited to the latest 30; private chat remains friend-request gated.
@@ -1459,7 +1507,16 @@ try{if(!window.firebase||!firebase.initializeApp)throw new Error("Firebase SDK �
 
 
 function chatproHandleCallNotificationAction(){try{var params=new URLSearchParams(window.location.search),action=params.get("callAction"),callId=params.get("callId");if(!action||!callId||!me)return;window.__chatproCallActionId=callId;history.replaceState({},document.title,window.location.pathname+window.location.hash);var ref=db.collection("calls").doc(callId);ref.get().then(function(snap){window.__chatproCallActionId=null;if(!snap.exists)return;var d=snap.data()||{};if(d.calleeUid!==me.uid||d.status!=="ringing")return;if(action==="accept")answerCall(ref,d);else ref.update({status:"declined"}).catch(console.error)}).catch(function(e){window.__chatproCallActionId=null;console.warn("Call notification action:",e)})}catch(e){window.__chatproCallActionId=null;console.warn("Call notification URL:",e)}}
-var chatproPresenceHeartbeat=null;auth.onAuthStateChanged(function(user){if(user){startApp(user);chatproHandleCallNotificationAction();var presenceRef=db.collection("public_profiles").doc(user.uid);function refreshChatproPresence(){presenceRef.set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}refreshChatproPresence();if(chatproPresenceHeartbeat)clearInterval(chatproPresenceHeartbeat);chatproPresenceHeartbeat=setInterval(refreshChatproPresence,25000)}else{if(chatproPresenceHeartbeat){clearInterval(chatproPresenceHeartbeat);chatproPresenceHeartbeat=null}me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
+function chatproHandleChatNotificationAction(){
+ try{
+  var params=new URLSearchParams(window.location.search),uid=params.get("chatUid");
+  if(!uid||!me||uid===me.uid)return;
+  params.delete("chatUid");
+  var query=params.toString();history.replaceState({},document.title,window.location.pathname+(query?"?"+query:"")+window.location.hash);
+  setTimeout(function(){if(me&&uid!==me.uid)openChat(uid)},350);
+ }catch(e){console.warn("Chat notification URL:",e)}
+}
+var chatproPresenceHeartbeat=null;auth.onAuthStateChanged(function(user){if(user){startApp(user);chatproHandleCallNotificationAction();chatproHandleChatNotificationAction();var presenceRef=db.collection("public_profiles").doc(user.uid);function refreshChatproPresence(){presenceRef.set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}refreshChatproPresence();if(chatproPresenceHeartbeat)clearInterval(chatproPresenceHeartbeat);chatproPresenceHeartbeat=setInterval(refreshChatproPresence,25000)}else{if(chatproPresenceHeartbeat){clearInterval(chatproPresenceHeartbeat);chatproPresenceHeartbeat=null}me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
 
 /* Party & VIP Hub: Firestore-backed room, WebRTC voice, PK and matching. */
 (function(){
