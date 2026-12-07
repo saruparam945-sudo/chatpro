@@ -315,7 +315,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
 <script>
 /* Keep the boot screen visible until Firebase Auth resolves the saved session. */
 (function(){
- window.__chatproHideSplash=function(){var s=document.getElementById("splash");if(!s)return;s.style.opacity="0";s.style.pointerEvents="none";window.setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},300)};
+ window.__chatproHideSplash=function(){var s=document.getElementById("splash");if(!s)return;s.style.opacity="0";s.style.pointerEvents="none";window.setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},300)};window.setTimeout(function(){var a=document.getElementById("auth"),app=document.getElementById("app");if(app&&getComputedStyle(app).display!=="none"){window.__chatproHideSplash();return}if(a)a.style.display="flex";window.__chatproHideSplash()},3000);
 })();
 </script>
 <section id="auth">
