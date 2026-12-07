@@ -14,6 +14,8 @@ firebase.initializeApp({
 
 const chatproMessaging = firebase.messaging();
 chatproMessaging.onBackgroundMessage(payload => {
+  // Notification payloads are displayed by Firebase automatically; custom call actions use data-only pushes.
+  if (payload && payload.notification) return;
   const data = payload && payload.data ? payload.data : {};
   const isCall = data.type === 'audio_call' || data.type === 'video_call' || !!data.callId;
   const title = data.title || (data.type === 'video_call' ? 'Incoming video call' :
