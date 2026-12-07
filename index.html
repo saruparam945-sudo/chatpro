@@ -2151,7 +2151,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* CP_MAHI_MINI_LUDO_V2 — four-corner board; dice and Mahi commentary flow retained */
 (function(){
   var $=function(id){return document.getElementById(id)},game=null,trackSize=28,aiTimer=null;
-  var route=[[6,1],[6,2],[6,3],[6,4],[6,5],[6,6],[6,7],[1,8],[2,8],[3,8],[4,8],[5,8],[6,8],[7,8],[8,7],[8,6],[8,5],[8,4],[8,3],[8,2],[8,1],[7,6],[6,6],[5,6],[4,6],[3,6],[2,6],[1,6]],safe=[0,7,14,21];
+  var route=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[1,7],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[8,13],[8,12],[8,11],[8,10],[9,8],[10,8],[11,8]],safe=[0,7,14,21];
   function fresh(){return {turn:"red",dice:null,red:[-1,-1,-1,-1],yellow:[-1,-1,-1,-1],winner:null,waiting:false}}
   function comment(t){$("mahiLudoComment").textContent=t;if(typeof aiHostAdd==="function")aiHostAdd("system","🎲 माही: "+t);if($("aiAutoVoice")&&$("aiAutoVoice").checked&&typeof aiSpeak==="function")aiSpeak(t)}
   function cell(step,side){return step<0||step>=trackSize?null:(step+(side==="yellow"?14:0))%trackSize}
@@ -2165,8 +2165,8 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
       var key=r+":"+c,idx=pathMap[key],cls="mahiLudoCell",content="";
       var home=r<6&&c<6?"red":r<6&&c>8?"green":r>8&&c<6?"blue":r>8&&c>8?"yellow":null;
       if(home){cls+=" home "+home;if((r===2||r===3)&&(c===2||c===3))content="●"}
-      else if(r>=6&&r<=8&&c>=6&&c<=8){cls+=" center";if(r===7&&c===7)content="👑"}
       else if(idx!==undefined){cls+=" lane";if(safe.indexOf(idx)>=0)cls+=" safe";if(idx===0)cls+=" redStart";if(idx===14)cls+=" yellowStart";content=tokenAt[idx]?tokenAt[idx].join(""):(safe.indexOf(idx)>=0?"★":"")}
+      else if(r>=6&&r<=8&&c>=6&&c<=8){cls+=" center";if(r===7&&c===7)content="👑"}
       else if((r>=6&&r<=8)||(c>=6&&c<=8)){cls+=" lane"}
       html+='<div class="'+cls+'" style="grid-row:'+(r+1)+';grid-column:'+(c+1)+'">'+content+'</div>';
     }
