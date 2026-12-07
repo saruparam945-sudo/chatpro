@@ -578,7 +578,6 @@ if(authSubmitButton)authSubmitButton.addEventListener("click",async function(){
  authSubmitButton.disabled=true;
  try{
   ensureFirebaseReady();
-  await authPersistenceReady;
   if(signupMode){
    var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;
    if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}
