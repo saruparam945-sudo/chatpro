@@ -1493,6 +1493,7 @@ async function startCall(uid,video){
   var offer=await pc.createOffer();await pc.setLocalDescription(offer);
   var callPayload={callerUid:me.uid,calleeUid:uid,offer:{type:offer.type,sdp:offer.sdp},status:"ringing",video:!!video,presenceAtCallStart:calleeOnline?"online":"offline",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
   await ref.set(callPayload);
+  outgoingCallExpiryTimer=setTimeout(function(){chatproExpireCallIfUnanswered(ref).then(function(missed){if(missed&&currentCallId===ref.id){chatproShowNoAnswer(ref.id);cleanupCallState()}}).catch(function(e){console.warn("Outgoing call timeout update failed:",e)})},35000);
   console.info("ChatPro outgoing call saved:",{callId:ref.id,callerUid:me.uid,calleeUid:uid,status:"ringing"});
   chatproSendPush("/fcm/send-call",{callId:ref.id,type:video?"video_call":"audio_call",priority:"high",android:{priority:"HIGH",notification:{channel_id:"calls_high_priority",default_sound:true,sound:"default",visibility:"public"}}});
   $("callPanel").style.display="flex";$("callPicker").style.display="none";$("callStage").style.display="flex";
@@ -1504,13 +1505,15 @@ async function startCall(uid,video){
    if(currentCallId!==ref.id||!pc)return;
    var d=s.data();if(!d)return;
    if(d.answer&&!pc.currentRemoteDescription){
+    if(outgoingCallExpiryTimer){clearTimeout(outgoingCallExpiryTimer);outgoingCallExpiryTimer=null;}
     chatproStopCallTone();
     await pc.setRemoteDescription(new RTCSessionDescription(d.answer));
     if(currentCallId!==ref.id||!pc)return;
     if(localStream)localStream.getTracks().forEach(function(t){t.enabled=true});
     msg("callStatus","कॉल कनेक्ट हो रही है...");
    }
-   if(d.status==="ended"||d.status==="declined"||d.status==="missed")endCallLocal();
+   if(d.status==="missed"){chatproShowNoAnswer(ref.id);cleanupCallState();return;}
+   if(d.status==="ended"||d.status==="declined")endCallLocal();
   },function(err){
    console.error("Outgoing call listener failed:",err);
    msg("callStatus","कॉल स्टेटस पढ़ने में समस्या: "+(err.code||"error")+" • "+(err.message||err));
@@ -1529,7 +1532,7 @@ async function startCall(uid,video){
   if(typeof endCallLocal==="function")endCallLocal();
  }
 }
-var incomingCallRef=null,incomingCallData=null,incomingCallUnsub=null,incomingCallExpiryTimer=null;
+var incomingCallRef=null,incomingCallData=null,incomingCallUnsub=null,incomingCallExpiryTimer=null,outgoingCallExpiryTimer=null,incomingCallsListenerUnsub=null,incomingCallsListenerUid=null,lastNoAnswerNoticeCallId=null;
 function chatproCallCreatedAtMs(d){
  var value=d&&d.createdAt;if(value&&typeof value.toMillis==="function")return value.toMillis();
  if(value&&typeof value.toDate==="function")return value.toDate().getTime();
@@ -1537,6 +1540,16 @@ function chatproCallCreatedAtMs(d){
  if(typeof value==="number")return value;
  if(typeof value==="string"){var parsed=Date.parse(value);return isNaN(parsed)?0:parsed}
  return 0;
+}
+function chatproShowNoAnswer(callId){if(!callId||lastNoAnswerNoticeCallId===callId)return;lastNoAnswerNoticeCallId=callId;notify("No Answer / कॉल नहीं उठाई गई");}
+function chatproExpireCallIfUnanswered(ref){
+ if(!db||!ref)return Promise.resolve(false);
+ return db.runTransaction(async function(tx){
+  var snap=await tx.get(ref);if(!snap.exists)return false;
+  var d=snap.data()||{},created=chatproCallCreatedAtMs(d);
+  if(d.status!=="ringing"||d.answer||!created||Date.now()-created<35000)return false;
+  tx.update(ref,{status:"missed",missedAt:firebase.firestore.FieldValue.serverTimestamp()});return true;
+ });
 }
 function chatproCloseIncomingCall(){
  chatproStopCallTone();
@@ -1548,49 +1561,61 @@ function chatproCloseIncomingCall(){
 }
 function showIncomingCall(ref,d){
  var createdAt=chatproCallCreatedAtMs(d),age=Date.now()-createdAt;
- if(!d||d.status!=="ringing"||!createdAt||age<0||age>=30000){chatproStopCallTone();return}
+ if(!d||d.status!=="ringing"||!createdAt||age<0||age>=35000){chatproStopCallTone();return}
+ if(incomingCallRef&&incomingCallRef.id===ref.id){incomingCallData=d;return}
  if(incomingCallRef&&incomingCallRef.id!==ref.id)chatproCloseIncomingCall();
  if(incomingCallUnsub){incomingCallUnsub();incomingCallUnsub=null}
  if(incomingCallExpiryTimer)clearTimeout(incomingCallExpiryTimer);
  incomingCallRef=ref;incomingCallData=d;chatproStartCallTone("ringing");
  $("callPanel").style.display="flex";$("callPicker").style.display="none";$("callStage").style.display="flex";$("callIncomingActions").style.display="flex";$("activeCallControls").style.display="none";$("callAvatar").src=avatar({uid:d.callerUid});msg("callTitle",d.video?"Incoming video call":"Incoming audio call");msg("callStatus","कॉल आ रही है...");
- incomingCallExpiryTimer=setTimeout(function(){if(incomingCallRef&&incomingCallRef.id===ref.id){chatproCloseIncomingCall();ref.update({status:"missed"}).catch(console.warn)}},Math.max(0,30000-age));
+ incomingCallExpiryTimer=setTimeout(function(){
+  if(!incomingCallRef||incomingCallRef.id!==ref.id)return;
+  chatproExpireCallIfUnanswered(ref).then(function(missed){if(missed){chatproShowNoAnswer(ref.id);if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState()}}).catch(function(e){console.warn("Incoming call timeout update failed:",e)});
+ },Math.max(0,35000-age));
  incomingCallUnsub=ref.onSnapshot(function(snap){
-  if(!snap.exists){if(incomingCallRef&&incomingCallRef.id===ref.id)chatproCloseIncomingCall();return}
+  if(!snap.exists){if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState();return}
   var latest=snap.data()||{},latestAge=Date.now()-chatproCallCreatedAtMs(latest);
-  if(latest.status==="ended"||latest.status==="declined"||latest.status==="missed"||latest.status==="blocked"||latest.status==="cancelled"||latestAge>=30000){
-   if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState();
-   if(latest.status==="ringing"&&latestAge>=30000)ref.update({status:"missed"}).catch(console.warn);
-  }
+  if(latest.status==="missed"){chatproShowNoAnswer(ref.id);if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState();return}
+  if(latest.status==="ended"||latest.status==="declined"||latest.status==="blocked"||latest.status==="cancelled"){if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState();return}
+  if(latest.status==="ringing"&&latestAge>=35000)chatproExpireCallIfUnanswered(ref).then(function(missed){if(missed){chatproShowNoAnswer(ref.id);if(incomingCallRef&&incomingCallRef.id===ref.id)cleanupCallState()}}).catch(console.warn);
  });
  db.collection("public_profiles").doc(d.callerUid).get().then(function(p){if(p.exists&&incomingCallRef&&incomingCallRef.id===ref.id){var profile=p.data()||{};$("callAvatar").src=avatar(profile);msg("callTitle",profile.name||"Incoming call")}}).catch(function(){});
  $("acceptIncomingCall").onclick=function(){if(incomingCallRef&&incomingCallData)answerCall(incomingCallRef,incomingCallData)};
  $("declineIncomingCall").onclick=function(){var r=incomingCallRef;cleanupCallState();if(r)r.update({status:"declined",endedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(console.error)};
 }
-function listenIncomingCalls(){
- if(!db||!me)return;
- db.collection("calls").where("calleeUid","==",me.uid).where("status","==","ringing").onSnapshot(function(snap){
-  snap.docChanges().forEach(function(c){
-   if(c.type!=="added"&&c.type!=="modified")return;
-   if(window.__chatproCallActionId&&c.doc.id===window.__chatproCallActionId)return;
-   var d=c.doc.data()||{};
-   if(d.roomMode==="couple")return;
-   var age=Date.now()-chatproCallCreatedAtMs(d);
-   if(d.status!=="ringing"||!chatproCallCreatedAtMs(d)||age<0||age>=30000){
-    if(d.status==="ringing"&&age>=30000)c.doc.ref.update({status:"missed"}).catch(console.warn);
-    if(incomingCallRef&&incomingCallRef.id===c.doc.id)chatproCloseIncomingCall();
-    return;
-   }
-   isBlockedEitherWay(d.callerUid).then(function(blocked){
-    if(blocked){c.doc.ref.update({status:"blocked"}).catch(console.error);if(incomingCallRef&&incomingCallRef.id===c.doc.id)chatproCloseIncomingCall();return}
-    if(d.status==="ringing"&&Date.now()-chatproCallCreatedAtMs(d)<30000)showIncomingCall(c.doc.ref,d);
-   });
-  });
- });
+function chatproProcessIncomingCallDoc(doc){
+ var d=doc.data()||{},ref=doc.ref;
+ if(d.roomMode==="couple"||window.__chatproCallActionId&&doc.id===window.__chatproCallActionId)return;
+ if(d.status!=="ringing")return;
+ var created=chatproCallCreatedAtMs(d),age=Date.now()-created;
+ if(!created||age<0)return;
+ if(age>=35000){chatproExpireCallIfUnanswered(ref).then(function(missed){if(missed){chatproShowNoAnswer(doc.id);if(incomingCallRef&&incomingCallRef.id===doc.id)cleanupCallState()}}).catch(function(e){console.warn("Stale incoming call cleanup failed:",e)});return}
+ isBlockedEitherWay(d.callerUid).then(function(blocked){
+  if(blocked){ref.update({status:"blocked"}).catch(console.error);if(incomingCallRef&&incomingCallRef.id===doc.id)cleanupCallState();return}
+  if(d.status==="ringing"&&Date.now()-chatproCallCreatedAtMs(d)<35000)showIncomingCall(ref,d);
+ }).catch(function(e){console.warn("Incoming caller block check failed:",e)});
 }
+function listenIncomingCalls(forceRefresh){
+ if(!db||!me)return;
+ var uid=me.uid;
+ if(incomingCallsListenerUnsub&&incomingCallsListenerUid!==uid){try{incomingCallsListenerUnsub()}catch(e){}incomingCallsListenerUnsub=null;incomingCallsListenerUid=null}
+ var query=db.collection("calls").where("calleeUid","==",uid).where("status","==","ringing");
+ if(!incomingCallsListenerUnsub){
+  incomingCallsListenerUid=uid;
+  incomingCallsListenerUnsub=query.onSnapshot(function(snap){
+   snap.docChanges().forEach(function(c){
+    if(c.type==="removed"){if(incomingCallRef&&incomingCallRef.id===c.doc.id)cleanupCallState();return}
+    if(c.type==="added"||c.type==="modified")chatproProcessIncomingCallDoc(c.doc);
+   });
+  },function(err){console.error("Persistent incoming-call listener failed:",err);notify("Incoming call listener error: "+(err.code||"error"))});
+ }
+ if(forceRefresh)query.get().then(function(snap){snap.forEach(chatproProcessIncomingCallDoc)}).catch(function(err){console.warn("Incoming-call foreground recheck failed:",err)});
+}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&me&&db)listenIncomingCalls(true)});
 async function answerCall(ref,d){cleanupCallState();currentCallId=ref.id;chatproStopCallTone();try{chatproWakeLockStart("friend-call");localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:!!d.video});pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});pc.ontrack=function(e){attachCallRemoteTrack(e,!!d.video)};pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==="connected")msg("callStatus","कॉल कनेक्ट हो गई।");else if(pc&&["failed","disconnected"].includes(pc.connectionState))msg("callStatus","नेटवर्क कमजोर है; दोबारा कनेक्ट करने की कोशिश हो रही है…")};ensureCallRemoteMedia(!!d.video);pc.onicecandidate=function(e){if(e.candidate)ref.collection("calleeCandidates").add(e.candidate.toJSON())};await pc.setRemoteDescription(new RTCSessionDescription(d.offer));var answer=await pc.createAnswer();await pc.setLocalDescription(answer);await ref.update({answer:{type:answer.type,sdp:answer.sdp},status:"answered"});activeCallRef=ref;currentCallId=ref.id;inCall=true;if(incomingCallUnsub){incomingCallUnsub();incomingCallUnsub=null}if(incomingCallExpiryTimer){clearTimeout(incomingCallExpiryTimer);incomingCallExpiryTimer=null}incomingCallRef=null;incomingCallData=null;callUnsub=ref.onSnapshot(function(s){if(currentCallId!==ref.id)return;var state=s.data();if(state&&(state.status==="ended"||state.status==="declined"||state.status==="missed"))cleanupCallState()});$("callIncomingActions").style.display="none";$("activeCallControls").style.display="flex";msg("callStatus","कॉल कनेक्ट हो गई।");remoteUnsub=ref.collection("callerCandidates").onSnapshot(function(s){if(currentCallId!==ref.id||!pc)return;s.docChanges().forEach(function(c){if(c.type==="added"&&currentCallId===ref.id&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})})}catch(e){notify("कॉल स्वीकार नहीं हुई: "+e.message)}}
 function cleanupCallState(){
  chatproStopCallTone();
+ if(outgoingCallExpiryTimer){clearTimeout(outgoingCallExpiryTimer);outgoingCallExpiryTimer=null;}
  if(incomingCallUnsub){try{incomingCallUnsub()}catch(e){}incomingCallUnsub=null}
  if(incomingCallExpiryTimer){clearTimeout(incomingCallExpiryTimer);incomingCallExpiryTimer=null}
  if(callUnsub){try{callUnsub()}catch(e){}callUnsub=null}
