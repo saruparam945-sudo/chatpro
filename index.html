@@ -415,6 +415,29 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
 #connectPage .connectAIAvatar{display:grid;place-items:center;border-radius:50%;background:#fff0f6;font-size:27px}
 #connectPage .chatproSmallAdSlot{margin:18px auto 8px!important}
 @media(max-width:390px){#connectPage .connectPremiumCard{padding:10px;gap:6px}#connectPage .connectCardAvatar,#connectPage .connectCardAvatar img{width:42px;height:42px;flex-basis:42px}#connectPage .connectCardActions{gap:4px}#connectPage .connectFreeBadge{padding:4px 6px}#connectPage .connectJoinBtn{padding:8px 9px;font-size:11px}}
+
+/* Connect member + AI host cards: compact two-column vertical layout */
+#connectPage #connectUsers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#connectPage #connectUsers .connectPremiumCard{box-sizing:border-box;min-width:0;width:100%;padding:12px 9px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;text-align:center}
+#connectPage #connectUsers .connectCardIdentity{width:100%;min-width:0;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center}
+#connectPage #connectUsers .connectCardAvatar{flex:0 0 54px;width:54px;height:54px}
+#connectPage #connectUsers .connectCardAvatar img{width:54px;height:54px}
+#connectPage #connectUsers .connectCardText{width:100%;min-width:0;text-align:center}
+#connectPage #connectUsers .connectCardText .userName{display:block;width:100%;font-size:13px;line-height:1.25;word-break:keep-all;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#connectPage #connectUsers .connectCardText .userMeta{display:block;width:100%;margin-top:4px;font-size:10px;line-height:1.35;word-break:keep-all;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#connectPage #connectUsers .connectCardActions{width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:6px;flex:1 0 auto}
+#connectPage #connectUsers .connectFreeBadge{align-self:center;padding:3px 7px;font-size:9px}
+#connectPage #connectUsers .connectJoinBtn,#connectPage #connectUsers .connectRequestBtn{display:block;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:9px 5px;border-radius:11px;font-size:12px;white-space:nowrap}
+#connectPage #connectUsers .homeFriendBadge{align-self:center;max-width:100%;font-size:10px;white-space:nowrap}
+#connectPage #connectUsers .connectAIAvatar{display:grid;place-items:center}
+@media(max-width:360px){
+ #connectPage #connectUsers{gap:10px}
+ #connectPage #connectUsers .connectPremiumCard{padding:10px 7px}
+ #connectPage #connectUsers .connectCardAvatar,#connectPage #connectUsers .connectCardAvatar img{width:48px;height:48px;flex-basis:48px}
+ #connectPage #connectUsers .connectCardText .userName{font-size:12px}
+ #connectPage #connectUsers .connectCardText .userMeta{font-size:9px}
+}
+
 </style>
 </head>
 <body>
