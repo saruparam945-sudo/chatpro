@@ -1373,7 +1373,8 @@ try{if(!window.firebase||!firebase.initializeApp)throw new Error("Firebase SDK à
 // Safe ad placement controls: no third-party scripts, pop-ups, redirects or tracking.
 
 
-auth.onAuthStateChanged(function(user){if(user){startApp(user);db.collection("public_profiles").doc(user.uid).set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}else{me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
+function chatproHandleCallNotificationAction(){try{var params=new URLSearchParams(window.location.search),action=params.get("callAction"),callId=params.get("callId");if(!action||!callId||!me)return;history.replaceState({},document.title,window.location.pathname+window.location.hash);var ref=db.collection("calls").doc(callId);ref.get().then(function(snap){if(!snap.exists)return;var d=snap.data()||{};if(d.calleeUid!==me.uid||d.status!=="ringing")return;if(action==="accept")answerCall(ref,d);else ref.update({status:"declined"}).catch(console.error)}).catch(function(e){console.warn("Call notification action:",e)})}catch(e){console.warn("Call notification URL:",e)}}
+auth.onAuthStateChanged(function(user){if(user){startApp(user);chatproHandleCallNotificationAction();db.collection("public_profiles").doc(user.uid).set({online:true,lastSeen:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(console.error)}else{me=null;showAuth();if(profileUnsub)profileUnsub();if(onlineUnsub)onlineUnsub();if(chatUnsub)chatUnsub();if(globalChatUnsub)globalChatUnsub();if(globalPollUnsub)globalPollUnsub();endCallLocal()}});
 
 /* Party & VIP Hub: Firestore-backed room, WebRTC voice, PK and matching. */
 (function(){
