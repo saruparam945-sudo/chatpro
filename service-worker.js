@@ -28,7 +28,7 @@ chatproMessaging.onBackgroundMessage(payload => {
     tag: data.tag || ('chatpro-' + (data.type || 'notice') + '-' + (data.callId || data.senderUid || Date.now())),
     renotify: true,
     requireInteraction: isCall,
-    vibrate: isCall ? [500, 300, 500, 300, 500] : [180, 100, 180],
+    vibrate: isCall ? [1000, 500, 1000, 500, 1000, 500, 1000] : [180, 100, 180],
     actions: isCall ? [
       { action: 'accept', title: 'Accept • उठाएं' },
       { action: 'decline', title: 'Decline • काटें' }
@@ -64,7 +64,7 @@ self.addEventListener('notificationclick', event => {
    Other requests pass through to the network and are not cached here.
 */
 const CACHE_PREFIX = 'chatpro-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v2026.12.07.1';
+const CACHE_NAME = CACHE_PREFIX + 'v2026.12.07.2';
 const APP_SHELL = '/chatpro/index.html';
 
 self.addEventListener('install', event => {
