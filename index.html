@@ -562,7 +562,10 @@ function ensureFirebaseReady(){
  return true;
 }
 var $=function(id){return document.getElementById(id)};
+function msg(id,value){var el=$(id);if(el)el.textContent=value==null?"":String(value)}
 var signupMode=false;
+function switchMode(isSignup){var fields=$("signupFields"),label=$("switchText"),button=$("switchAuth"),submit=$("authSubmit");if(fields)fields.style.display=isSignup?"block":"none";if(label)label.textContent=isSignup?"पहले से अकाउंट है?":"नया अकाउंट बनाना है?";if(button)button.textContent=isSignup?"Login":"Sign Up";if(submit)submit.textContent=isSignup?"Sign Up":"Login";msg("authError","")}
+
 var authSubmitButton=$("authSubmit"),switchAuthButton=$("switchAuth");
 if(switchAuthButton)switchAuthButton.addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
 if(authSubmitButton)authSubmitButton.addEventListener("click",async function(){
