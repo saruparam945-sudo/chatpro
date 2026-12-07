@@ -18,22 +18,23 @@ chatproMessaging.onBackgroundMessage(payload => {
   if (payload && payload.notification) return;
   const data = payload && payload.data ? payload.data : {};
   const isCall = data.type === 'audio_call' || data.type === 'video_call' || !!data.callId;
-  const title = data.title || (data.type === 'video_call' ? 'Incoming video call' :
-    data.type === 'audio_call' ? 'Incoming audio call' :
-    data.type === 'message' ? 'ChatPro • नया मैसेज' : 'ChatPro');
+  const isChatMessage = data.type === 'chat_message' || data.type === 'message';
+  const title = data.title || (isCall ? (data.type === 'video_call' ? 'Incoming video call' : 'Incoming audio call') :
+    isChatMessage ? ('ChatPro • ' + (data.senderName || 'नया मैसेज')) : 'ChatPro');
   const options = {
-    body: data.body || (isCall ? 'ChatPro पर कॉल आ रही है।' : 'ChatPro पर आपके लिए नया नोटिफिकेशन है।'),
+    body: data.messageText || data.body || (isCall ? 'ChatPro पर कॉल आ रही है।' : 'ChatPro पर आपके लिए नया नोटिफिकेशन है।'),
     icon: '/chatpro/icon-512-1.png',
     badge: '/chatpro/logo-new.png',
     tag: data.tag || ('chatpro-' + (data.type || 'notice') + '-' + (data.callId || data.senderUid || Date.now())),
     renotify: true,
     requireInteraction: isCall,
-    vibrate: isCall ? [1000, 500, 1000, 500, 1000, 500, 1000] : [180, 100, 180],
+    silent: false,
+    vibrate: isCall ? [1000, 500, 1000, 500, 1000, 500, 1000] : (isChatMessage ? [200, 100, 200] : [180, 100, 180]),
     actions: isCall ? [
       { action: 'accept', title: 'Accept • उठाएं' },
       { action: 'decline', title: 'Decline • काटें' }
     ] : [],
-    data: { url: '/chatpro/', callId: data.callId || '', type: data.type || '' }
+    data: { url: '/chatpro/', callId: data.callId || '', type: data.type || '', chatUid: isChatMessage ? (data.senderUid || data.chatUid || '') : '', messageId: data.messageId || '' }
   };
   return self.registration.showNotification(title, options);
 });
@@ -45,7 +46,9 @@ self.addEventListener('notificationclick', event => {
     const data = event.notification.data || {};
     const callId = data.callId || '';
     const action = event.action === 'accept' ? 'accept' : event.action === 'decline' ? 'decline' : '';
-    const path = '/chatpro/' + (callId && action ? '?callAction=' + action + '&callId=' + encodeURIComponent(callId) : '');
+    const chatUid = data.chatUid || '';
+    const path = '/chatpro/' + (callId && action ? '?callAction=' + action + '&callId=' + encodeURIComponent(callId) :
+      chatUid ? '?chatUid=' + encodeURIComponent(chatUid) : '');
     const target = new URL(path, self.location.origin).href;
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of windows) {
