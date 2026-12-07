@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06T18:38:58.097Z",
+  "updatedAt": "2026-12-07T00:48:42.174Z",
   "source": "YouTube Data API search.list + channel uploads playlists + videos.list metadata verification",
   "minimumDurationSeconds": 2400,
   "movies": [
@@ -20,7 +20,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.520Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "jve9YLfq60I",
@@ -38,7 +38,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "LCKagYOb5tQ",
@@ -56,7 +56,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "ZLAU4PtN4Ow",
@@ -74,7 +74,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "kdOR7_NfAXM",
@@ -92,7 +92,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "dvQTd_qVwP8",
@@ -110,7 +110,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "OSJpuvE8m88",
@@ -128,7 +128,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "8DLEw9A4H6g",
@@ -146,7 +146,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "iFXqkqP2K5g",
@@ -164,7 +164,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "44ZcalbMsRY",
@@ -182,7 +182,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "hyS7fCcl6-E",
@@ -200,7 +200,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
+    },
+    {
+      "videoId": "t0KTWrPhnFQ",
+      "title": "【Hindi Dubbed)Pyaar Ki Keemat|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-11-16T13:48:12Z",
+      "thumbnail": "https://i.ytimg.com/vi/t0KTWrPhnFQ/maxresdefault.jpg",
+      "durationSeconds": 7186,
+      "durationLabel": "1h 59m",
+      "displayDurationLabel": "🎬 1h 59m • सत्यापित Full Drama (40+ min)",
+      "source": "Deewana Drama Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "eKvwMr1ckyI",
@@ -218,7 +236,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "w7Ci31GxLMY",
@@ -236,7 +254,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "sui0n48vzv0",
@@ -254,7 +272,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "IxzrivX0vLE",
@@ -272,7 +290,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
+    },
+    {
+      "videoId": "kU-O_O6iV18",
+      "title": "【Hindi Dubbed)The Double Life|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-10-29T13:48:33Z",
+      "thumbnail": "https://i.ytimg.com/vi/kU-O_O6iV18/maxresdefault.jpg",
+      "durationSeconds": 6117,
+      "durationLabel": "1h 41m",
+      "displayDurationLabel": "🎬 1h 41m • सत्यापित Full Drama (40+ min)",
+      "source": "Drama hungama Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "ih5dM8KLr6M",
@@ -290,7 +326,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "Y7Jz7JLkk44",
@@ -308,7 +344,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "9IkpjfXcJVk",
@@ -326,7 +362,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "OJagleIO710",
@@ -344,7 +380,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "y51ZuHyoHrY",
@@ -362,7 +398,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "SWh9u4fIKE4",
@@ -380,7 +416,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "AoAXL08_C7A",
@@ -398,7 +434,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "OinAsY338FU",
@@ -416,7 +452,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "a6DFX8op_eQ",
@@ -434,7 +470,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "3o4ttpstqxs",
@@ -452,7 +488,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
+    },
+    {
+      "videoId": "dOYGoqlk0Z8",
+      "title": "\"Cute Classmate|Full Movie|Hindi Dubbed|New Chinese Drama|#cdrama #cdramaclips chinesedrama",
+      "publishedAt": "2026-09-16T13:48:18Z",
+      "thumbnail": "https://i.ytimg.com/vi/dOYGoqlk0Z8/maxresdefault.jpg",
+      "durationSeconds": 6474,
+      "durationLabel": "1h 47m",
+      "displayDurationLabel": "🎬 1h 47m • सत्यापित Full Drama (40+ min)",
+      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 1",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "wUbP0EbQivM",
@@ -470,7 +524,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "2tGMEMnxvtE",
@@ -488,7 +542,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "He3DtzcBKyY",
@@ -506,7 +560,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "QTZaJAja2dI",
@@ -524,7 +578,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "XujqEuiBlFg",
@@ -542,7 +596,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "UHBQhMEGBHw",
@@ -560,7 +614,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "D9pq-imvmes",
@@ -578,7 +632,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.078Z"
+      "verifiedAt": "2026-12-07T00:48:41.230Z"
     },
     {
       "videoId": "S2anbatguKA",
@@ -596,7 +650,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "B6O3nJJtSpw",
@@ -614,7 +668,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "jrYFOTpCodU",
@@ -632,7 +686,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "VjPpNazlyEw",
@@ -650,7 +704,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.078Z"
+      "verifiedAt": "2026-12-07T00:48:41.230Z"
+    },
+    {
+      "videoId": "fIgBHN3gKTI",
+      "title": "Love in Slow Motion【Hindi Dub】|| Full Movie - Pyar Tum Se ❤️ | Chinese Drama in Hindi - Dyar CDramas",
+      "publishedAt": "2026-07-24T11:12:06Z",
+      "thumbnail": "https://i.ytimg.com/vi/fIgBHN3gKTI/maxresdefault.jpg",
+      "durationSeconds": 9012,
+      "durationLabel": "2h 30m",
+      "displayDurationLabel": "🎬 2h 30m • सत्यापित Full Drama (40+ min)",
+      "source": "Dyar CDramas",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "KdNarIOQmEc",
@@ -668,7 +740,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.078Z"
+      "verifiedAt": "2026-12-07T00:48:41.230Z"
     },
     {
       "videoId": "-PTVSstJksI",
@@ -686,7 +758,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.078Z"
+      "verifiedAt": "2026-12-07T00:48:41.230Z"
     },
     {
       "videoId": "YfsseYGv3VI",
@@ -704,7 +776,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "ffd_RXdVY1s",
@@ -722,7 +794,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "khywBXsnddA",
@@ -740,7 +812,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "89K1g4FHfZA",
@@ -758,7 +830,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "bi5F2ktoce4",
@@ -776,7 +848,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "bHn5FWJJ9LA",
@@ -794,7 +866,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "YfxoL_JOg-c",
@@ -812,7 +884,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "lZIESynztCA",
@@ -830,7 +902,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "ZHldU3HDToA",
@@ -848,7 +920,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "FBXskz7aNIM",
@@ -866,7 +938,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "7XR45pCD9Dg",
@@ -884,7 +956,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "AE7hH_579P4",
@@ -902,7 +974,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "OULg9t4etTQ",
@@ -920,7 +992,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "QqWLJl4EnqU",
@@ -938,7 +1010,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "VO4bVEuUr7U",
@@ -956,7 +1028,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "B7PSwp-LRy4",
@@ -974,7 +1046,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "QjLg2T7AqY0",
@@ -992,7 +1064,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "HTFWQcLkRnY",
@@ -1010,7 +1082,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "I6jmrUr5v1U",
@@ -1028,7 +1100,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.541Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "voG5OmjvjWA",
@@ -1046,7 +1118,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "R-1CKjbZUoM",
@@ -1064,7 +1136,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.697Z"
+      "verifiedAt": "2026-12-07T00:48:41.037Z"
     },
     {
       "videoId": "VCVFWjJtDEI",
@@ -1082,7 +1154,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.673Z"
     },
     {
       "videoId": "s4TZaM_Z9XI",
@@ -1100,7 +1172,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "280t0lF9DYo",
@@ -1118,7 +1190,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "kQdtqbgYDLU",
@@ -1136,7 +1208,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "6gnBuuk9_h0",
@@ -1154,7 +1226,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "m85zSviRMSc",
@@ -1172,7 +1244,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "Wo1clWSXk2A",
@@ -1190,7 +1262,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.633Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "IL6sZ-E_FqA",
@@ -1208,7 +1280,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.768Z"
     },
     {
       "videoId": "g_WcmE7VsvE",
@@ -1226,7 +1298,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "M62-ZN4Te84",
@@ -1244,7 +1316,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "1E-E3XOTp_I",
@@ -1262,7 +1334,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "s4JhEermeqA",
@@ -1280,7 +1352,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "t1USlahYm4Q",
@@ -1298,7 +1370,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "Bbr15CHvVno",
@@ -1316,7 +1388,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "FcUU-kfgGPI",
@@ -1334,7 +1406,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "4ECl3Db5NIk",
@@ -1352,7 +1424,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "RpWyyg-yVgA",
@@ -1370,7 +1442,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "d20REahu2us",
@@ -1388,7 +1460,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "8VsGO9ksRSE",
@@ -1406,7 +1478,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "cV7LsykjIM8",
@@ -1424,7 +1496,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "J1UjJ0AN05k",
@@ -1442,7 +1514,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "uLy2t-AXMNQ",
@@ -1460,7 +1532,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "m4wzfWZ_pfQ",
@@ -1478,7 +1550,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "g0uCU8mvmdY",
@@ -1496,7 +1568,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "0dhK6mlyobc",
@@ -1514,7 +1586,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "kCC0wOVyLsI",
@@ -1532,7 +1604,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "7iswgoRfLi8",
@@ -1550,7 +1622,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "gwViDB3pHa8",
@@ -1568,7 +1640,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "znBoTwaEl-4",
@@ -1586,7 +1658,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "V2gDsqV9Pcw",
@@ -1604,7 +1676,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "eKwcg4mveTg",
@@ -1622,7 +1694,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "tK0v1hD0IjA",
@@ -1640,7 +1712,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "QqjZ0CPZF0g",
@@ -1658,7 +1730,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "0teRs1NVPVQ",
@@ -1676,7 +1748,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "N5Z7QJLBJtA",
@@ -1694,7 +1766,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "iLtMOQQnvPo",
@@ -1712,7 +1784,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
+    },
+    {
+      "videoId": "zXuIelvpJd4",
+      "title": "Strange School Tales Hindi Dubbed | Korean Horror Movie in Hindi Dubbed | Full Movie",
+      "publishedAt": "2024-11-05T12:44:22Z",
+      "thumbnail": "https://i.ytimg.com/vi/zXuIelvpJd4/maxresdefault.jpg",
+      "durationSeconds": 6761,
+      "durationLabel": "1h 52m",
+      "displayDurationLabel": "🎬 1h 52m • सत्यापित Full Drama (40+ min)",
+      "source": "Reiner Records",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "RH_Pso34ZYg",
@@ -1730,7 +1820,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "msTBkFIJdaw",
@@ -1748,7 +1838,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "VaHNFeCM5WI",
@@ -1766,7 +1856,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "9RHM4b5Dy_Y",
@@ -1784,7 +1874,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.765Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "XMeJfJ19ikI",
@@ -1802,7 +1892,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "mOfvU3UXDns",
@@ -1820,7 +1910,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:41.864Z"
     },
     {
       "videoId": "tZ1y6KUeClE",
@@ -1838,7 +1928,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "Dm_HYcmN1J4",
@@ -1856,7 +1946,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "-j5ciMyUh6o",
@@ -1874,7 +1964,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "4Ouv5hTYyBU",
@@ -1892,7 +1982,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "CTWfKaZL4P4",
@@ -1910,7 +2000,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "vbySxfIOtu8",
@@ -1928,7 +2018,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "-DvX3aqKDfY",
@@ -1946,7 +2036,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "Rfcm83A3lOw",
@@ -1964,7 +2054,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:56.521Z"
+      "verifiedAt": "2026-12-07T00:48:40.908Z"
     },
     {
       "videoId": "lPsZtCv78PA",
@@ -1982,7 +2072,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "sq9KOTZ3-4Q",
@@ -2000,7 +2090,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "QztkXozs_po",
@@ -2018,7 +2108,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T18:38:57.929Z"
+      "verifiedAt": "2026-12-07T00:48:42.046Z"
     },
     {
       "videoId": "857uJVy14ZQ",
@@ -2037,96 +2127,6 @@
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
       "verifiedAt": "2026-12-06T12:48:33.892Z"
-    },
-    {
-      "videoId": "t0KTWrPhnFQ",
-      "title": "【Hindi Dubbed)Pyaar Ki Keemat|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-11-16T13:48:12Z",
-      "thumbnail": "https://i.ytimg.com/vi/t0KTWrPhnFQ/maxresdefault.jpg",
-      "durationSeconds": 7186,
-      "durationLabel": "1h 59m",
-      "displayDurationLabel": "🎬 1h 59m • सत्यापित Full Drama (40+ min)",
-      "source": "Deewana Drama Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T12:48:33.892Z"
-    },
-    {
-      "videoId": "kU-O_O6iV18",
-      "title": "【Hindi Dubbed)The Double Life|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-10-29T13:48:33Z",
-      "thumbnail": "https://i.ytimg.com/vi/kU-O_O6iV18/maxresdefault.jpg",
-      "durationSeconds": 6117,
-      "durationLabel": "1h 41m",
-      "displayDurationLabel": "🎬 1h 41m • सत्यापित Full Drama (40+ min)",
-      "source": "Drama hungama Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T12:48:33.892Z"
-    },
-    {
-      "videoId": "dOYGoqlk0Z8",
-      "title": "\"Cute Classmate|Full Movie|Hindi Dubbed|New Chinese Drama|#cdrama #cdramaclips chinesedrama",
-      "publishedAt": "2026-09-16T13:48:18Z",
-      "thumbnail": "https://i.ytimg.com/vi/dOYGoqlk0Z8/maxresdefault.jpg",
-      "durationSeconds": 6474,
-      "durationLabel": "1h 47m",
-      "displayDurationLabel": "🎬 1h 47m • सत्यापित Full Drama (40+ min)",
-      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 1",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T12:48:33.892Z"
-    },
-    {
-      "videoId": "fIgBHN3gKTI",
-      "title": "Love in Slow Motion【Hindi Dub】|| Full Movie - Pyar Tum Se ❤️ | Chinese Drama in Hindi - Dyar CDramas",
-      "publishedAt": "2026-07-24T11:12:06Z",
-      "thumbnail": "https://i.ytimg.com/vi/fIgBHN3gKTI/maxresdefault.jpg",
-      "durationSeconds": 9012,
-      "durationLabel": "2h 30m",
-      "displayDurationLabel": "🎬 2h 30m • सत्यापित Full Drama (40+ min)",
-      "source": "Dyar CDramas",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T12:48:33.892Z"
-    },
-    {
-      "videoId": "zXuIelvpJd4",
-      "title": "Strange School Tales Hindi Dubbed | Korean Horror Movie in Hindi Dubbed | Full Movie",
-      "publishedAt": "2024-11-05T12:44:22Z",
-      "thumbnail": "https://i.ytimg.com/vi/zXuIelvpJd4/maxresdefault.jpg",
-      "durationSeconds": 6761,
-      "durationLabel": "1h 52m",
-      "displayDurationLabel": "🎬 1h 52m • सत्यापित Full Drama (40+ min)",
-      "source": "Reiner Records",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-06T12:48:33.720Z"
     },
     {
       "videoId": "KIlS_1baXIs",
