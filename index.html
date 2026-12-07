@@ -308,7 +308,13 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
     display:block!important;max-width:100%!important;border:0!important;
   }
 }
-.chatItem{gap:9px}.chatRowCalls,.chatHeadingCalls{display:flex;align-items:center;gap:5px;flex:none}.chatCallBtn{width:34px;height:34px;border:1px solid #f3d7e3;border-radius:11px;background:#fff5f9;color:#b91c60;font-size:17px;display:inline-grid;place-items:center;padding:0;cursor:pointer}.chatCallBtn:active{transform:scale(.96)}#chatHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.chatHeadingName{font-weight:850;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chatPhotoButton{min-width:42px;padding:9px 10px;font-size:18px}.chatPhotoButton:disabled{opacity:.45;cursor:not-allowed}.chatPanel .sendRow{display:flex;align-items:center;gap:7px}.chatPanel .sendRow #messageInput{min-width:0;flex:1}</style>
+.chatItem{gap:9px}.chatRowCalls,.chatHeadingCalls{display:flex;align-items:center;gap:5px;flex:none}.chatCallBtn{width:34px;height:34px;border:1px solid #f3d7e3;border-radius:11px;background:#fff5f9;color:#b91c60;font-size:17px;display:inline-grid;place-items:center;padding:0;cursor:pointer}.chatCallBtn:active{transform:scale(.96)}#chatHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}.chatHeadingName{font-weight:850;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chatPhotoButton{min-width:42px;padding:9px 10px;font-size:18px}.chatPhotoButton:disabled{opacity:.45;cursor:not-allowed}.chatPanel .sendRow{display:flex;align-items:center;gap:7px}.chatPanel .sendRow #messageInput{min-width:0;flex:1}
+/* Login-only touch-layer fix: keep the auth form above the splash overlay. */
+#auth{position:relative;z-index:99999;pointer-events:auto}
+#auth .authCard,#auth .authCard *{pointer-events:auto}
+#auth #authSubmit{position:relative;z-index:100000;pointer-events:auto;touch-action:manipulation}
+#splash{z-index:1;pointer-events:none}
+</style>
 </head>
 <body>
 <div id="splash"><div class="splashBrand"><img src="./icon-512-1.png?v=20261201-hq512" alt="ChatPro logo" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto 12px">ChatPro<small>Talk • Share • Play</small></div></div>
