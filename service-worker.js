@@ -14,18 +14,24 @@ firebase.initializeApp({
 
 const chatproMessaging = firebase.messaging();
 chatproMessaging.onBackgroundMessage(payload => {
-  if (payload && payload.notification) return;
   const data = payload && payload.data ? payload.data : {};
+  const isCall = data.type === 'audio_call' || data.type === 'video_call' || !!data.callId;
   const title = data.title || (data.type === 'video_call' ? 'Incoming video call' :
     data.type === 'audio_call' ? 'Incoming audio call' :
     data.type === 'message' ? 'ChatPro • नया मैसेज' : 'ChatPro');
   const options = {
-    body: data.body || 'ChatPro पर आपके लिए नया नोटिफिकेशन है।',
+    body: data.body || (isCall ? 'ChatPro पर कॉल आ रही है।' : 'ChatPro पर आपके लिए नया नोटिफिकेशन है।'),
     icon: '/chatpro/icon-512-1.png',
     badge: '/chatpro/logo-new.png',
-    tag: data.tag || ('chatpro-' + (data.type || 'notice') + '-' + (data.senderUid || Date.now())),
+    tag: data.tag || ('chatpro-' + (data.type || 'notice') + '-' + (data.callId || data.senderUid || Date.now())),
     renotify: true,
-    data: { url: '/chatpro/' }
+    requireInteraction: isCall,
+    vibrate: isCall ? [500, 300, 500, 300, 500] : [180, 100, 180],
+    actions: isCall ? [
+      { action: 'accept', title: 'Accept • उठाएं' },
+      { action: 'decline', title: 'Decline • काटें' }
+    ] : [],
+    data: { url: '/chatpro/', callId: data.callId || '', type: data.type || '' }
   };
   return self.registration.showNotification(title, options);
 });
@@ -34,7 +40,11 @@ chatproMessaging.onBackgroundMessage(payload => {
 self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil((async () => {
-    const target = new URL('/chatpro/', self.location.origin).href;
+    const data = event.notification.data || {};
+    const callId = data.callId || '';
+    const action = event.action === 'accept' ? 'accept' : event.action === 'decline' ? 'decline' : '';
+    const path = '/chatpro/' + (callId && action ? '?callAction=' + action + '&callId=' + encodeURIComponent(callId) : '');
+    const target = new URL(path, self.location.origin).href;
     const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of windows) {
       if (client.url.startsWith(self.location.origin + '/chatpro/')) {
@@ -52,7 +62,7 @@ self.addEventListener('notificationclick', event => {
    Other requests pass through to the network and are not cached here.
 */
 const CACHE_PREFIX = 'chatpro-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v2026.12.01.2';
+const CACHE_NAME = CACHE_PREFIX + 'v2026.12.07.1';
 const APP_SHELL = '/chatpro/index.html';
 
 self.addEventListener('install', event => {
