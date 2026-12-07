@@ -583,7 +583,7 @@ if(authSubmitButton)authSubmitButton.addEventListener("click",async function(){
    if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}
    var cred=await auth.createUserWithEmailAndPassword(email,password);
    await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
-  }else{await auth.signInWithEmailAndPassword(email,password)}
+  }else{await new Promise(function(resolve,reject){var settled=false;var timer=setTimeout(function(){if(!settled){settled=true;reject(new Error("25 सेकंड में Firebase से जवाब नहीं मिला। इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।"))}},25000);auth.signInWithEmailAndPassword(email,password).then(function(result){if(!settled){settled=true;clearTimeout(timer);resolve(result)}},function(error){if(!settled){settled=true;clearTimeout(timer);reject(error)}})})}
  }catch(e){msg("authError",e.message||"Login में समस्या हुई。")}
  finally{authSubmitButton.disabled=false}
 });
