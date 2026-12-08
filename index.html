@@ -1514,7 +1514,7 @@ async function startCall(uid,video){
   localStream.getTracks().forEach(function(t){t.enabled=true});
   pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
   localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});
-  if(callVideo){var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
+  if(callVideo){$("callAvatar").style.display="none";var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
   pc.ontrack=function(e){attachCallRemoteTrack(e,callVideo)};
   pc.onconnectionstatechange=function(){
    if(pc&&pc.connectionState==="connected"){isCalling=false;inCall=true;chatproStopCallTone();chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}
@@ -1664,7 +1664,7 @@ async function answerCall(ref,d){
   if(wantVideo){var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
   pc.ontrack=function(e){attachCallRemoteTrack(e,wantVideo)};
   pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==="connected"){inCall=true;chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}else if(pc&&["failed","disconnected"].includes(pc.connectionState))msg("callStatus","नेटवर्क कमजोर है; दोबारा कनेक्ट करने की कोशिश हो रही है…")};
-  ensureCallRemoteMedia(wantVideo);
+  ensureCallRemoteMedia(!!d.video);
   pc.onicecandidate=function(e){if(e.candidate)ref.collection("calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Incoming call ICE write failed:",err)})};
   await pc.setRemoteDescription(new RTCSessionDescription(d.offer));
   var answer=await pc.createAnswer();await pc.setLocalDescription(answer);
@@ -1673,7 +1673,7 @@ async function answerCall(ref,d){
   if(incomingCallUnsub){incomingCallUnsub();incomingCallUnsub=null}
   if(incomingCallExpiryTimer){clearTimeout(incomingCallExpiryTimer);incomingCallExpiryTimer=null}
   incomingCallRef=null;incomingCallData=null;
-  chatproShowActiveCall(wantVideo);msg("callStatus","कॉल कनेक्ट हो गई।");
+  chatproShowActiveCall(!!d.video);msg("callStatus","कॉल कनेक्ट हो गई।");
   callUnsub=ref.onSnapshot(function(s){if(currentCallId!==ref.id)return;var state=s.data();if(state&&(state.status==="ended"||state.status==="declined"||state.status==="missed"||state.status==="failed"))cleanupCallState()});
   remoteUnsub=ref.collection("callerCandidates").onSnapshot(function(s){if(currentCallId!==ref.id||!pc)return;s.docChanges().forEach(function(c){if(c.type==="added"&&currentCallId===ref.id&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})});
  }catch(e){console.error("Accept call failed:",e);notify("कॉल स्वीकार नहीं हुई: "+(e.message||e));if(activeCallRef)activeCallRef.update({status:"failed",failure:String(e.message||e)}).catch(function(){});cleanupCallState()}
