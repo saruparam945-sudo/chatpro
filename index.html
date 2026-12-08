@@ -16,7 +16,7 @@
 #splash.splash-dismissed,#splash[hidden]{display:none!important;pointer-events:none!important}
 #auth{position:relative;z-index:100000;isolation:isolate;pointer-events:auto}
 #auth .authCard{position:relative;z-index:100001;pointer-events:auto}
-#authSubmit{position:relative;z-index:99999;pointer-events:auto!important;touch-action:manipulation}.authCard{width:min(100%,420px);background:#fff;border-radius:26px;padding:25px;box-shadow:0 18px 55px #8b164533}.brand{font-size:30px;font-weight:900;color:var(--pink);text-align:center}.authCard p{text-align:center;color:var(--muted);margin:4px 0 20px}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0;background:#fff;color:#222}.primary{background:var(--pink);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:750}.secondary{background:#fff;color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700}.authCard .primary{width:100%;margin-top:8px}.switchLine{text-align:center;margin-top:14px;font-size:13px;color:var(--muted)}.switchLine button{border:0;background:none;color:var(--pink);font-weight:800}
+#authSubmit{position:relative!important;z-index:999999!important;pointer-events:auto!important;touch-action:manipulation;isolation:isolate} #auth{z-index:1000000!important;pointer-events:auto!important} #auth .authCard{z-index:1000001!important;pointer-events:auto!important} #splash{pointer-events:none!important} #splash.splash-dismissed,#splash[hidden]{display:none!important;pointer-events:none!important}.authCard{width:min(100%,420px);background:#fff;border-radius:26px;padding:25px;box-shadow:0 18px 55px #8b164533}.brand{font-size:30px;font-weight:900;color:var(--pink);text-align:center}.authCard p{text-align:center;color:var(--muted);margin:4px 0 20px}.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0;background:#fff;color:#222}.primary{background:var(--pink);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:750}.secondary{background:#fff;color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700}.authCard .primary{width:100%;margin-top:8px}.switchLine{text-align:center;margin-top:14px;font-size:13px;color:var(--muted)}.switchLine button{border:0;background:none;color:var(--pink);font-weight:800}
 #app{display:none;width:100%;max-width:100%;min-width:0;margin:0;min-height:100dvh;background:#fff;padding-bottom:82px;box-shadow:0 0 30px #26111a0a}.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5}.topLeft{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#ffe0ec;border:2px solid #ffd0e2}.coin{font-size:12px;background:#fff2cf;color:#8a5c00;padding:6px 9px;border-radius:20px;font-weight:800}.topTitle{font-weight:900;font-size:19px}.iconBtn{border:0;background:#fff0f6;color:var(--pink);width:40px;height:40px;border-radius:50%;font-size:20px}
 .page{display:none;padding:18px 15px 25px;min-height:calc(100dvh - 145px)}.page.active{display:block}.heading{font-size:23px;font-weight:900;margin:0 0 5px}.sub{font-size:13px;color:var(--muted)}.banner{padding:17px;border-radius:19px;background:linear-gradient(120deg,var(--pink),#ff85b4);color:#fff;margin:12px 0 17px}.safety{background:#edf3f8;color:#41566b;padding:13px;border-radius:15px;font-size:12px;line-height:1.5;margin:14px 0}.sectionTitle{font-weight:850;margin:18px 0 10px}.storyRow{display:flex;gap:13px;overflow:auto;padding:8px 0}.story{flex:0 0 66px;text-align:center;font-size:11px;color:var(--muted)}.storyCircle{width:58px;height:58px;border-radius:50%;padding:3px;margin:auto auto 5px;background:linear-gradient(135deg,var(--pink),#ffb14e)}.storyCircle span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--pink);font-size:22px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.userCard,.movieCard{border:1px solid var(--line);border-radius:17px;padding:12px;background:#fff;min-width:0}.userHead{display:flex;align-items:center;gap:9px}.userHead img{width:43px;height:43px;border-radius:50%;object-fit:cover;background:#ffe1ec}.userName{font-weight:800;font-size:14px;overflow-wrap:anywhere}.userMeta{font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;background:#21bd75;border-radius:50%;margin-right:4px}.cardActions{display:flex;gap:7px;margin-top:11px}.cardActions button{flex:1;padding:8px 5px;font-size:12px}.pillRow{display:flex;gap:8px;overflow:auto;margin:12px 0}.pill{border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 13px;color:#9c315e;white-space:nowrap}.pill.active{background:var(--pink);color:#fff;border-color:var(--pink)}
 .bottom{position:fixed;bottom:0;left:0;right:0;transform:none;width:100%;max-width:100%;height:72px;padding:7px 4px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FF1675;border-top:1px solid #FF1675;z-index:10}.bottom button{border:0;background:none;color:#fff;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.bottom button strong{font-size:21px}.bottom button.active{color:#fff;text-shadow:0 0 1px #fff}.bottom button:nth-child(1).active,.bottom button:nth-child(5).active{color:#fff}
@@ -669,8 +669,7 @@ function mountChatproAdFrame(containerId,type,width,height){
   frame.setAttribute("sandbox","allow-scripts allow-same-origin");
   frame.scrolling="no";
   if(type==="300"){
-    frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script>
-</body></html>';
+    frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script></body></html>';
   }else{
     frame.setAttribute("sandbox","allow-scripts allow-same-origin");
     var adW=320,adH=50;frame.width=String(adW);frame.height=String(adH);frame.style.cssText="width:320px;height:50px;max-width:100%;display:block;border:0";frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:320px;height:50px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:50,width:320,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script></body></html>';
@@ -2654,6 +2653,54 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   function openVoiceHost(key,prompt){if(typeof window.openAIHost!=="function"){if(typeof notify==="function")notify("AI RJ सेवा अभी उपलब्ध नहीं है।");return}window.openAIHost(key);var auto=document.getElementById("aiAutoVoice"),input=document.getElementById("aiHostInput");if(auto)auto.checked=true;if(input){input.value=prompt;if(typeof window.aiHostSend==="function")window.aiHostSend();else input.focus();}}
   document.getElementById("openTaraRj").addEventListener("click",function(){openVoiceHost("tara","नमस्ते तारा! एक छोटी मौलिक हिंदी रोमांटिक धुन और उसका मुखड़ा सुनाइए।")});
   document.getElementById("openRiyaRj").addEventListener("click",function(){openVoiceHost("riya","नमस्ते रिया! एक छोटी, मौलिक और प्यारी हिंदी शायरी आवाज़ में सुनाइए।")});
+})();
+</script>
+
+<script>
+/* CP_LOGIN_DIRECT_FAILSAFE_V1 — independent Firebase password-login click path. */
+(function(){
+  "use strict";
+  function showStatus(text,isError){
+    var status=document.getElementById("authError");
+    if(status){status.textContent=text;status.style.color=isError?"#c6284d":"#667085";status.setAttribute("role","status");status.setAttribute("aria-live","polite");}
+  }
+  function releaseAuthSurface(){
+    var splash=document.getElementById("splash"),authBox=document.getElementById("auth"),app=document.getElementById("app");
+    if(splash){splash.classList.add("splash-dismissed");splash.hidden=true;splash.style.setProperty("display","none","important");splash.style.pointerEvents="none";}
+    if(authBox&&app&&getComputedStyle(app).display==="none"&&getComputedStyle(authBox).display==="none")authBox.style.display="flex";
+  }
+  function doLogin(button){
+    var emailEl=document.getElementById("email"),passwordEl=document.getElementById("password");
+    var email=emailEl?emailEl.value.trim():"",password=passwordEl?passwordEl.value:"";
+    if(!email||!password){showStatus("कृपया Email और Password भरें।",true);return;}
+    if(password.length<6){showStatus("Password कम से कम 6 अक्षर का होना चाहिए।",true);return;}
+    if(!window.firebase||!firebase.apps||!firebase.apps.length){showStatus("Firebase अभी तैयार नहीं है। कृपया दोबारा प्रयास करें।",true);return;}
+    var authInstance;
+    try{authInstance=firebase.auth();}catch(error){showStatus(error.message||"Firebase Login उपलब्ध नहीं है।",true);return;}
+    button.disabled=true;button.textContent="Logging in...";showStatus("Firebase से Login हो रहा है…",false);
+    authInstance.signInWithEmailAndPassword(email,password).then(function(){
+      showStatus("Login सफल। ऐप खुल रहा है…",false);
+    }).catch(function(error){
+      showStatus(error&&error.message?error.message:"Login नहीं हो पाया।",true);
+      button.disabled=false;button.textContent="Login";
+    });
+  }
+  function interceptLogin(event){
+    var button=event.target&&event.target.closest?event.target.closest("#authSubmit"):null;
+    if(!button)return;
+    releaseAuthSurface();
+    if((button.textContent||"").trim().toLowerCase()!=="login")return;
+    event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+    if(button.disabled)return;
+    doLogin(button);
+  }
+  document.addEventListener("click",interceptLogin,true);
+  document.addEventListener("keydown",function(event){
+    if(event.key!=="Enter"||!event.target||!["email","password"].includes(event.target.id))return;
+    var button=document.getElementById("authSubmit");
+    if(button&&(button.textContent||"").trim().toLowerCase()==="login"){event.preventDefault();button.click();}
+  },true);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",releaseAuthSurface,{once:true});else releaseAuthSurface();
 })();
 </script>
 </body>
