@@ -1482,6 +1482,16 @@ function ensureCallLocalVideo(){
  media.style.cssText="width:min(34vw,150px);max-height:22dvh;object-fit:cover;border:2px solid #ffffff70;border-radius:14px;background:#111";
  box.appendChild(media);return media;
 }
+async function chatproAttachCallCamera(sender){
+ try{
+  var camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});
+  var track=camera.getVideoTracks()[0];if(!track)throw new Error("कैमरा ट्रैक उपलब्ध नहीं है।");
+  if(!localStream)localStream=new MediaStream();localStream.addTrack(track);
+  if(sender)await sender.replaceTrack(track);
+  var preview=ensureCallLocalVideo();if(preview){preview.srcObject=localStream;preview.play().catch(function(){})}
+  $("callAvatar").style.display="none";$("toggleCallVideo").disabled=false;
+ }catch(e){console.warn("Optional call camera unavailable; continuing with audio:",e);msg("callStatus","कैमरा उपलब्ध नहीं • ऑडियो कॉल जारी है")}
+}
 async function startCall(uid,video){
  cleanupCallState();isCalling=true;
  var ref=null,callVideo=!!video;
@@ -1503,18 +1513,12 @@ async function startCall(uid,video){
   $("callIncomingActions").style.display="none";$("activeCallControls").style.display="flex";$("callAvatar").src=avatar(userMap[uid]||{});
   $("callAvatar").style.display="block";msg("callTitle",callVideo?"वीडियो कॉल":"ऑडियो कॉल");msg("callStatus",calleeOnline?"कॉल रिक्वेस्ट सेव • Ringing...":"कॉल रिक्वेस्ट सेव • Calling...");
   $("callTimer").style.display="none";$("toggleCallVideo").disabled=!callVideo;
-  try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:callVideo?{facingMode:"user"}:false})}
-  catch(mediaError){
-   if(!callVideo)throw mediaError;
-   console.warn("Video camera unavailable; continuing as audio call:",mediaError);
-   callVideo=false;
-   localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-   msg("callStatus","कैमरा उपलब्ध नहीं • ऑडियो कॉल जारी है");
-  }
-  localStream.getTracks().forEach(function(t){t.enabled=true});
+  localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+  localStream.getAudioTracks().forEach(function(t){t.enabled=true});
   pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
-  localStream.getTracks().forEach(function(t){pc.addTrack(t,localStream)});
-  if(callVideo){$("callAvatar").style.display="none";var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
+  localStream.getAudioTracks().forEach(function(t){pc.addTrack(t,localStream)});
+  var outgoingVideoSender=null;
+  if(callVideo)outgoingVideoSender=pc.addTransceiver("video",{direction:"sendrecv"}).sender;
   pc.ontrack=function(e){attachCallRemoteTrack(e,callVideo)};
   pc.onconnectionstatechange=function(){
    if(pc&&pc.connectionState==="connected"){isCalling=false;inCall=true;chatproStopCallTone();chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}
@@ -1527,6 +1531,7 @@ async function startCall(uid,video){
   await ref.update({offer:{type:offer.type,sdp:offer.sdp},video:callVideo,callType:callVideo?"video":"audio",offerReady:true});
   console.info("ChatPro outgoing call saved:",{callId:ref.id,callerUid:me.uid,calleeUid:uid,status:"ringing",callType:callVideo?"video":"audio"});
   chatproSendPush("/fcm/send-call",{callId:ref.id,type:callVideo?"video_call":"audio_call",priority:"high",android:{priority:"HIGH",notification:{channel_id:"calls_high_priority",default_sound:true,sound:"default",visibility:"public"}}});
+  if(callVideo)chatproAttachCallCamera(outgoingVideoSender);
   callUnsub=ref.onSnapshot(async function(s){
    if(currentCallId!==ref.id||!pc)return;var d=s.data();if(!d)return;
    if(d.answer&&!pc.currentRemoteDescription){
@@ -1657,11 +1662,9 @@ async function answerCall(ref,d){
   cleanupCallState();currentCallId=ref.id;chatproStopCallTone();activeCallRef=ref;
   chatproWakeLockStart("friend-call");
   var wantVideo=!!d.video;
-  try{localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:wantVideo?{facingMode:"user"}:false})}
-  catch(mediaError){if(!wantVideo)throw mediaError;console.warn("Incoming video camera unavailable; answering audio:",mediaError);wantVideo=false;localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});msg("callStatus","कैमरा उपलब्ध नहीं • ऑडियो कॉल जारी है")}
+  localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
   pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
-  localStream.getTracks().forEach(function(t){t.enabled=true;pc.addTrack(t,localStream)});
-  if(wantVideo){var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
+  localStream.getAudioTracks().forEach(function(t){t.enabled=true;pc.addTrack(t,localStream)});
   pc.ontrack=function(e){attachCallRemoteTrack(e,!!d.video)};
   pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==="connected"){inCall=true;chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}else if(pc&&["failed","disconnected"].includes(pc.connectionState))msg("callStatus","नेटवर्क कमजोर है; दोबारा कनेक्ट करने की कोशिश हो रही है…")};
   ensureCallRemoteMedia(!!d.video);
@@ -1676,6 +1679,7 @@ async function answerCall(ref,d){
   chatproShowActiveCall(!!d.video);msg("callStatus","कॉल कनेक्ट हो गई।");
   callUnsub=ref.onSnapshot(function(s){if(currentCallId!==ref.id)return;var state=s.data();if(state&&(state.status==="ended"||state.status==="declined"||state.status==="missed"||state.status==="failed"))cleanupCallState()});
   remoteUnsub=ref.collection("callerCandidates").onSnapshot(function(s){if(currentCallId!==ref.id||!pc)return;s.docChanges().forEach(function(c){if(c.type==="added"&&currentCallId===ref.id&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})});
+  if(wantVideo){var incomingVideoTransceiver=pc.getTransceivers().find(function(t){return t.receiver&&t.receiver.track&&t.receiver.track.kind==="video"});chatproAttachCallCamera(incomingVideoTransceiver&&incomingVideoTransceiver.sender)}
  }catch(e){console.error("Accept call failed:",e);notify("कॉल स्वीकार नहीं हुई: "+(e.message||e));if(activeCallRef)activeCallRef.update({status:"failed",failure:String(e.message||e)}).catch(function(){});cleanupCallState()}
 }
 function cleanupCallState(){
