@@ -1662,7 +1662,7 @@ async function answerCall(ref,d){
   pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
   localStream.getTracks().forEach(function(t){t.enabled=true;pc.addTrack(t,localStream)});
   if(wantVideo){var lv=ensureCallLocalVideo();if(lv){lv.srcObject=localStream;lv.play().catch(function(){})}}
-  pc.ontrack=function(e){attachCallRemoteTrack(e,wantVideo)};
+  pc.ontrack=function(e){attachCallRemoteTrack(e,!!d.video)};
   pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==="connected"){inCall=true;chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}else if(pc&&["failed","disconnected"].includes(pc.connectionState))msg("callStatus","नेटवर्क कमजोर है; दोबारा कनेक्ट करने की कोशिश हो रही है…")};
   ensureCallRemoteMedia(!!d.video);
   pc.onicecandidate=function(e){if(e.candidate)ref.collection("calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Incoming call ICE write failed:",err)})};
