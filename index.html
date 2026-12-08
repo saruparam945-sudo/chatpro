@@ -449,6 +449,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
 }
 
 </style>
+ <style id="chatpro-call-video-fix">#callStage{position:relative!important;width:100%;min-height:100%;}#callRemoteMedia{display:flex!important;visibility:visible!important;width:100%!important;max-width:100%!important;min-height:28dvh;align-items:center;justify-content:center;margin:8px 0!important;}#callRemoteMedia video,#remoteVideo{display:block!important;visibility:visible!important;width:100%!important;max-width:100%!important;max-height:64dvh!important;object-fit:contain!important;background:#050505!important;}#callLocalMedia{position:absolute!important;z-index:4!important;top:calc(env(safe-area-inset-top) + 58px)!important;right:8px!important;width:min(32vw,132px)!important;display:block!important;margin:0!important;}#callLocalMedia video,#localVideo{display:block!important;width:100%!important;max-height:20dvh!important;object-fit:cover!important;border:2px solid #fff!important;border-radius:12px!important;background:#111!important;}#callTimer{font-variant-numeric:tabular-nums!important;}</style>
 </head>
 <body>
 <div id="splash"><div class="splashBrand"><img src="./icon-512-1.png?v=20261201-hq512" alt="ChatPro logo" style="width:112px;height:112px;object-fit:contain;display:block;margin:0 auto 12px">ChatPro<small>Talk • Share • Play</small></div></div>
@@ -1164,7 +1165,8 @@ function antaPickLetter(){return antaLetters[Math.floor(Math.random()*antaLetter
 window.__chatproRemoteAudios=window.__chatproRemoteAudios||[];
 async function chatproPlayCoupleRemoteAudios(){var list=window.__chatproRemoteAudios||[],out=document.getElementById("coupleVoiceDiagText"),played=0,lastError=null;for(var i=list.length-1;i>=0;i--){var a=list[i];if(!a||!a.isConnected){list.splice(i,1);continue}try{a.muted=false;a.removeAttribute("muted");a.volume=1.0;var p=a.play();if(p&&p.then)await p;if(a.paused===false)played++}catch(err){lastError=err;console.warn("Couple remote audio play failed:",err&&err.name,err)}}if(out){var d=window.chatproRoomVoiceBridges&&window.chatproRoomVoiceBridges.couple&&window.chatproRoomVoiceBridges.couple.diagnostics?window.chatproRoomVoiceBridges.couple.diagnostics():{remoteTracks:list.length};if(played>0)out.textContent="Remote Audio Tracks: "+d.remoteTracks+" | Speaker: Playing";else if(lastError)out.textContent="Remote Audio Tracks: "+d.remoteTracks+" | Speaker: Blocked - "+(lastError.name||"Error");else out.textContent="Remote Audio Tracks: "+d.remoteTracks+" | Speaker: "+(list.length?"Muted/Blocked":"Waiting")}return played>0;}
 
-var CHATPRO_RTC_CONFIG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.relay.metered.ca:80"},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443"],username:"openrelayproject",credential:"openrelayproject"},/* Add standard.relay.metered.ca only with username/password issued by Metered; OpenRelay static credentials are not interchangeable. */]};
+var CHATPRO_RTC_CONFIG={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.relay.metered.ca:80"},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443"],username:"openrelayproject",credential:"openrelayproject"}]};
+async function chatproCreateCallPeerConnection(){return new RTCPeerConnection(CHATPRO_RTC_CONFIG)}
 document.addEventListener("pointerdown",function(){chatproUnlockRemoteAudio()},true);
 /* Keep the device screen awake while an active live room/call is open. */
 window.chatproWakeLockManager=window.chatproWakeLockManager||(function(){
@@ -1417,7 +1419,7 @@ var pendingCallUid=null,pendingCallVideo=false;function showCallSheet(uid){pendi
  $("callFriendChoices").innerHTML='<div class="sectionTitle">किस दोस्त को कॉल करें?</div>'+html;
  document.querySelectorAll("[data-call-friend]").forEach(function(btn){btn.onclick=function(){startCall(btn.dataset.callFriend,pendingCallVideo)}})
 }$("closeCallSheet").onclick=function(){if(incomingCallRef){var incomingRef=incomingCallRef;cleanupCallState();incomingRef.update({status:"declined",endedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(console.error)}else if(activeCallRef){activeCallRef.update({status:"ended",endedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(console.error);cleanupCallState();return}$("callPanel").style.display="none";pendingCallUid=null};$("audioCallChoice").onclick=function(){pendingCallVideo=false;loadApprovedCallFriends()};$("videoCallChoice").onclick=function(){pendingCallVideo=true;loadApprovedCallFriends()};$("recentRandom").onclick=function(){showCallSheet(null)};$("openLudoGame").onclick=function(){$("ludoBoard").scrollIntoView({behavior:"smooth"})};["findFriendTop","findFriendWide"].forEach(function(id){var el=$(id);if(el)el.onclick=function(){var input=$("userSearch");if(input){input.focus();input.scrollIntoView({behavior:"smooth"})}}});$("chatPage").addEventListener("click",function(e){if(e.target.closest("[data-chat-sub]")){document.querySelectorAll("[data-chat-sub]").forEach(function(b){b.classList.toggle("active",e.target.closest("[data-chat-sub]")===b)})}});document.addEventListener("click",function(e){if(e.target.closest("[data-safe-room]"))notify("लाइव स्ट्रीमिंग अभी उपलब्ध नहीं है। स्वीकृत दोस्तों के साथ कॉल कर सकते हैं।")});
-function ensureCallRemoteMedia(video){var box=$("callRemoteMedia");if(!box){box=document.createElement("div");box.id="callRemoteMedia";box.style.cssText="width:100%;margin:10px 0;text-align:center";var controls=$("activeCallControls");controls.insertBefore(box,controls.firstChild)}box.innerHTML="";var media=document.createElement(video?"video":"audio");media.id="callRemoteStream";media.autoplay=true;media.playsInline=true;if(video){media.style.cssText="width:100%;max-height:42vh;object-fit:cover;border-radius:14px;background:#111"}else media.style.cssText="width:1px;height:1px;opacity:.01";box.appendChild(media);return media}
+function ensureCallRemoteMedia(video){var box=$("callRemoteMedia");if(!box){box=document.createElement("div");box.id="callRemoteMedia";box.className="callRemoteMedia";var stage=$("callStage");if(stage)stage.insertBefore(box,$("callIncomingActions"));else document.body.appendChild(box)}var existing=box.querySelector("video,audio");if(video&&existing&&existing.tagName!=="VIDEO"){try{existing.pause();existing.srcObject=null}catch(e){}existing.remove();existing=null}if(!video&&existing&&existing.tagName!=="AUDIO"){try{existing.pause();existing.srcObject=null}catch(e){}existing.remove();existing=null}var media=existing||document.createElement(video?"video":"audio");media.id=video?"remoteVideo":"callRemoteStream";media.autoplay=true;media.playsInline=true;media.setAttribute("autoplay","");media.setAttribute("playsinline","");if(video){media.muted=false;media.removeAttribute("muted");media.style.cssText="display:block!important;visibility:visible!important;width:100%;height:auto;max-height:64dvh;object-fit:contain;border-radius:14px;background:#050505"}else media.style.cssText="width:1px;height:1px;opacity:.01;position:absolute;pointer-events:none";if(!media.parentNode)box.appendChild(media);return media}
 /* Friend-call ringtone: best-effort foreground audio only; device volume/OS policy remains authoritative. */
 function chatproStopCallTone(){
  if(window.__chatproCallToneTimer){clearInterval(window.__chatproCallToneTimer);window.__chatproCallToneTimer=null}
@@ -1462,14 +1464,16 @@ async function chatproReadCalleePresence(uid){
   return {online:true};
  }catch(e){console.warn("Callee presence lookup failed:",e);return {online:false}}
 }
-function attachCallRemoteTrack(event,video,roomEntry){if(roomEntry){var owner=roomEntry.owner||window.__chatproCoupleRemoteOwner||{};var uid=roomEntry.uid;if(!uid)return;chatproAttachRemoteAudio(owner,uid,event);var media=roomEntry.audio;if(media){media.volume=1.0;if(!window.__chatproRemoteAudios)window.__chatproRemoteAudios=[];if(window.__chatproRemoteAudios.indexOf(media)<0)window.__chatproRemoteAudios.push(media)}if(roomEntry.remoteAudioTrack)roomEntry.remoteAudioTrack.enabled=true;return}var media=$("callRemoteStream")||ensureCallRemoteMedia(video),incoming=event.streams&&event.streams[0];if(incoming&&media.srcObject!==incoming)media.srcObject=incoming;else if(!incoming&&event.track){var stream=media.srcObject instanceof MediaStream?media.srcObject:new MediaStream();if(!stream.getTracks().some(function(t){return t.id===event.track.id}))stream.addTrack(event.track);media.srcObject=stream}media.muted=false;media.removeAttribute("muted");media.volume=1;media.playsInline=true;media.setAttribute("playsinline","");media.play().catch(function(){})}
-function chatproCallTimerStart(){
+function attachCallRemoteTrack(event,video,roomEntry){if(roomEntry){var owner=roomEntry.owner||window.__chatproCoupleRemoteOwner||{};var uid=roomEntry.uid;if(!uid)return;chatproAttachRemoteAudio(owner,uid,event);var roomMedia=roomEntry.audio;if(roomMedia){roomMedia.volume=1.0;if(!window.__chatproRemoteAudios)window.__chatproRemoteAudios=[];if(window.__chatproRemoteAudios.indexOf(roomMedia)<0)window.__chatproRemoteAudios.push(roomMedia)}if(roomEntry.remoteAudioTrack)roomEntry.remoteAudioTrack.enabled=true;return}var isVideo=!!video||(event.track&&event.track.kind==="video"),media=ensureCallRemoteMedia(isVideo),incoming=event.streams&&event.streams[0];if(incoming){if(media.srcObject!==incoming)media.srcObject=incoming}else if(event.track){var stream=media.srcObject instanceof MediaStream?media.srcObject:new MediaStream();if(!stream.getTracks().some(function(t){return t.id===event.track.id}))stream.addTrack(event.track);media.srcObject=stream}if(isVideo){media.id="remoteVideo";media.style.display="block";media.style.visibility="visible";media.muted=false;media.removeAttribute("muted")}else{media.muted=false;media.removeAttribute("muted")}media.volume=1;media.playsInline=true;media.setAttribute("playsinline","");var play=media.play();if(play&&play.catch)play.catch(function(err){console.warn("Remote call media playback blocked:",err);msg("callStatus","वीडियो/ऑडियो चलाने के लिए स्क्रीन पर एक बार टैप करें।")})}
+function chatproCallTimerStart(startAt,callId){
+ var key=callId||currentCallId||"active-call";if(window.__chatproCallTimerCallId===key&&window.__chatproCallDurationTimer)return;
  if(window.__chatproCallDurationTimer)clearInterval(window.__chatproCallDurationTimer);
- var started=Date.now(),el=$("callTimer");
+ var started=Date.now();try{if(startAt&&typeof startAt.toMillis==="function")started=startAt.toMillis();else if(startAt&&typeof startAt.toDate==="function")started=startAt.toDate().getTime();else if(startAt instanceof Date)started=startAt.getTime();else if(typeof startAt==="number"&&startAt>0)started=startAt}catch(e){}
+ window.__chatproCallTimerCallId=key;var el=$("callTimer");
  function paint(){var sec=Math.max(0,Math.floor((Date.now()-started)/1000));if(el){el.style.display="block";el.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}}
  paint();window.__chatproCallDurationTimer=setInterval(paint,1000);
 }
-function chatproCallTimerStop(){if(window.__chatproCallDurationTimer){clearInterval(window.__chatproCallDurationTimer);window.__chatproCallDurationTimer=null}if($("callTimer"))$("callTimer").textContent="00:00"}
+function chatproCallTimerStop(){if(window.__chatproCallDurationTimer){clearInterval(window.__chatproCallDurationTimer);window.__chatproCallDurationTimer=null}window.__chatproCallTimerCallId=null;if($("callTimer"))$("callTimer").textContent="00:00"}
 function chatproShowActiveCall(video){
  $("callPanel").style.display="flex";$("callPicker").style.display="none";$("callStage").style.display="flex";
  $("callIncomingActions").style.display="none";$("activeCallControls").style.display="flex";
@@ -1478,7 +1482,7 @@ function chatproShowActiveCall(video){
 }
 function ensureCallLocalVideo(){
  var box=$("callLocalMedia");if(!box)return null;box.innerHTML="";
- var media=document.createElement("video");media.id="callLocalVideo";media.autoplay=true;media.playsInline=true;media.muted=true;media.setAttribute("playsinline","");
+ var media=document.createElement("video");media.id="localVideo";media.autoplay=true;media.playsInline=true;media.muted=true;media.setAttribute("playsinline","");
  media.style.cssText="width:min(34vw,150px);max-height:22dvh;object-fit:cover;border:2px solid #ffffff70;border-radius:14px;background:#111";
  box.appendChild(media);return media;
 }
@@ -1515,7 +1519,7 @@ async function startCall(uid,video){
   $("callTimer").style.display="none";$("toggleCallVideo").disabled=!callVideo;
   localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
   localStream.getAudioTracks().forEach(function(t){t.enabled=true});
-  pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
+  pc=await chatproCreateCallPeerConnection();
   localStream.getAudioTracks().forEach(function(t){pc.addTrack(t,localStream)});
   var outgoingVideoSender=null;
   if(callVideo)outgoingVideoSender=pc.addTransceiver("video",{direction:"sendrecv"}).sender;
@@ -1534,6 +1538,7 @@ async function startCall(uid,video){
   if(callVideo)chatproAttachCallCamera(outgoingVideoSender);
   callUnsub=ref.onSnapshot(async function(s){
    if(currentCallId!==ref.id||!pc)return;var d=s.data();if(!d)return;
+   if(d.status==="accepted"||d.status==="answered"){chatproShowActiveCall(callVideo);chatproCallTimerStart(d.acceptedAt||d.answeredAt,ref.id)}
    if(d.answer&&!pc.currentRemoteDescription){
     if(outgoingCallExpiryTimer){clearTimeout(outgoingCallExpiryTimer);outgoingCallExpiryTimer=null}
     chatproStopCallTone();await pc.setRemoteDescription(new RTCSessionDescription(d.answer));
@@ -1663,7 +1668,7 @@ async function answerCall(ref,d){
   chatproWakeLockStart("friend-call");
   var wantVideo=!!d.video;
   localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-  pc=new RTCPeerConnection(CHATPRO_RTC_CONFIG);
+  pc=await chatproCreateCallPeerConnection();
   localStream.getAudioTracks().forEach(function(t){t.enabled=true;pc.addTrack(t,localStream)});
   pc.ontrack=function(e){attachCallRemoteTrack(e,!!d.video)};
   pc.onconnectionstatechange=function(){if(pc&&pc.connectionState==="connected"){inCall=true;chatproCallTimerStart();msg("callStatus","कॉल कनेक्ट हो गई।")}else if(pc&&["failed","disconnected"].includes(pc.connectionState))msg("callStatus","नेटवर्क कमजोर है; दोबारा कनेक्ट करने की कोशिश हो रही है…")};
@@ -1671,12 +1676,12 @@ async function answerCall(ref,d){
   pc.onicecandidate=function(e){if(e.candidate)ref.collection("calleeCandidates").add(e.candidate.toJSON()).catch(function(err){console.warn("Incoming call ICE write failed:",err)})};
   await pc.setRemoteDescription(new RTCSessionDescription(d.offer));
   var answer=await pc.createAnswer();await pc.setLocalDescription(answer);
-  await ref.update({answer:{type:answer.type,sdp:answer.sdp},status:"answered",answeredAt:firebase.firestore.FieldValue.serverTimestamp(),calleeVideo:wantVideo});
+  await ref.update({answer:{type:answer.type,sdp:answer.sdp},status:"accepted",acceptedAt:firebase.firestore.FieldValue.serverTimestamp(),answeredAt:firebase.firestore.FieldValue.serverTimestamp(),calleeVideo:wantVideo});
   activeCallRef=ref;currentCallId=ref.id;inCall=true;isCalling=false;
   if(incomingCallUnsub){incomingCallUnsub();incomingCallUnsub=null}
   if(incomingCallExpiryTimer){clearTimeout(incomingCallExpiryTimer);incomingCallExpiryTimer=null}
   incomingCallRef=null;incomingCallData=null;
-  chatproShowActiveCall(!!d.video);msg("callStatus","कॉल कनेक्ट हो गई।");
+  chatproShowActiveCall(!!d.video);chatproCallTimerStart(null,ref.id);msg("callStatus","कॉल कनेक्ट हो गई।");
   callUnsub=ref.onSnapshot(function(s){if(currentCallId!==ref.id)return;var state=s.data();if(state&&(state.status==="ended"||state.status==="declined"||state.status==="missed"||state.status==="failed"))cleanupCallState()});
   remoteUnsub=ref.collection("callerCandidates").onSnapshot(function(s){if(currentCallId!==ref.id||!pc)return;s.docChanges().forEach(function(c){if(c.type==="added"&&currentCallId===ref.id&&pc)pc.addIceCandidate(new RTCIceCandidate(c.doc.data())).catch(console.error)})});
   if(wantVideo){var incomingVideoTransceiver=pc.getTransceivers().find(function(t){return t.receiver&&t.receiver.track&&t.receiver.track.kind==="video"});chatproAttachCallCamera(incomingVideoTransceiver&&incomingVideoTransceiver.sender)}
