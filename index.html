@@ -665,23 +665,6 @@ function mountChatproAdFrame(containerId,type,width,height){
   frame.scrolling="no";
   if(type==="300"){
     frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;width:300px;height:250px;overflow:hidden"><script>var atOptions={key:"8977a76d02af35c2550aefab1ea1354e",format:"iframe",height:250,width:300,params:{}};<\/script><script async src="https://www.highperformanceformat.com/8977a76d02af35c2550aefab1ea1354e/invoke.js" type="text/javascript"><\/script>
-<script>
-/* CP_LIVE_MOVIES_RADIO_WIRING_V1 — uses existing, tested room/player/AI entry points only */
-(function(){
-  var moviesTab=document.getElementById("moviesSubTab"),radioTab=document.getElementById("radioSubTab"),moviesPanel=document.getElementById("moviesSubPanel"),radioPanel=document.getElementById("radioSubPanel");
-  if(!moviesTab||!radioTab||!moviesPanel||!radioPanel)return;
-  function selectSubTab(which){var isRadio=which==="radio";moviesPanel.hidden=isRadio;radioPanel.hidden=!isRadio;moviesTab.classList.toggle("active",!isRadio);radioTab.classList.toggle("active",isRadio);moviesTab.setAttribute("aria-selected",String(!isRadio));radioTab.setAttribute("aria-selected",String(isRadio));}
-  moviesTab.addEventListener("click",function(){selectSubTab("movies")});radioTab.addEventListener("click",function(){selectSubTab("radio")});
-  function syncFeatured(){var card=document.querySelector("#movieGrid .movieCard[data-movie]"),banner=document.getElementById("featuredMovie");if(!card||!banner)return;var title=card.querySelector(".movieTitle"),meta=card.querySelector(".userMeta"),img=card.querySelector("img"),image=img&&img.getAttribute("src");document.getElementById("featuredMovieTitle").textContent=title?title.textContent:"";document.getElementById("featuredMovieDuration").textContent=meta?meta.textContent:"";banner.querySelector(".featuredMovieImage").style.backgroundImage=image?'url("'+image.replace(/["\\]/g,"")+'")':"none";banner.dataset.videoId=card.dataset.movie;banner.dataset.title=title?title.textContent:"Hindi Dubbed Movie";banner.hidden=false;}
-  var grid=document.getElementById("movieGrid");if(grid&&window.MutationObserver){new MutationObserver(syncFeatured).observe(grid,{childList:true,subtree:true,characterData:true})}setTimeout(syncFeatured,0);setTimeout(syncFeatured,500);setTimeout(syncFeatured,1800);
-  document.getElementById("featuredMoviePlay").addEventListener("click",function(){var card=document.querySelector("#movieGrid .movieCard[data-movie]");if(card)card.click();});
-  document.getElementById("startRjShow").addEventListener("click",function(){var open=document.getElementById("roomCreateOpen"),title=document.getElementById("roomTitle");if(!window.me){if(typeof notify==="function")notify("लाइव RJ शो शुरू करने के लिए पहले लॉगिन करें।");return}if(title)title.value="Live RJ Show";if(open)open.click();var create=document.getElementById("createAudioRoom");if(create){create.scrollIntoView({block:"nearest",behavior:"smooth"});create.focus();}});
-  document.getElementById("openLiveMusic").addEventListener("click",function(){var launch=document.getElementById("openKaraoke");if(launch)launch.click();else{var fallback=document.querySelector('[data-party-action="sing"]');if(fallback)fallback.click();else if(typeof notify==="function")notify("Singing Stage का मौजूदा लॉन्चर उपलब्ध नहीं है।");}});
-  function openVoiceHost(key,prompt){if(typeof window.openAIHost!=="function"){if(typeof notify==="function")notify("AI RJ सेवा अभी उपलब्ध नहीं है।");return}window.openAIHost(key);var auto=document.getElementById("aiAutoVoice"),input=document.getElementById("aiHostInput");if(auto)auto.checked=true;if(input){input.value=prompt;if(typeof window.aiHostSend==="function")window.aiHostSend();else input.focus();}}
-  document.getElementById("openTaraRj").addEventListener("click",function(){openVoiceHost("tara","नमस्ते तारा! एक छोटी मौलिक हिंदी रोमांटिक धुन और उसका मुखड़ा सुनाइए।")});
-  document.getElementById("openRiyaRj").addEventListener("click",function(){openVoiceHost("riya","नमस्ते रिया! एक छोटी, मौलिक और प्यारी हिंदी शायरी आवाज़ में सुनाइए।")});
-})();
-</script>
 </body></html>';
   }else{
     frame.setAttribute("sandbox","allow-scripts allow-same-origin");
@@ -2651,6 +2634,23 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   $("mahiRedYard").addEventListener("click",function(e){var b=e.target.closest("[data-ludo-token]");if(b){var p=b.dataset.ludoToken.split(":");move(p[0],Number(p[1]))}});
 })();;
 
+</script>
+<script>
+/* CP_LIVE_MOVIES_RADIO_WIRING_V1 — uses existing, tested room/player/AI entry points only */
+(function(){
+  var moviesTab=document.getElementById("moviesSubTab"),radioTab=document.getElementById("radioSubTab"),moviesPanel=document.getElementById("moviesSubPanel"),radioPanel=document.getElementById("radioSubPanel");
+  if(!moviesTab||!radioTab||!moviesPanel||!radioPanel)return;
+  function selectSubTab(which){var isRadio=which==="radio";moviesPanel.hidden=isRadio;radioPanel.hidden=!isRadio;moviesTab.classList.toggle("active",!isRadio);radioTab.classList.toggle("active",isRadio);moviesTab.setAttribute("aria-selected",String(!isRadio));radioTab.setAttribute("aria-selected",String(isRadio));}
+  moviesTab.addEventListener("click",function(){selectSubTab("movies")});radioTab.addEventListener("click",function(){selectSubTab("radio")});
+  function syncFeatured(){var card=document.querySelector("#movieGrid .movieCard[data-movie]"),banner=document.getElementById("featuredMovie");if(!card||!banner)return;var title=card.querySelector(".movieTitle"),meta=card.querySelector(".userMeta"),img=card.querySelector("img"),image=img&&img.getAttribute("src");document.getElementById("featuredMovieTitle").textContent=title?title.textContent:"";document.getElementById("featuredMovieDuration").textContent=meta?meta.textContent:"";banner.querySelector(".featuredMovieImage").style.backgroundImage=image?'url("'+image.replace(/["\\]/g,"")+'")':"none";banner.dataset.videoId=card.dataset.movie;banner.dataset.title=title?title.textContent:"Hindi Dubbed Movie";banner.hidden=false;}
+  var grid=document.getElementById("movieGrid");if(grid&&window.MutationObserver){new MutationObserver(syncFeatured).observe(grid,{childList:true,subtree:true,characterData:true})}setTimeout(syncFeatured,0);setTimeout(syncFeatured,500);setTimeout(syncFeatured,1800);
+  document.getElementById("featuredMoviePlay").addEventListener("click",function(){var card=document.querySelector("#movieGrid .movieCard[data-movie]");if(card)card.click();});
+  document.getElementById("startRjShow").addEventListener("click",function(){var open=document.getElementById("roomCreateOpen"),title=document.getElementById("roomTitle");if(!window.me){if(typeof notify==="function")notify("लाइव RJ शो शुरू करने के लिए पहले लॉगिन करें।");return}if(title)title.value="Live RJ Show";if(open)open.click();var create=document.getElementById("createAudioRoom");if(create){create.scrollIntoView({block:"nearest",behavior:"smooth"});create.focus();}});
+  document.getElementById("openLiveMusic").addEventListener("click",function(){var launch=document.getElementById("openKaraoke");if(launch)launch.click();else{var fallback=document.querySelector('[data-party-action="sing"]');if(fallback)fallback.click();else if(typeof notify==="function")notify("Singing Stage का मौजूदा लॉन्चर उपलब्ध नहीं है।");}});
+  function openVoiceHost(key,prompt){if(typeof window.openAIHost!=="function"){if(typeof notify==="function")notify("AI RJ सेवा अभी उपलब्ध नहीं है।");return}window.openAIHost(key);var auto=document.getElementById("aiAutoVoice"),input=document.getElementById("aiHostInput");if(auto)auto.checked=true;if(input){input.value=prompt;if(typeof window.aiHostSend==="function")window.aiHostSend();else input.focus();}}
+  document.getElementById("openTaraRj").addEventListener("click",function(){openVoiceHost("tara","नमस्ते तारा! एक छोटी मौलिक हिंदी रोमांटिक धुन और उसका मुखड़ा सुनाइए।")});
+  document.getElementById("openRiyaRj").addEventListener("click",function(){openVoiceHost("riya","नमस्ते रिया! एक छोटी, मौलिक और प्यारी हिंदी शायरी आवाज़ में सुनाइए।")});
+})();
 </script>
 </body>
 </html>
