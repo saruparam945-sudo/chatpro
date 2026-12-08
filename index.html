@@ -1466,7 +1466,7 @@ function attachCallRemoteTrack(event,video,roomEntry){if(roomEntry){var owner=ro
 function chatproCallTimerStart(){
  if(window.__chatproCallDurationTimer)clearInterval(window.__chatproCallDurationTimer);
  var started=Date.now(),el=$("callTimer");
- function paint(){var sec=Math.max(0,Math.floor((Date.now()-started)/1000));if(el)el.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}
+ function paint(){var sec=Math.max(0,Math.floor((Date.now()-started)/1000));if(el){el.style.display="block";el.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")}}
  paint();window.__chatproCallDurationTimer=setInterval(paint,1000);
 }
 function chatproCallTimerStop(){if(window.__chatproCallDurationTimer){clearInterval(window.__chatproCallDurationTimer);window.__chatproCallDurationTimer=null}if($("callTimer"))$("callTimer").textContent="00:00"}
