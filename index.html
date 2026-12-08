@@ -492,7 +492,7 @@ html,body{width:100%;min-width:0;max-width:100%;margin:0;overflow-x:hidden;-webk
       var a=document.getElementById("auth");if(a)a.style.display="flex";
     }
   }
-  window.setTimeout(releaseSplash,1200);
+  window.setTimeout(releaseSplash,2000);
   window.addEventListener("error",function(){window.setTimeout(releaseSplash,0)},{once:true});
 })();
 </script>
@@ -759,8 +759,7 @@ function showAuth(){ window.db=db;window.auth=auth;window.me=me;$("app").style.d
 function switchMode(signup){$("signupFields").style.display=signup?"block":"none";$("authSubmit").textContent=signup?"Create account":"Login";$("switchText").textContent=signup?"Already have an account?":"नया अकाउंट बनाना है?";$("switchAuth").textContent=signup?"Login":"Sign Up";$("password").autocomplete=signup?"new-password":"current-password"}
 var signupMode=false;
 $("switchAuth").addEventListener("click",function(){signupMode=!signupMode;switchMode(signupMode)});
-$("authSubmit").addEventListener("click",async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}});
-var callRecentsUnsubs=[];
+$("authSubmit").onclick=async function(){msg("authError","");var email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6){msg("authError","सही Email और कम से कम 6 अक्षर का Password भरें।");return}try{if(signupMode){var name=$("name").value.trim(),city=$("city").value.trim(),state=$("state").value,language=$("language").value;if(!name||!city||!state){msg("authError","नाम, शहर और राज्य भरें।");return}var cred=await auth.createUserWithEmailAndPassword(email,password);await db.collection("public_profiles").doc(cred.user.uid).set({uid:cred.user.uid,name:name,username:email.split("@")[0],city:city,state:state,language:language,photoURL:"",online:true,discoverable:true,coinBalance:250,welcomeBonusGranted:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}else{await auth.signInWithEmailAndPassword(email,password)}}catch(e){msg("authError",e.message||"Login में समस्या हुई।")}};var callRecentsUnsubs=[];
 function loadCallRecents(){
   callRecentsUnsubs.forEach(function(unsub){try{unsub()}catch(e){}});
   callRecentsUnsubs=[];
