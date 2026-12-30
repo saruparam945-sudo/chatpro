@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T13:39:00.027Z",
+  "updatedAt": "2026-12-30T23:15:29.264Z",
   "source": "YouTube Data API search.list + channel uploads playlists + videos.list metadata verification",
   "minimumDurationSeconds": 2400,
   "movies": [
     {
-      "videoId": "vnFjR1ahGpo",
-      "title": "AURORA : Scarlett Johansson | New Action Movie 2026 | Full Movie 4K #actionmovies",
-      "publishedAt": "2026-12-26T18:00:38Z",
-      "thumbnail": "https://i.ytimg.com/vi/vnFjR1ahGpo/maxresdefault.jpg",
-      "durationSeconds": 5552,
-      "durationLabel": "1h 32m",
-      "displayDurationLabel": "🎬 1h 32m • सत्यापित Full Drama (40+ min)",
-      "source": "Joy Drama",
+      "videoId": "vKl7bmmb6gs",
+      "title": "【Hindi Dubbed)The Sweetest Love |Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-12-30T13:48:45Z",
+      "thumbnail": "https://i.ytimg.com/vi/vKl7bmmb6gs/maxresdefault.jpg",
+      "durationSeconds": 7498,
+      "durationLabel": "2h 4m",
+      "displayDurationLabel": "🎬 2h 4m • सत्यापित Full Drama (40+ min)",
+      "source": "Cdrama Central",
       "category": "drama",
       "tags": [
         "Hindi Dubbed",
@@ -20,7 +20,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.061Z"
     },
     {
       "videoId": "9kRn_7gGp6Q",
@@ -38,7 +38,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "MjDAfjQO6jw",
@@ -56,7 +56,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.461Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "a7-dY_MZUqc",
@@ -74,7 +74,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.723Z"
+      "verifiedAt": "2026-12-30T23:15:28.195Z"
     },
     {
       "videoId": "jp98E5V_8ok",
@@ -92,7 +92,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.461Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "jve9YLfq60I",
@@ -110,7 +110,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.835Z"
+      "verifiedAt": "2026-12-30T23:15:28.305Z"
     },
     {
       "videoId": "ZLAU4PtN4Ow",
@@ -128,7 +128,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.835Z"
+      "verifiedAt": "2026-12-30T23:15:28.305Z"
     },
     {
       "videoId": "44ZcalbMsRY",
@@ -146,7 +146,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.835Z"
+      "verifiedAt": "2026-12-30T23:15:28.305Z"
     },
     {
       "videoId": "hyS7fCcl6-E",
@@ -164,7 +164,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.461Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "eKvwMr1ckyI",
@@ -182,7 +182,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "sui0n48vzv0",
@@ -200,7 +200,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.835Z"
+      "verifiedAt": "2026-12-30T23:15:28.305Z"
     },
     {
       "videoId": "IxzrivX0vLE",
@@ -218,7 +218,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.723Z"
+      "verifiedAt": "2026-12-30T23:15:28.195Z"
     },
     {
       "videoId": "prWEtfo4JBw",
@@ -236,7 +236,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "_E1ai2Czh0Q",
@@ -254,7 +254,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "He3DtzcBKyY",
@@ -272,7 +272,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "QTZaJAja2dI",
@@ -290,7 +290,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.624Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "D9pq-imvmes",
@@ -308,7 +308,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.108Z"
+      "verifiedAt": "2026-12-30T23:15:28.622Z"
     },
     {
       "videoId": "S2anbatguKA",
@@ -326,7 +326,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "jrYFOTpCodU",
@@ -344,7 +344,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "VjPpNazlyEw",
@@ -362,7 +362,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.108Z"
+      "verifiedAt": "2026-12-30T23:15:28.622Z"
     },
     {
       "videoId": "KdNarIOQmEc",
@@ -380,7 +380,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.108Z"
+      "verifiedAt": "2026-12-30T23:15:28.622Z"
     },
     {
       "videoId": "-PTVSstJksI",
@@ -398,7 +398,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.108Z"
+      "verifiedAt": "2026-12-30T23:15:28.622Z"
     },
     {
       "videoId": "YfsseYGv3VI",
@@ -416,7 +416,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "ffd_RXdVY1s",
@@ -434,7 +434,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "khywBXsnddA",
@@ -452,7 +452,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "89K1g4FHfZA",
@@ -470,7 +470,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "bi5F2ktoce4",
@@ -488,7 +488,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "bHn5FWJJ9LA",
@@ -506,7 +506,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "YfxoL_JOg-c",
@@ -524,7 +524,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "lZIESynztCA",
@@ -542,7 +542,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "ZHldU3HDToA",
@@ -560,7 +560,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "FBXskz7aNIM",
@@ -578,7 +578,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.462Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "7XR45pCD9Dg",
@@ -596,7 +596,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.856Z"
     },
     {
       "videoId": "AE7hH_579P4",
@@ -614,7 +614,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "OULg9t4etTQ",
@@ -632,7 +632,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.857Z"
     },
     {
       "videoId": "QqWLJl4EnqU",
@@ -650,7 +650,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "VO4bVEuUr7U",
@@ -668,7 +668,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "B7PSwp-LRy4",
@@ -686,7 +686,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "QjLg2T7AqY0",
@@ -704,7 +704,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "HTFWQcLkRnY",
@@ -722,7 +722,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "I6jmrUr5v1U",
@@ -740,7 +740,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "voG5OmjvjWA",
@@ -758,7 +758,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "VCVFWjJtDEI",
@@ -776,7 +776,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "s4TZaM_Z9XI",
@@ -794,7 +794,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "280t0lF9DYo",
@@ -812,7 +812,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.577Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "kQdtqbgYDLU",
@@ -830,7 +830,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.578Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "6gnBuuk9_h0",
@@ -848,7 +848,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.578Z"
+      "verifiedAt": "2026-12-30T23:15:28.948Z"
     },
     {
       "videoId": "m85zSviRMSc",
@@ -866,7 +866,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.578Z"
+      "verifiedAt": "2026-12-30T23:15:28.949Z"
     },
     {
       "videoId": "Wo1clWSXk2A",
@@ -884,7 +884,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:28.949Z"
     },
     {
       "videoId": "IL6sZ-E_FqA",
@@ -902,7 +902,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "g_WcmE7VsvE",
@@ -920,7 +920,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "M62-ZN4Te84",
@@ -938,7 +938,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "s4JhEermeqA",
@@ -956,7 +956,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "t1USlahYm4Q",
@@ -974,7 +974,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "Bbr15CHvVno",
@@ -992,7 +992,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "FcUU-kfgGPI",
@@ -1010,7 +1010,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.734Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "4ECl3Db5NIk",
@@ -1028,7 +1028,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "RpWyyg-yVgA",
@@ -1046,7 +1046,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "d20REahu2us",
@@ -1064,7 +1064,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "8VsGO9ksRSE",
@@ -1082,7 +1082,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "cV7LsykjIM8",
@@ -1100,7 +1100,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "J1UjJ0AN05k",
@@ -1118,7 +1118,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "uLy2t-AXMNQ",
@@ -1136,7 +1136,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "m4wzfWZ_pfQ",
@@ -1154,7 +1154,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "g0uCU8mvmdY",
@@ -1172,7 +1172,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "0dhK6mlyobc",
@@ -1190,7 +1190,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "_uDqiu2eilg",
@@ -1208,7 +1208,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "kCC0wOVyLsI",
@@ -1226,7 +1226,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "7iswgoRfLi8",
@@ -1244,7 +1244,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "gwViDB3pHa8",
@@ -1262,7 +1262,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "znBoTwaEl-4",
@@ -1280,7 +1280,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "V2gDsqV9Pcw",
@@ -1298,7 +1298,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "eKwcg4mveTg",
@@ -1316,7 +1316,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "tK0v1hD0IjA",
@@ -1334,7 +1334,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "QqjZ0CPZF0g",
@@ -1352,7 +1352,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.735Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "0teRs1NVPVQ",
@@ -1370,7 +1370,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.052Z"
     },
     {
       "videoId": "N5Z7QJLBJtA",
@@ -1388,7 +1388,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "iLtMOQQnvPo",
@@ -1406,7 +1406,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "zXuIelvpJd4",
@@ -1424,7 +1424,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
     },
     {
       "videoId": "sSTbOXIpa78",
@@ -1442,7 +1442,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.723Z"
+      "verifiedAt": "2026-12-30T23:15:28.195Z"
     },
     {
       "videoId": "RH_Pso34ZYg",
@@ -1460,7 +1460,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "msTBkFIJdaw",
@@ -1478,7 +1478,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "VaHNFeCM5WI",
@@ -1496,7 +1496,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "9RHM4b5Dy_Y",
@@ -1514,7 +1514,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "XMeJfJ19ikI",
@@ -1532,7 +1532,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "mOfvU3UXDns",
@@ -1550,7 +1550,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "tZ1y6KUeClE",
@@ -1568,7 +1568,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "Dm_HYcmN1J4",
@@ -1586,7 +1586,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "-j5ciMyUh6o",
@@ -1604,133 +1604,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "4Ouv5hTYyBU",
-      "title": "जाग उठा शैतान | The Boy | Hindi Dubbed Full Movie | Horror Mystery Thriller Movie | Latest Movie",
-      "publishedAt": "2024-07-26T10:30:01Z",
-      "thumbnail": "https://i.ytimg.com/vi/4Ouv5hTYyBU/maxresdefault.jpg",
-      "durationSeconds": 5834,
-      "durationLabel": "1h 37m",
-      "displayDurationLabel": "🎬 1h 37m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "CTWfKaZL4P4",
-      "title": "The Lake | द लेक | Hindi Dubbed Full Movie | Latest Horror Sci-Fi Thriller Movie | Premiere",
-      "publishedAt": "2024-07-19T10:30:05Z",
-      "thumbnail": "https://i.ytimg.com/vi/CTWfKaZL4P4/maxresdefault.jpg",
-      "durationSeconds": 6241,
-      "durationLabel": "1h 44m",
-      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "vbySxfIOtu8",
-      "title": "द थीव्स | The Thieves | Korean Dubbed Full Movie | Superhit Action Comedy Movie | Latest Film",
-      "publishedAt": "2024-07-12T11:30:26Z",
-      "thumbnail": "https://i.ytimg.com/vi/vbySxfIOtu8/maxresdefault.jpg",
-      "durationSeconds": 8124,
-      "durationLabel": "2h 15m",
-      "displayDurationLabel": "🎬 2h 15m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "-DvX3aqKDfY",
-      "title": "एक अजूबा 2 | Monster Hunt  2 |  Hindi Dubbed Full Movie | Fantasy Action Adventure Movie",
-      "publishedAt": "2024-07-05T10:30:00Z",
-      "thumbnail": "https://i.ytimg.com/vi/-DvX3aqKDfY/maxresdefault.jpg",
-      "durationSeconds": 6612,
-      "durationLabel": "1h 50m",
-      "displayDurationLabel": "🎬 1h 50m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "Rfcm83A3lOw",
-      "title": "【Full Movie】प्यारा बॉडीगार्ड 〘Hindi DUBBED〙| Romantic movie | CEO and bodyguard",
-      "publishedAt": "2024-06-22T13:30:20Z",
-      "thumbnail": "https://i.ytimg.com/vi/Rfcm83A3lOw/maxresdefault.jpg",
-      "durationSeconds": 9462,
-      "durationLabel": "2h 37m",
-      "displayDurationLabel": "🎬 2h 37m • सत्यापित Full Drama (40+ min)",
-      "source": "C-Drama Mahal",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:58.625Z"
-    },
-    {
-      "videoId": "lPsZtCv78PA",
-      "title": "जानवर | Conan The Barbarian |  Hindi Dubbed Full Movie | Superhit Action Adventure Fantasy Movie",
-      "publishedAt": "2024-06-14T10:30:13Z",
-      "thumbnail": "https://i.ytimg.com/vi/lPsZtCv78PA/maxresdefault.jpg",
-      "durationSeconds": 6580,
-      "durationLabel": "1h 49m",
-      "displayDurationLabel": "🎬 1h 49m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
-    },
-    {
-      "videoId": "sq9KOTZ3-4Q",
-      "title": "एक अजूबा | Monster Hunt | Hindi Dubbed Full Movie | Superhit Fantasy Action Adventure Movie",
-      "publishedAt": "2024-05-31T10:30:17Z",
-      "thumbnail": "https://i.ytimg.com/vi/sq9KOTZ3-4Q/maxresdefault.jpg",
-      "durationSeconds": 7023,
-      "durationLabel": "1h 57m",
-      "displayDurationLabel": "🎬 1h 57m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T13:38:59.851Z"
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
     },
     {
       "videoId": "ljqrIUmlM2A",
@@ -1748,7 +1622,151 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-30T04:53:24.843Z"
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
+    },
+    {
+      "videoId": "4Ouv5hTYyBU",
+      "title": "जाग उठा शैतान | The Boy | Hindi Dubbed Full Movie | Horror Mystery Thriller Movie | Latest Movie",
+      "publishedAt": "2024-07-26T10:30:01Z",
+      "thumbnail": "https://i.ytimg.com/vi/4Ouv5hTYyBU/maxresdefault.jpg",
+      "durationSeconds": 5834,
+      "durationLabel": "1h 37m",
+      "displayDurationLabel": "🎬 1h 37m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "CTWfKaZL4P4",
+      "title": "The Lake | द लेक | Hindi Dubbed Full Movie | Latest Horror Sci-Fi Thriller Movie | Premiere",
+      "publishedAt": "2024-07-19T10:30:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/CTWfKaZL4P4/maxresdefault.jpg",
+      "durationSeconds": 6241,
+      "durationLabel": "1h 44m",
+      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "vbySxfIOtu8",
+      "title": "द थीव्स | The Thieves | Korean Dubbed Full Movie | Superhit Action Comedy Movie | Latest Film",
+      "publishedAt": "2024-07-12T11:30:26Z",
+      "thumbnail": "https://i.ytimg.com/vi/vbySxfIOtu8/maxresdefault.jpg",
+      "durationSeconds": 8124,
+      "durationLabel": "2h 15m",
+      "displayDurationLabel": "🎬 2h 15m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "-DvX3aqKDfY",
+      "title": "एक अजूबा 2 | Monster Hunt  2 |  Hindi Dubbed Full Movie | Fantasy Action Adventure Movie",
+      "publishedAt": "2024-07-05T10:30:00Z",
+      "thumbnail": "https://i.ytimg.com/vi/-DvX3aqKDfY/maxresdefault.jpg",
+      "durationSeconds": 6612,
+      "durationLabel": "1h 50m",
+      "displayDurationLabel": "🎬 1h 50m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "Rfcm83A3lOw",
+      "title": "【Full Movie】प्यारा बॉडीगार्ड 〘Hindi DUBBED〙| Romantic movie | CEO and bodyguard",
+      "publishedAt": "2024-06-22T13:30:20Z",
+      "thumbnail": "https://i.ytimg.com/vi/Rfcm83A3lOw/maxresdefault.jpg",
+      "durationSeconds": 9462,
+      "durationLabel": "2h 37m",
+      "displayDurationLabel": "🎬 2h 37m • सत्यापित Full Drama (40+ min)",
+      "source": "C-Drama Mahal",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:28.062Z"
+    },
+    {
+      "videoId": "lPsZtCv78PA",
+      "title": "जानवर | Conan The Barbarian |  Hindi Dubbed Full Movie | Superhit Action Adventure Fantasy Movie",
+      "publishedAt": "2024-06-14T10:30:13Z",
+      "thumbnail": "https://i.ytimg.com/vi/lPsZtCv78PA/maxresdefault.jpg",
+      "durationSeconds": 6580,
+      "durationLabel": "1h 49m",
+      "displayDurationLabel": "🎬 1h 49m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "sq9KOTZ3-4Q",
+      "title": "एक अजूबा | Monster Hunt | Hindi Dubbed Full Movie | Superhit Fantasy Action Adventure Movie",
+      "publishedAt": "2024-05-31T10:30:17Z",
+      "thumbnail": "https://i.ytimg.com/vi/sq9KOTZ3-4Q/maxresdefault.jpg",
+      "durationSeconds": 7023,
+      "durationLabel": "1h 57m",
+      "displayDurationLabel": "🎬 1h 57m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T23:15:29.145Z"
+    },
+    {
+      "videoId": "vnFjR1ahGpo",
+      "title": "AURORA : Scarlett Johansson | New Action Movie 2026 | Full Movie 4K #actionmovies",
+      "publishedAt": "2026-12-26T18:00:38Z",
+      "thumbnail": "https://i.ytimg.com/vi/vnFjR1ahGpo/maxresdefault.jpg",
+      "durationSeconds": 5552,
+      "durationLabel": "1h 32m",
+      "displayDurationLabel": "🎬 1h 32m • सत्यापित Full Drama (40+ min)",
+      "source": "Joy Drama",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2026-12-30T13:38:58.625Z"
     },
     {
       "videoId": "Y7Jz7JLkk44",
