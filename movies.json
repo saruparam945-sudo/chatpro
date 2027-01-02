@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-02T04:48:54.440Z",
+  "updatedAt": "2027-01-02T12:59:23.414Z",
   "source": "YouTube Data API search.list + channel uploads playlists + videos.list metadata verification",
   "minimumDurationSeconds": 2400,
   "movies": [
@@ -20,7 +20,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.145Z"
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
+    },
+    {
+      "videoId": "vKl7bmmb6gs",
+      "title": "【Hindi Dubbed)The Sweetest Love |Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-12-30T13:48:45Z",
+      "thumbnail": "https://i.ytimg.com/vi/vKl7bmmb6gs/maxresdefault.jpg",
+      "durationSeconds": 7498,
+      "durationLabel": "2h 4m",
+      "displayDurationLabel": "🎬 2h 4m • सत्यापित Full Drama (40+ min)",
+      "source": "Cdrama Central",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "9kRn_7gGp6Q",
@@ -38,7 +56,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.145Z"
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "MjDAfjQO6jw",
@@ -56,7 +74,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "a7-dY_MZUqc",
@@ -74,7 +92,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.145Z"
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "jp98E5V_8ok",
@@ -92,7 +110,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
+    },
+    {
+      "videoId": "VPg3r6wk3uc",
+      "title": "【Hindi Dubbed)The Age Gap Romance|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-12-15T13:49:37Z",
+      "thumbnail": "https://i.ytimg.com/vi/VPg3r6wk3uc/maxresdefault.jpg",
+      "durationSeconds": 5214,
+      "durationLabel": "1h 26m",
+      "displayDurationLabel": "🎬 1h 26m • सत्यापित Full Drama (40+ min)",
+      "source": "MYTHRA-DRAMA",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "jve9YLfq60I",
@@ -110,7 +146,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.258Z"
+      "verifiedAt": "2027-01-02T12:59:22.140Z"
     },
     {
       "videoId": "ZLAU4PtN4Ow",
@@ -128,7 +164,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.258Z"
+      "verifiedAt": "2027-01-02T12:59:22.140Z"
+    },
+    {
+      "videoId": "OSJpuvE8m88",
+      "title": "【Hindi Dubbed)My Rich Husband|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-11-25T13:48:36Z",
+      "thumbnail": "https://i.ytimg.com/vi/OSJpuvE8m88/maxresdefault.jpg",
+      "durationSeconds": 10777,
+      "durationLabel": "2h 59m",
+      "displayDurationLabel": "🎬 2h 59m • सत्यापित Full Drama (40+ min)",
+      "source": "Cdrama Central",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "44ZcalbMsRY",
@@ -146,7 +200,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.258Z"
+      "verifiedAt": "2027-01-02T12:59:22.140Z"
     },
     {
       "videoId": "hyS7fCcl6-E",
@@ -164,7 +218,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "eKvwMr1ckyI",
@@ -182,7 +236,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
     },
     {
       "videoId": "sui0n48vzv0",
@@ -200,7 +254,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.258Z"
+      "verifiedAt": "2027-01-02T12:59:22.140Z"
     },
     {
       "videoId": "IxzrivX0vLE",
@@ -218,7 +272,43 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.145Z"
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
+    },
+    {
+      "videoId": "Y7Jz7JLkk44",
+      "title": "【Hindi Dubbed]My Romantic Bodyguard|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-10-27T14:15:24Z",
+      "thumbnail": "https://i.ytimg.com/vi/Y7Jz7JLkk44/maxresdefault.jpg",
+      "durationSeconds": 7352,
+      "durationLabel": "2h 2m",
+      "displayDurationLabel": "🎬 2h 2m • सत्यापित Full Drama (40+ min)",
+      "source": "Drama hungama Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
+    },
+    {
+      "videoId": "prWEtfo4JBw",
+      "title": "FIRST LOVE Full Movie Hindi Dubbed | Kim You-jung | Byeon Woo-seok | Korean Romantic Drama Movie",
+      "publishedAt": "2026-10-17T21:00:18Z",
+      "thumbnail": "https://i.ytimg.com/vi/prWEtfo4JBw/maxresdefault.jpg",
+      "durationSeconds": 6918,
+      "durationLabel": "1h 55m",
+      "displayDurationLabel": "🎬 1h 55m • सत्यापित Full Drama (40+ min)",
+      "source": "Boba Movies",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
     },
     {
       "videoId": "_E1ai2Czh0Q",
@@ -236,7 +326,43 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
+    },
+    {
+      "videoId": "SWh9u4fIKE4",
+      "title": "My Heart Belongs to His Bodyguard | New Chinese Drama in Hindi Dubbed | Full Movie",
+      "publishedAt": "2026-10-16T13:48:02Z",
+      "thumbnail": "https://i.ytimg.com/vi/SWh9u4fIKE4/maxresdefault.jpg",
+      "durationSeconds": 5962,
+      "durationLabel": "1h 39m",
+      "displayDurationLabel": "🎬 1h 39m • सत्यापित Full Drama (40+ min)",
+      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 1",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
+    },
+    {
+      "videoId": "a6DFX8op_eQ",
+      "title": "【Hindi Dubbed)My Secret Mom & Dad|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
+      "publishedAt": "2026-10-08T13:48:00Z",
+      "thumbnail": "https://i.ytimg.com/vi/a6DFX8op_eQ/maxresdefault.jpg",
+      "durationSeconds": 6250,
+      "durationLabel": "1h 44m",
+      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
+      "source": "Drama hungama Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "He3DtzcBKyY",
@@ -254,7 +380,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "QTZaJAja2dI",
@@ -272,7 +398,25 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.028Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
+    },
+    {
+      "videoId": "UHBQhMEGBHw",
+      "title": "\"My Classmate My Crush|Full Movie|Hindi Dubbed|New Chinese Drama|#cdrama #cdramaclips chinesedrama",
+      "publishedAt": "2026-08-10T13:48:39Z",
+      "thumbnail": "https://i.ytimg.com/vi/UHBQhMEGBHw/maxresdefault.jpg",
+      "durationSeconds": 9393,
+      "durationLabel": "2h 36m",
+      "displayDurationLabel": "🎬 2h 36m • सत्यापित Full Drama (40+ min)",
+      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 𝟐",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "D9pq-imvmes",
@@ -290,7 +434,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.552Z"
+      "verifiedAt": "2027-01-02T12:59:22.398Z"
     },
     {
       "videoId": "S2anbatguKA",
@@ -308,7 +452,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "jrYFOTpCodU",
@@ -326,7 +470,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "VjPpNazlyEw",
@@ -344,7 +488,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.552Z"
+      "verifiedAt": "2027-01-02T12:59:22.398Z"
     },
     {
       "videoId": "KdNarIOQmEc",
@@ -362,7 +506,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.552Z"
+      "verifiedAt": "2027-01-02T12:59:22.398Z"
     },
     {
       "videoId": "-PTVSstJksI",
@@ -380,7 +524,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.552Z"
+      "verifiedAt": "2027-01-02T12:59:22.398Z"
     },
     {
       "videoId": "YfsseYGv3VI",
@@ -398,7 +542,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "ffd_RXdVY1s",
@@ -416,7 +560,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "khywBXsnddA",
@@ -434,7 +578,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "89K1g4FHfZA",
@@ -452,7 +596,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "bi5F2ktoce4",
@@ -470,7 +614,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "bHn5FWJJ9LA",
@@ -488,7 +632,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "YfxoL_JOg-c",
@@ -506,7 +650,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "lZIESynztCA",
@@ -524,7 +668,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "ZHldU3HDToA",
@@ -542,7 +686,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.778Z"
     },
     {
       "videoId": "FBXskz7aNIM",
@@ -560,7 +704,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "7XR45pCD9Dg",
@@ -578,7 +722,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "AE7hH_579P4",
@@ -596,7 +740,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
     },
     {
       "videoId": "OULg9t4etTQ",
@@ -614,7 +758,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.896Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "QqWLJl4EnqU",
@@ -632,7 +776,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "VO4bVEuUr7U",
@@ -650,7 +794,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "B7PSwp-LRy4",
@@ -668,7 +812,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "QjLg2T7AqY0",
@@ -686,7 +830,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "HTFWQcLkRnY",
@@ -704,7 +848,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "I6jmrUr5v1U",
@@ -722,7 +866,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "voG5OmjvjWA",
@@ -740,7 +884,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "VCVFWjJtDEI",
@@ -758,7 +902,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "s4TZaM_Z9XI",
@@ -776,7 +920,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "280t0lF9DYo",
@@ -794,7 +938,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "kQdtqbgYDLU",
@@ -812,7 +956,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "6gnBuuk9_h0",
@@ -830,7 +974,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "m85zSviRMSc",
@@ -848,7 +992,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:22.899Z"
     },
     {
       "videoId": "Wo1clWSXk2A",
@@ -866,7 +1010,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.012Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "IL6sZ-E_FqA",
@@ -884,7 +1028,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "g_WcmE7VsvE",
@@ -902,7 +1046,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "M62-ZN4Te84",
@@ -920,7 +1064,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "s4JhEermeqA",
@@ -938,7 +1082,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "t1USlahYm4Q",
@@ -956,7 +1100,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "Bbr15CHvVno",
@@ -974,7 +1118,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "FcUU-kfgGPI",
@@ -992,7 +1136,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "4ECl3Db5NIk",
@@ -1010,7 +1154,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "RpWyyg-yVgA",
@@ -1028,7 +1172,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "d20REahu2us",
@@ -1046,7 +1190,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "8VsGO9ksRSE",
@@ -1064,7 +1208,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "cV7LsykjIM8",
@@ -1082,7 +1226,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "J1UjJ0AN05k",
@@ -1100,7 +1244,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "uLy2t-AXMNQ",
@@ -1118,7 +1262,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "m4wzfWZ_pfQ",
@@ -1136,7 +1280,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "g0uCU8mvmdY",
@@ -1154,7 +1298,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "0dhK6mlyobc",
@@ -1172,7 +1316,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "_uDqiu2eilg",
@@ -1190,7 +1334,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
     },
     {
       "videoId": "kCC0wOVyLsI",
@@ -1208,7 +1352,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "7iswgoRfLi8",
@@ -1226,7 +1370,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "gwViDB3pHa8",
@@ -1244,7 +1388,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "znBoTwaEl-4",
@@ -1262,7 +1406,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "V2gDsqV9Pcw",
@@ -1280,7 +1424,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "eKwcg4mveTg",
@@ -1298,7 +1442,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "tK0v1hD0IjA",
@@ -1316,7 +1460,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.024Z"
     },
     {
       "videoId": "QqjZ0CPZF0g",
@@ -1334,7 +1478,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "0teRs1NVPVQ",
@@ -1352,7 +1496,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.129Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "N5Z7QJLBJtA",
@@ -1370,7 +1514,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "iLtMOQQnvPo",
@@ -1388,7 +1532,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "zXuIelvpJd4",
@@ -1406,7 +1550,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
     },
     {
       "videoId": "sSTbOXIpa78",
@@ -1424,7 +1568,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.145Z"
+      "verifiedAt": "2027-01-02T12:59:21.966Z"
     },
     {
       "videoId": "RH_Pso34ZYg",
@@ -1442,7 +1586,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "msTBkFIJdaw",
@@ -1460,7 +1604,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "VaHNFeCM5WI",
@@ -1478,7 +1622,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "9RHM4b5Dy_Y",
@@ -1496,7 +1640,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "XMeJfJ19ikI",
@@ -1514,7 +1658,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "mOfvU3UXDns",
@@ -1532,7 +1676,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "tZ1y6KUeClE",
@@ -1550,7 +1694,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "Dm_HYcmN1J4",
@@ -1568,7 +1712,7 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.155Z"
     },
     {
       "videoId": "-j5ciMyUh6o",
@@ -1586,7 +1730,133 @@
       ],
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "4Ouv5hTYyBU",
+      "title": "जाग उठा शैतान | The Boy | Hindi Dubbed Full Movie | Horror Mystery Thriller Movie | Latest Movie",
+      "publishedAt": "2024-07-26T10:30:01Z",
+      "thumbnail": "https://i.ytimg.com/vi/4Ouv5hTYyBU/maxresdefault.jpg",
+      "durationSeconds": 5834,
+      "durationLabel": "1h 37m",
+      "displayDurationLabel": "🎬 1h 37m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "CTWfKaZL4P4",
+      "title": "The Lake | द लेक | Hindi Dubbed Full Movie | Latest Horror Sci-Fi Thriller Movie | Premiere",
+      "publishedAt": "2024-07-19T10:30:05Z",
+      "thumbnail": "https://i.ytimg.com/vi/CTWfKaZL4P4/maxresdefault.jpg",
+      "durationSeconds": 6241,
+      "durationLabel": "1h 44m",
+      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "vbySxfIOtu8",
+      "title": "द थीव्स | The Thieves | Korean Dubbed Full Movie | Superhit Action Comedy Movie | Latest Film",
+      "publishedAt": "2024-07-12T11:30:26Z",
+      "thumbnail": "https://i.ytimg.com/vi/vbySxfIOtu8/maxresdefault.jpg",
+      "durationSeconds": 8124,
+      "durationLabel": "2h 15m",
+      "displayDurationLabel": "🎬 2h 15m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "-DvX3aqKDfY",
+      "title": "एक अजूबा 2 | Monster Hunt  2 |  Hindi Dubbed Full Movie | Fantasy Action Adventure Movie",
+      "publishedAt": "2024-07-05T10:30:00Z",
+      "thumbnail": "https://i.ytimg.com/vi/-DvX3aqKDfY/maxresdefault.jpg",
+      "durationSeconds": 6612,
+      "durationLabel": "1h 50m",
+      "displayDurationLabel": "🎬 1h 50m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "Rfcm83A3lOw",
+      "title": "【Full Movie】प्यारा बॉडीगार्ड 〘Hindi DUBBED〙| Romantic movie | CEO and bodyguard",
+      "publishedAt": "2024-06-22T13:30:20Z",
+      "thumbnail": "https://i.ytimg.com/vi/Rfcm83A3lOw/maxresdefault.jpg",
+      "durationSeconds": 9462,
+      "durationLabel": "2h 37m",
+      "displayDurationLabel": "🎬 2h 37m • सत्यापित Full Drama (40+ min)",
+      "source": "C-Drama Mahal",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:21.792Z"
+    },
+    {
+      "videoId": "lPsZtCv78PA",
+      "title": "जानवर | Conan The Barbarian |  Hindi Dubbed Full Movie | Superhit Action Adventure Fantasy Movie",
+      "publishedAt": "2024-06-14T10:30:13Z",
+      "thumbnail": "https://i.ytimg.com/vi/lPsZtCv78PA/maxresdefault.jpg",
+      "durationSeconds": 6580,
+      "durationLabel": "1h 49m",
+      "displayDurationLabel": "🎬 1h 49m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
+    },
+    {
+      "videoId": "sq9KOTZ3-4Q",
+      "title": "एक अजूबा | Monster Hunt | Hindi Dubbed Full Movie | Superhit Fantasy Action Adventure Movie",
+      "publishedAt": "2024-05-31T10:30:17Z",
+      "thumbnail": "https://i.ytimg.com/vi/sq9KOTZ3-4Q/maxresdefault.jpg",
+      "durationSeconds": 7023,
+      "durationLabel": "1h 57m",
+      "displayDurationLabel": "🎬 1h 57m • सत्यापित Full Drama (40+ min)",
+      "source": "World Movies Local Hindi",
+      "category": "drama",
+      "tags": [
+        "Hindi Dubbed",
+        "Korean/Chinese"
+      ],
+      "embeddable": true,
+      "verifiedBy": "YouTube Data API v3 metadata",
+      "verifiedAt": "2027-01-02T12:59:23.156Z"
     },
     {
       "videoId": "ljqrIUmlM2A",
@@ -1607,168 +1877,6 @@
       "verifiedAt": "2027-01-02T04:48:53.029Z"
     },
     {
-      "videoId": "4Ouv5hTYyBU",
-      "title": "जाग उठा शैतान | The Boy | Hindi Dubbed Full Movie | Horror Mystery Thriller Movie | Latest Movie",
-      "publishedAt": "2024-07-26T10:30:01Z",
-      "thumbnail": "https://i.ytimg.com/vi/4Ouv5hTYyBU/maxresdefault.jpg",
-      "durationSeconds": 5834,
-      "durationLabel": "1h 37m",
-      "displayDurationLabel": "🎬 1h 37m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "CTWfKaZL4P4",
-      "title": "The Lake | द लेक | Hindi Dubbed Full Movie | Latest Horror Sci-Fi Thriller Movie | Premiere",
-      "publishedAt": "2024-07-19T10:30:05Z",
-      "thumbnail": "https://i.ytimg.com/vi/CTWfKaZL4P4/maxresdefault.jpg",
-      "durationSeconds": 6241,
-      "durationLabel": "1h 44m",
-      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "vbySxfIOtu8",
-      "title": "द थीव्स | The Thieves | Korean Dubbed Full Movie | Superhit Action Comedy Movie | Latest Film",
-      "publishedAt": "2024-07-12T11:30:26Z",
-      "thumbnail": "https://i.ytimg.com/vi/vbySxfIOtu8/maxresdefault.jpg",
-      "durationSeconds": 8124,
-      "durationLabel": "2h 15m",
-      "displayDurationLabel": "🎬 2h 15m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "-DvX3aqKDfY",
-      "title": "एक अजूबा 2 | Monster Hunt  2 |  Hindi Dubbed Full Movie | Fantasy Action Adventure Movie",
-      "publishedAt": "2024-07-05T10:30:00Z",
-      "thumbnail": "https://i.ytimg.com/vi/-DvX3aqKDfY/maxresdefault.jpg",
-      "durationSeconds": 6612,
-      "durationLabel": "1h 50m",
-      "displayDurationLabel": "🎬 1h 50m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "Rfcm83A3lOw",
-      "title": "【Full Movie】प्यारा बॉडीगार्ड 〘Hindi DUBBED〙| Romantic movie | CEO and bodyguard",
-      "publishedAt": "2024-06-22T13:30:20Z",
-      "thumbnail": "https://i.ytimg.com/vi/Rfcm83A3lOw/maxresdefault.jpg",
-      "durationSeconds": 9462,
-      "durationLabel": "2h 37m",
-      "displayDurationLabel": "🎬 2h 37m • सत्यापित Full Drama (40+ min)",
-      "source": "C-Drama Mahal",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:53.029Z"
-    },
-    {
-      "videoId": "lPsZtCv78PA",
-      "title": "जानवर | Conan The Barbarian |  Hindi Dubbed Full Movie | Superhit Action Adventure Fantasy Movie",
-      "publishedAt": "2024-06-14T10:30:13Z",
-      "thumbnail": "https://i.ytimg.com/vi/lPsZtCv78PA/maxresdefault.jpg",
-      "durationSeconds": 6580,
-      "durationLabel": "1h 49m",
-      "displayDurationLabel": "🎬 1h 49m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "sq9KOTZ3-4Q",
-      "title": "एक अजूबा | Monster Hunt | Hindi Dubbed Full Movie | Superhit Fantasy Action Adventure Movie",
-      "publishedAt": "2024-05-31T10:30:17Z",
-      "thumbnail": "https://i.ytimg.com/vi/sq9KOTZ3-4Q/maxresdefault.jpg",
-      "durationSeconds": 7023,
-      "durationLabel": "1h 57m",
-      "displayDurationLabel": "🎬 1h 57m • सत्यापित Full Drama (40+ min)",
-      "source": "World Movies Local Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-02T04:48:54.267Z"
-    },
-    {
-      "videoId": "vKl7bmmb6gs",
-      "title": "【Hindi Dubbed)The Sweetest Love |Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-12-30T13:48:45Z",
-      "thumbnail": "https://i.ytimg.com/vi/vKl7bmmb6gs/maxresdefault.jpg",
-      "durationSeconds": 7498,
-      "durationLabel": "2h 4m",
-      "displayDurationLabel": "🎬 2h 4m • सत्यापित Full Drama (40+ min)",
-      "source": "Cdrama Central",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T23:14:51.815Z"
-    },
-    {
-      "videoId": "prWEtfo4JBw",
-      "title": "FIRST LOVE Full Movie Hindi Dubbed | Kim You-jung | Byeon Woo-seok | Korean Romantic Drama Movie",
-      "publishedAt": "2026-10-17T21:00:18Z",
-      "thumbnail": "https://i.ytimg.com/vi/prWEtfo4JBw/maxresdefault.jpg",
-      "durationSeconds": 6918,
-      "durationLabel": "1h 55m",
-      "displayDurationLabel": "🎬 1h 55m • सत्यापित Full Drama (40+ min)",
-      "source": "Boba Movies",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T23:14:51.654Z"
-    },
-    {
       "videoId": "LCKagYOb5tQ",
       "title": "【Hindi Dubbed)The CEO,s Broken Heart|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
       "publishedAt": "2026-12-02T13:48:29Z",
@@ -1776,24 +1884,6 @@
       "durationSeconds": 7224,
       "durationLabel": "2h 0m",
       "displayDurationLabel": "🎬 2h 0m • सत्यापित Full Drama (40+ min)",
-      "source": "Cdrama Central",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T05:18:51.546Z"
-    },
-    {
-      "videoId": "OSJpuvE8m88",
-      "title": "【Hindi Dubbed)My Rich Husband|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-11-25T13:48:36Z",
-      "thumbnail": "https://i.ytimg.com/vi/OSJpuvE8m88/maxresdefault.jpg",
-      "durationSeconds": 10777,
-      "durationLabel": "2h 59m",
-      "displayDurationLabel": "🎬 2h 59m • सत्यापित Full Drama (40+ min)",
       "source": "Cdrama Central",
       "category": "drama",
       "tags": [
@@ -1859,24 +1949,6 @@
       "verifiedAt": "2027-01-01T05:18:51.546Z"
     },
     {
-      "videoId": "Y7Jz7JLkk44",
-      "title": "【Hindi Dubbed]My Romantic Bodyguard|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-10-27T14:15:24Z",
-      "thumbnail": "https://i.ytimg.com/vi/Y7Jz7JLkk44/maxresdefault.jpg",
-      "durationSeconds": 7352,
-      "durationLabel": "2h 2m",
-      "displayDurationLabel": "🎬 2h 2m • सत्यापित Full Drama (40+ min)",
-      "source": "Drama hungama Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T05:18:51.546Z"
-    },
-    {
       "videoId": "AoAXL08_C7A",
       "title": "【Hindi Dubbed】The Day We Met [Full Movie]New Chinese Drama!❤️",
       "publishedAt": "2026-10-15T13:48:01Z",
@@ -1895,24 +1967,6 @@
       "verifiedAt": "2027-01-01T05:18:51.546Z"
     },
     {
-      "videoId": "a6DFX8op_eQ",
-      "title": "【Hindi Dubbed)My Secret Mom & Dad|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-10-08T13:48:00Z",
-      "thumbnail": "https://i.ytimg.com/vi/a6DFX8op_eQ/maxresdefault.jpg",
-      "durationSeconds": 6250,
-      "durationLabel": "1h 44m",
-      "displayDurationLabel": "🎬 1h 44m • सत्यापित Full Drama (40+ min)",
-      "source": "Drama hungama Hindi",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T05:18:51.546Z"
-    },
-    {
       "videoId": "wUbP0EbQivM",
       "title": "\"My Love For You\"|Full Movie|Hindi Dubbed|New Chinese Drama|#cdrama #cdramahindi #cdramaclips",
       "publishedAt": "2026-09-12T13:48:17Z",
@@ -1921,24 +1975,6 @@
       "durationLabel": "2h 42m",
       "displayDurationLabel": "🎬 2h 42m • सत्यापित Full Drama (40+ min)",
       "source": "Cdrama Central",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2027-01-01T05:18:51.546Z"
-    },
-    {
-      "videoId": "UHBQhMEGBHw",
-      "title": "\"My Classmate My Crush|Full Movie|Hindi Dubbed|New Chinese Drama|#cdrama #cdramaclips chinesedrama",
-      "publishedAt": "2026-08-10T13:48:39Z",
-      "thumbnail": "https://i.ytimg.com/vi/UHBQhMEGBHw/maxresdefault.jpg",
-      "durationSeconds": 9393,
-      "durationLabel": "2h 36m",
-      "displayDurationLabel": "🎬 2h 36m • सत्यापित Full Drama (40+ min)",
-      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 𝟐",
       "category": "drama",
       "tags": [
         "Hindi Dubbed",
@@ -2039,24 +2075,6 @@
       "verifiedAt": "2026-12-31T23:08:58.458Z"
     },
     {
-      "videoId": "SWh9u4fIKE4",
-      "title": "My Heart Belongs to His Bodyguard | New Chinese Drama in Hindi Dubbed | Full Movie",
-      "publishedAt": "2026-10-16T13:48:02Z",
-      "thumbnail": "https://i.ytimg.com/vi/SWh9u4fIKE4/maxresdefault.jpg",
-      "durationSeconds": 5962,
-      "durationLabel": "1h 39m",
-      "displayDurationLabel": "🎬 1h 39m • सत्यापित Full Drama (40+ min)",
-      "source": "𝑭⁴ 𝑪𝒆𝒏𝒕𝒓𝒂𝒍 1",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-31T23:08:58.458Z"
-    },
-    {
       "videoId": "vnFjR1ahGpo",
       "title": "AURORA : Scarlett Johansson | New Action Movie 2026 | Full Movie 4K #actionmovies",
       "publishedAt": "2026-12-26T18:00:38Z",
@@ -2073,24 +2091,6 @@
       "embeddable": true,
       "verifiedBy": "YouTube Data API v3 metadata",
       "verifiedAt": "2026-12-30T13:38:58.625Z"
-    },
-    {
-      "videoId": "VPg3r6wk3uc",
-      "title": "【Hindi Dubbed)The Age Gap Romance|Hindi Dubbed|Full Movie|New Chinese Drama In hindi!",
-      "publishedAt": "2026-12-15T13:49:37Z",
-      "thumbnail": "https://i.ytimg.com/vi/VPg3r6wk3uc/maxresdefault.jpg",
-      "durationSeconds": 5214,
-      "durationLabel": "1h 26m",
-      "displayDurationLabel": "🎬 1h 26m • सत्यापित Full Drama (40+ min)",
-      "source": "MYTHRA-DRAMA",
-      "category": "drama",
-      "tags": [
-        "Hindi Dubbed",
-        "Korean/Chinese"
-      ],
-      "embeddable": true,
-      "verifiedBy": "YouTube Data API v3 metadata",
-      "verifiedAt": "2026-12-29T01:28:27.691Z"
     },
     {
       "videoId": "9IkpjfXcJVk",
